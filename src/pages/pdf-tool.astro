@@ -1,0 +1,7 @@
+---
+// Idioma por defecto (inglés) en /pdf-tool; el resto en /<código>/pdf-tool.
+import PdfToolPage from '../components/pdf-tool/PdfToolPage.astro';
+import { DEFAULT_LANG, dictFor } from '../i18n/pdf-tool';
+---
+
+<PdfToolPage dict={dictFor(DEFAULT_LANG)} />
