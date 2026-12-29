@@ -329,9 +329,14 @@ export default {
           logHeaders:
             'Reduce o amplía la lista según el diagnóstico. Las credenciales se excluyen aunque se incluyan en la lista.',
           errorBody:
-            'Actívalo temporalmente para incluir el JSON de las respuestas entrantes 4xx y 5xx, con enmascarado y límite de bytes.',
+            'Actívalo temporalmente para registrar, cuando el estado es 4xx o 5xx, el JSON recibido en las peticiones entrantes y el enviado y recibido por los clientes con log activo. Solo se enmascaran credenciales y correos.',
           errorBodyLimit:
             'Limita la captura cuando <code>error-body</code> está activo. La línea completa tiene un tope de 15.000 bytes UTF-8.',
+          logAsync:
+            'Las líneas de la aplicación pasan a una cola y otro hilo las escribe, así una petición no espera a la consola. Una muerte brusca del proceso pierde lo que quede en la cola.',
+          logQueue: 'Súbelo si hay ráfagas de logs. También aumenta lo que se puede perder en una muerte brusca.',
+          logOverflow:
+            'Con <code>block</code>, si la cola se llena, quien escribe espera y no se pierden líneas. <code>discard</code> prioriza la latencia y las descarta.',
           coreThreads:
             'Dimensiona el mínimo de hilos del pool de Quarkus según la carga. Coordina con el máximo.',
           maxThreads:

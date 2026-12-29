@@ -324,9 +324,14 @@ export default {
           logHeaders:
             'Narrow or expand the allowlist for diagnosis. Credentials are excluded even when listed.',
           errorBody:
-            'Enable temporarily to include masked, size-limited JSON from incoming 4xx and 5xx responses.',
+            'Enable temporarily to log, when the status is 4xx or 5xx, the JSON received by incoming requests and the JSON sent and received by the clients whose log is on. Only credentials and email addresses are masked.',
           errorBodyLimit:
             'Caps body capture when <code>error-body</code> is enabled. The full line has a 15,000 UTF-8 byte limit.',
+          logAsync:
+            'Application lines go to a queue and another thread writes them, so a request does not wait for the console. An abrupt kill loses what is still queued.',
+          logQueue: 'Raise it for bursts of logs. It also raises what an abrupt kill can lose.',
+          logOverflow:
+            'With <code>block</code>, callers wait when the queue is full and no line is lost. <code>discard</code> favours latency and drops them.',
           coreThreads: 'Size the Quarkus pool minimum for the workload. Coordinate with the maximum.',
           maxThreads:
             'Adjust if Quarkus-managed work saturates the pool. Parallel uses its own virtual threads.',

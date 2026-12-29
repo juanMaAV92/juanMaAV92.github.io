@@ -82,6 +82,9 @@ export const settings = {
       logHeaders: ['app.http-log.headers', 'HTTP_LOG_HEADERS', 'user-agent,content-type'],
       errorBody: ['app.http-log.error-body', 'HTTP_LOG_ERROR_BODY', 'false'],
       errorBodyLimit: ['app.http-log.error-body-max-bytes', 'HTTP_LOG_ERROR_BODY_MAX_BYTES', '2048'],
+      logAsync: ['quarkus.log.handler.console."structured-json".async.enabled', 'LOG_ASYNC_ENABLED', 'true'],
+      logQueue: ['quarkus.log.handler.console."structured-json".async.queue-length', 'LOG_ASYNC_QUEUE_LENGTH', '1024'],
+      logOverflow: ['quarkus.log.handler.console."structured-json".async.overflow', 'LOG_ASYNC_OVERFLOW', 'block'],
     },
     extra: {
       coreThreads: ['quarkus.thread-pool.core-threads', 'QUARKUS_THREAD_POOL_CORE', '4 (prod)'],
