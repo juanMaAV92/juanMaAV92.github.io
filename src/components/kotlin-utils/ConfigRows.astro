@@ -1,0 +1,26 @@
+---
+import type { Setting } from '../../i18n/kotlin-utils/config';
+import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+
+interface Props {
+  rows: Record<string, Setting>;
+  descriptions: Record<string, string>;
+  copy: KotlinUtilsDict['config'];
+}
+
+const { rows, descriptions, copy } = Astro.props;
+---
+<dl class="config-rows">
+  {Object.entries(rows).map(([id, [property, variable, value]]) => (
+    <div class="property">
+      <dt><code>{property}</code></dt>
+      <dd>
+        <div class="setting">
+          {variable ? <code class="env">{variable}</code> : <span class="env">{copy.noAlias}</span>}
+          <code class="default">{value ?? (id === 'instance' ? copy.hostFallback : copy.required)}</code>
+        </div>
+        <Fragment set:html={descriptions[id]} />
+      </dd>
+    </div>
+  ))}
+</dl>

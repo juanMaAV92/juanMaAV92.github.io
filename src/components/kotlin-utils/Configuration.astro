@@ -1,0 +1,72 @@
+---
+import { settings, type GroupId } from '../../i18n/kotlin-utils/config';
+import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+import CodeSample from './CodeSample.astro';
+import ConfigRows from './ConfigRows.astro';
+import { snippets } from './snippets';
+
+interface Props {
+  t: KotlinUtilsDict;
+}
+
+const { t } = Astro.props;
+const config = t.config;
+const groups = Object.keys(settings) as GroupId[];
+---
+
+<section class="config" aria-labelledby="configuration">
+  <header class="chapter-header">
+    <p class="eyebrow">{config.label}</p>
+    <h3 id="configuration" tabindex="-1">{config.title}</h3>
+    <p set:html={config.intro} />
+  </header>
+  <dl class="budget">
+    {config.budgets.map(({ title, label, value }) => (
+      <div>
+        <dt>{title}</dt>
+        <dd><span>{label}</span><code>{value}</code></dd>
+      </div>
+    ))}
+  </dl>
+  <div class="groups">
+    {groups.map((id) => {
+      const { title, preview, intro, descriptions } = config.groups[id];
+      const { main, extra } = settings[id];
+      return (
+        <details class="group">
+          <summary>
+            <span class="group-title">{title}</span>
+            <span class="group-preview">{preview}</span>
+          </summary>
+          <div class="group-content">
+            <p set:html={intro} />
+            <ConfigRows rows={main} descriptions={descriptions} copy={config} />
+            {Object.keys(extra).length > 0 && (
+              <details class="extras">
+                <summary>{config.extra}</summary>
+                <ConfigRows rows={extra} descriptions={descriptions} copy={config} />
+              </details>
+            )}
+          </div>
+        </details>
+      );
+    })}
+  </div>
+  <p class="note" set:html={config.grace} />
+  <div class="config-jumps">
+    <a href="#new-http-client">{config.addClient} <span aria-hidden="true">↓</span></a>
+    <a href="#debug-integration">{config.debug} <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="sub">
+    <h4 id="new-http-client" tabindex="-1">{config.addClient}</h4>
+    <p set:html={config.addIntro} />
+    <CodeSample title="application.yml" code={snippets.client} lang="yaml" copy={t.copy} />
+  </div>
+  <div class="sub">
+    <h4 id="debug-integration" tabindex="-1">{config.debug}</h4>
+    <ol class="recipe">
+      {config.recipe.map((step) => <li set:html={step} />)}
+    </ol>
+    <CodeSample title="LogQL" code={snippets.logql} copy={t.copy} />
+  </div>
+</section>

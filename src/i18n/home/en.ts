@@ -6,6 +6,7 @@ const en: HomeDict = {
     jobTitle: 'Backend Engineer & Tech Lead',
   },
   hero: {
+    ctaOpenSource: 'Open source',
     ctaWork: 'View selected work',
     ctaTalk: 'Let’s talk',
     sendMessage: 'Send a message',

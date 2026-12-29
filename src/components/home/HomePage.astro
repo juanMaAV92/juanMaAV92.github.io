@@ -151,6 +151,7 @@ const packets = [
         <div class="hero-actions rise" style="--d: 440ms">
           <a class="hero-btn hero-btn-primary" href="#projects">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a>
           <a class="hero-btn hero-btn-ghost" href="#contacto">{t.hero.ctaTalk} <span aria-hidden="true">→</span></a>
+          <a class="hero-btn hero-btn-ghost" href="#open-source">{t.hero.ctaOpenSource} <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-availability rise" style="--d: 500ms">{availability}</p>
         <nav class="hero-contact rise" style="--d: 540ms" aria-label={t.hero.contactLinksLabel}>
@@ -201,7 +202,7 @@ const packets = [
       </section>
 
       <!-- ── OPEN SOURCE ───────────────────────────── -->
-      <section class="block" aria-label={t.sections.openSource}>
+      <section id="open-source" class="block" aria-label={t.sections.openSource}>
         <h2 class="section-head reveal">
           <span class="sigil">$</span> <span class="cmd">cd</span> <span class="path">~/open-source</span> <span class="op">&&</span> <span class="cmd">ls</span>
           <span class="count">{libraries.length}</span>

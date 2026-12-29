@@ -6,6 +6,7 @@ const es: HomeDict = {
     jobTitle: 'Backend Engineer y Tech Lead',
   },
   hero: {
+    ctaOpenSource: 'Código abierto',
     ctaWork: 'Ver proyectos destacados',
     ctaTalk: 'Hablemos',
     sendMessage: 'Envíame un mensaje',

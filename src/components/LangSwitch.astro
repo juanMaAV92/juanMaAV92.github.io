@@ -2,9 +2,15 @@
 // Selector EN | ES: lleva a la MISMA página en el otro idioma. Hereda color y fuente del contexto;
 // cada página puede ajustarlo con las variables --ls-active / --ls-hover.
 import { LANGS, LANG_NAMES, localePath, type Lang } from '../i18n/site';
-interface Props { lang: Lang; path: string; class?: string }
-const { lang, path, class: className } = Astro.props;
+interface Props { lang: Lang; path: string; class?: string; fragments?: string[] }
+const { lang, path, class: className, fragments = [] } = Astro.props;
 const label = lang === 'es' ? 'Idioma' : 'Language';
+const targets = fragments.map((id) => `#${id}`).join(',');
+const fragmentStyles = fragments.length > 0 && [
+  '.lang-switch [data-lang-fragment] { display: none }',
+  `html:has(:target:is(${targets})) [data-lang-default] { display: none }`,
+  ...fragments.map((id) => `html:has(#${id}:target) [data-lang-fragment="${id}"] { display: inline-flex }`),
+].join('\n');
 ---
 <span class:list={['lang-switch', className]} role="group" aria-label={label}>
   {LANGS.map((l, i) => (
@@ -13,11 +19,17 @@ const label = lang === 'es' ? 'Idioma' : 'Language';
       {l === lang ? (
         <span class="ls-item is-current" aria-current="true">{l.toUpperCase()}</span>
       ) : (
-        <a class="ls-item" href={localePath(l, path)} hreflang={l} lang={l} title={LANG_NAMES[l]}>{l.toUpperCase()}</a>
+        <>
+          <a class="ls-item" href={localePath(l, path)} hreflang={l} lang={l} title={LANG_NAMES[l]} data-lang-default={fragments.length > 0 ? '' : undefined}>{l.toUpperCase()}</a>
+          {fragments.map((id) => (
+            <a class="ls-item" href={localePath(l, `${path}#${id}`)} hreflang={l} lang={l} title={LANG_NAMES[l]} data-lang-fragment={id}>{l.toUpperCase()}</a>
+          ))}
+        </>
       )}
     </>
   ))}
 </span>
+{fragmentStyles && <style is:inline set:html={fragmentStyles} />}
 <style>
   .lang-switch { display: inline-flex; align-items: center; gap: 0.15rem; font-size: 0.78rem; letter-spacing: 0.04em; white-space: nowrap; }
   .sep { opacity: 0.35; }
