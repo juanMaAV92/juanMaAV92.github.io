@@ -18,7 +18,7 @@ const groups = Object.keys(settings) as GroupId[];
   <header class="chapter-header">
     <p class="eyebrow">{config.label}</p>
     <h3 id="configuration" tabindex="-1">{config.title}</h3>
-    <p>{config.intro}</p>
+    <p set:html={config.intro} />
   </header>
   <dl class="budget">
     {config.budgets.map(({ title, label, value }) => (

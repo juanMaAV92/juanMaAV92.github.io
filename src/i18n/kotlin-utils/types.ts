@@ -1,6 +1,6 @@
 import type { ConfigGroups } from './config';
 
-export const taskIds = ['flow-engine', 'parallel', 'retry', 'exception', 'validation', 'logger'] as const;
+export const taskIds = ['saga', 'parallel', 'retry', 'exception', 'validation', 'logger'] as const;
 
 type Chapter = { title: string; label: string };
 type Task = {

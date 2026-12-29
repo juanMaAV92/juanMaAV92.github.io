@@ -46,7 +46,7 @@ export default {
       '<strong>kotlin-utils</strong> se configura con argumentos de Kotlin. El <code>application.yml</code> pertenece al servicio que la usa.',
     parameters: 'Parámetros y valores por defecto',
     tasks: {
-      'flow-engine': {
+      saga: {
         title: 'Sagas',
         intro:
           'La saga registra el <code>undo</code> antes de ejecutar cada paso y lo ejecuta también si ese paso falla a mitad. Cuando falla la acción, el <code>undo</code> recibe <code>null</code>.',
@@ -95,7 +95,7 @@ export default {
           ],
           [
             'initialDelay / factor / maxDelay',
-            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Controlan el backoff exponencial y su límite.',
+            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Controlan el backoff exponencial y su límite. Un valor negativo lanza <code>IllegalArgumentException</code> antes del primer intento.',
           ],
           [
             'jitter / random',
@@ -162,7 +162,7 @@ export default {
           ],
           [
             'redactor / levelCase',
-            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. El redactor enmascara claves sensibles como <code>password</code>, <code>token</code> y <code>cookie</code>.',
+            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. El redactor enmascara claves sensibles como <code>password</code>, <code>token</code> y <code>cookie</code>, incluso dentro de mapas y listas anidados. Los objetos de tus clases se escriben con <code>toString()</code>. Sus campos quedan fuera de este enmascarado.',
           ],
           [
             'clock / instance',

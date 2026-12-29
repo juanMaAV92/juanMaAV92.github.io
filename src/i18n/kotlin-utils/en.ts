@@ -46,7 +46,7 @@ export default {
       'Configure <strong>kotlin-utils</strong> with Kotlin arguments. The consuming service owns <code>application.yml</code>.',
     parameters: 'Parameters and defaults',
     tasks: {
-      'flow-engine': {
+      saga: {
         title: 'Sagas',
         intro:
           'The saga registers each <code>undo</code> before running the step and runs it even if that step fails partway. When the action fails, the <code>undo</code> receives <code>null</code>.',
@@ -95,7 +95,7 @@ export default {
           ],
           [
             'initialDelay / factor / maxDelay',
-            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Control exponential backoff and its cap.',
+            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Control exponential backoff and its cap. A negative value throws <code>IllegalArgumentException</code> before the first attempt.',
           ],
           [
             'jitter / random',
@@ -162,7 +162,7 @@ export default {
           ],
           [
             'redactor / levelCase',
-            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. The redactor masks sensitive keys such as <code>password</code>, <code>token</code> and <code>cookie</code>.',
+            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. The redactor masks sensitive keys such as <code>password</code>, <code>token</code> and <code>cookie</code>, including keys inside nested maps and lists. Custom objects are written using <code>toString()</code>. Their fields are outside this masking.',
           ],
           [
             'clock / instance',

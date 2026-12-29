@@ -13,7 +13,8 @@ import RequestDiagram from './RequestDiagram.astro';
 import { localePath, localeUrl, type Lang } from '../../i18n/site';
 import { kotlinUtilsDicts } from '../../i18n/kotlin-utils';
 import { taskIds } from '../../i18n/kotlin-utils/types';
-import { snippets } from './snippets';
+import { installSnippet, snippets } from './snippets';
+import { DOCUMENTED_VERSION, getLatestVersion } from './latestRelease';
 
 interface Props {
   lang: Lang;
@@ -25,7 +26,7 @@ const path = '/kotlin-utils';
 const home = localePath(lang, '/');
 const repo = 'https://github.com/juanMaAV92/kotlin-utils';
 const blueprint = 'https://github.com/juanMaAV92/kotlin-quarkus-blueprint';
-const version = '0.3.0';
+const version = await getLatestVersion();
 
 const softwareSchema = {
   '@context': 'https://schema.org',
@@ -60,9 +61,9 @@ const toc: { id: string; label: string; minor?: boolean }[] = [
 const fragments = [...toc.map(({ id }) => id), 'context'];
 const sagaSteps = ['create_account', 'save_account', 'undo create_account'];
 const sources = [
-  [t.versions.changelog, `${repo}/blob/v${version}/CHANGELOG.md`],
+  [t.versions.changelog, `${repo}/blob/v${DOCUMENTED_VERSION}/CHANGELOG.md`],
   [t.versions.releases, `${repo}/releases`],
-  [t.versions.source, `${repo}/tree/v${version}/src/main/kotlin`],
+  [t.versions.source, `${repo}/tree/v${DOCUMENTED_VERSION}/src/main/kotlin`],
   ['kotlin-quarkus-blueprint', blueprint],
   ['application.yml', `${blueprint}/blob/HEAD/src/main/resources/application.yml`],
 ];
@@ -159,7 +160,7 @@ const sources = [
           <div class="sub">
             <h3 id="installation" tabindex="-1">{t.install.setup}</h3>
             <p set:html={t.install.credentials} />
-            <CodeSample title="build.gradle.kts" lang="kotlin" code={snippets.install} copy={t.copy} />
+            <CodeSample title="build.gradle.kts" lang="kotlin" code={installSnippet(version)} copy={t.copy} />
             <p class="note" set:html={t.install.logging} />
           </div>
           <div class="sub">

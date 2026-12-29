@@ -1,5 +1,5 @@
-export const snippets = {
-  install: `repositories {
+export function installSnippet(version: string): string {
+  return `repositories {
     mavenCentral()
     maven {
         url = uri("https://maven.pkg.github.com/juanMaAV92/kotlin-utils")
@@ -11,8 +11,11 @@ export const snippets = {
 }
 
 dependencies {
-    implementation("com.juanmaav:kotlin-utils:0.3.0")
-}`,
+    implementation("com.juanmaav:kotlin-utils:${version}")
+}`;
+}
+
+export const snippets = {
   firstSaga: `import com.juanmaav.platform.logger.JsonStructuredLogger
 import com.juanmaav.platform.saga.saga
 
@@ -41,7 +44,7 @@ fun main() {
     check(result.isFailure)
     check(active.isEmpty())
 }`,
-  'flow-engine': `saga("link_account", logger, observer) {
+  saga: `saga("link_account", logger, observer) {
     val id = step(
         "create_account",
         undo = { created: String? ->
