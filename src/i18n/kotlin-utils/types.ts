@@ -1,6 +1,7 @@
 import type { ConfigGroups } from './config';
 
 export const taskIds = ['saga', 'parallel', 'retry', 'exception', 'validation', 'logger'] as const;
+export const flowIds = ['write-steps', 'order-steps', 'parallel-steps', 'async-work', 'inline-step', 'first-saga'] as const;
 
 type Chapter = { title: string; label: string };
 type Task = {
@@ -29,9 +30,19 @@ export type KotlinUtilsDict = {
     setup: string;
     credentials: string;
     logging: string;
-    sagaTitle: string;
-    sagaIntro: string;
-    sagaNote: string;
+  };
+  concepts: Chapter & {
+    intro: string;
+    saga: { title: string; body: string[] };
+    figure: { caption: string; forward: string; back: string; failed: string; description: string };
+    step: { title: string; intro: string; terms: [term: string, definition: string][]; key: string };
+    bus: { title: string; body: string; columns: [string, string, string]; rows: [string, string, string][] };
+    outbox: { title: string; body: string[] };
+    choose: { title: string; columns: [string, string]; rows: [string, string][] };
+  };
+  flow: Chapter & {
+    intro: string;
+    steps: Record<(typeof flowIds)[number], { title: string; body: string; note?: string }>;
   };
   reference: Chapter & {
     intro: string;
@@ -39,7 +50,13 @@ export type KotlinUtilsDict = {
     tasks: Record<(typeof taskIds)[number], Task>;
     context: string;
   };
-  compatibility: Chapter & { intro: string; migration: string };
+  compatibility: Chapter & {
+    intro: string;
+    migrationTitle: string;
+    migration: string;
+    columns: [string, string];
+    rows: [string, string][];
+  };
   blueprint: Chapter & { intro: string };
   diagram: {
     title: string;

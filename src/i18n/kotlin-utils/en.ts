@@ -3,7 +3,7 @@ import type { KotlinUtilsDict } from './types';
 export default {
   meta: {
     title: 'kotlin-utils · Documentation',
-    description: 'kotlin-utils 0.3.0 quick start, API reference, and Quarkus blueprint configuration.',
+    description: 'kotlin-utils 0.3.1 quick start, API reference, and Quarkus blueprint configuration.',
   },
   nav: {
     topSection: 'Overview',
@@ -23,24 +23,112 @@ export default {
     outcome: 'The saga rethrows the save error.',
   },
   install: {
-    title: 'Quick start',
-    label: 'Guide',
+    title: 'Installation',
+    label: 'First',
     requirements: 'Requirements',
     runtime: 'Runtime',
     dependency: 'Dependency',
-    setup: 'Installation',
+    setup: 'Gradle',
     credentials:
       'Set <code>GITHUB_USERNAME</code> and <code>GITHUB_TOKEN</code> in your Gradle environment. Use a token with <code>read:packages</code> and access to the GitHub Packages artifact.',
     logging:
       'To see logs outside Quarkus, add an SLF4J 2.0 backend at runtime. With Logback, configure the <code>structured</code> category to write with <code>%msg%n</code>.',
-    sagaTitle: 'Your first saga',
-    sagaIntro:
-      'This example simulates a remote account with an in-memory set. The first step creates the account and the second forces the link write to fail.',
-    sagaNote:
-      '<strong>On failure.</strong> The saga runs registered undos in reverse order and rethrows the original failure. A failed undo is attached as <code>suppressed</code> and the rest continue. Undos live in memory and are lost when the process exits.',
+  },
+  concepts: {
+    title: 'Concepts',
+    label: 'Before you start',
+    intro:
+      'The concepts and the flow use one example: placing an order. Stock is reserved in one service, the card is charged in another, and the order is saved in your database.',
+    saga: {
+      title: 'What is a saga',
+      body: [
+        'A <strong>saga</strong> is an operation with several steps where completed work can be undone. If a step fails, the previous ones are undone, last to first.',
+        'Inside a single database you do not need one: the transaction reverts everything. But a <code>rollback</code> cannot return a charge another service already made. That takes another call, and that action is called a <strong>compensation</strong>.',
+      ],
+    },
+    figure: {
+      caption: 'Saving fails after the reservation and the charge',
+      forward: 'Runs',
+      back: 'Undone',
+      failed: 'fails',
+      description:
+        'reserve_stock and charge_card run. Then save_order fails. The saga undoes charge_card, then reserve_stock, and rethrows the error of save_order.',
+    },
+    step: {
+      title: 'Step, run and undo',
+      intro: 'A <strong>step</strong> is a named part of the saga. Its name is what you see in logs and traces. It can be a class or a lambda.',
+      terms: [
+        ['run', 'The work of the step. It takes an input and returns a result, which you can pass to the next step.'],
+        ['undo', 'Reverts what <code>run</code> did. Only steps that change something outside your transaction have one. Reading or validating needs none.'],
+      ],
+      key: '<strong><code>undo</code> also runs when its own step fails.</strong> If the charge times out, you cannot tell whether it happened. So send an <strong>idempotency key</strong> chosen before the call, such as the order id: it lets you cancel even if the answer never arrived.',
+    },
+    bus: {
+      title: 'Event bus',
+      body: 'Not everything has to finish before you respond. With the <strong>event bus</strong>, the order announces that something happened, and one or more <em>handlers</em> react after the commit, on another thread. The bus comes with the Quarkus blueprint, not with the library.',
+      columns: ['Function', 'Guarantee', 'Example'],
+      rows: [
+        ['events.publish', 'Stored with your data and delivered at least once, with retries.', 'Send the confirmation email'],
+        ['events.notify', 'Kept in memory, with a single attempt. It can be lost.', 'Refresh a screen'],
+      ],
+    },
+    outbox: {
+      title: 'Outbox',
+      body: [
+        'The <strong>outbox</strong> is the table where <code>publish</code> stores the event, in the same transaction as your data. Either both are saved or neither is: no order without its email, and no email for an order that does not exist.',
+        'After the commit, a process reads the table and delivers each event. If the service goes down, it resumes on restart. An event can arrive more than once, so the handler has to tolerate repeats.',
+      ],
+    },
+    choose: {
+      title: 'Which one to use',
+      columns: ['Situation', 'Use'],
+      rows: [
+        ['Everything happens in your database', 'A transaction. In the blueprint, <code>tx.write</code>'],
+        ['You change something in another service and something later can fail', '<code>saga</code>'],
+        ['Several calls that do not depend on each other', '<code>Parallel</code>, alone or inside a saga'],
+        ['It can happen later but must not be lost', '<code>events.publish</code>'],
+        ['It can happen later and may be lost', '<code>events.notify</code>'],
+      ],
+    },
+  },
+  flow: {
+    title: 'Build a flow',
+    label: 'Step by step',
+    intro: 'The order, from separate steps to the complete flow.',
+    steps: {
+      'write-steps': {
+        title: 'Write the steps',
+        body: 'Each step is a class with its dependencies in the constructor. Implement <code>Step</code> when there is nothing to undo, or <code>UndoableStep</code> when there is. The types are the input and the result.',
+        note: '<code>output</code> is <code>null</code> if <code>run</code> failed. That is why the reservation is released by order id and not by its result.',
+      },
+      'order-steps': {
+        title: 'Put them in order',
+        body: 'Calling <code>step</code> runs the step right there, so the order is the order of the lines. Each result is a typed variable: if a step needs a value that does not exist yet, it does not compile.',
+        note: 'If <code>saveOrder</code> fails, the charge and the reservation are undone and <code>placeOrder</code> throws that same error. <code>checkCustomer</code> has no <code>undo</code> and is skipped. Between steps you can use <code>if</code>, loops or any Kotlin code.',
+      },
+      'parallel-steps': {
+        title: 'Run steps in parallel',
+        body: 'When two steps do not depend on each other, put them in <code>Parallel</code> inside the saga. The flow continues once both finish.',
+        note: 'If one fails, the other is interrupted and the saga undoes both.',
+      },
+      'async-work': {
+        title: 'Leave work for later',
+        body: 'The email should neither delay nor undo the order. The last step saves the order and publishes the event in the same transaction. The handler receives it afterwards, with retries.',
+        note: 'Publish inside the transaction of the last step. The saga does not undo an event that is already stored.',
+      },
+      'inline-step': {
+        title: 'Short steps without a class',
+        body: 'For a line or two, a lambda is enough. Both forms can be mixed in the same saga, and this one accepts <code>undo</code> too.',
+      },
+      'first-saga': {
+        title: 'Try it end to end',
+        body: 'This program only needs the library. It reserves in memory, fails while saving and checks that the reservation was undone.',
+        note: '<strong>Limit.</strong> Undos live in memory: if the process dies halfway, nothing is compensated. If an <code>undo</code> fails, it is logged, attached as <code>suppressed</code> to the original error, and the rest continue.',
+      },
+    },
   },
   reference: {
-    title: 'Task reference',
+    title: 'Reference',
     label: 'Library',
     intro:
       'Configure <strong>kotlin-utils</strong> with Kotlin arguments. The consuming service owns <code>application.yml</code>.',
@@ -51,12 +139,16 @@ export default {
         intro:
           'The saga registers each <code>undo</code> before running the step and runs it even if that step fails partway. When the action fails, the <code>undo</code> receives <code>null</code>.',
         integration:
-          '<code>LinkAccountUseCase</code> injects <code>OtelStepObserver</code> and the logger. If saving fails, the saga unlinks the account when the ID is known and deletes it by idempotency key, even if creation never answered.',
+          '<code>LinkAccountUseCase</code> orders the steps <code>CreateAccount</code> and <code>SaveAccount</code>, and injects <code>OtelStepObserver</code> and the logger. If saving fails, the saga unlinks the account when the ID is known and deletes it by idempotency key, even if creation never answered.',
         parameters: [
           ['saga · name / logger / block', 'Required. The name identifies the failure in logs.'],
           [
             'saga · observer',
             '<code>StepObserver.NONE</code>. Connect tracing to observe steps and <code>undo &lt;name&gt;</code>.',
+          ],
+          [
+            'step · step / input',
+            'Required. Runs a <code>Step</code> or an <code>UndoableStep</code> with that input and returns its result.',
           ],
           [
             'step · name / action / undo',
@@ -186,8 +278,19 @@ export default {
     label: 'Environment',
     intro:
       'The artifact requires JVM 25 and is built with Kotlin 2.4.10. Quarkus is the example integration. You can use the library from any compatible JVM application and wire SLF4J or OpenTelemetry in the adapter.',
+    migrationTitle: 'Coming from FlowEngine (0.2.x)',
     migration:
-      'From <code>0.2.x</code>, migrate coroutine flows to <code>saga</code> and <code>Parallel</code>. <code>retry</code> now blocks the calling thread.',
+      '0.3 replaces the coroutine flow engine. <code>retry</code> now blocks the thread.',
+    columns: ['Before', 'Now'],
+    rows: [
+      ['<code>flow(context, logger) { … }</code>', '<code>saga("name", logger) { … }</code>'],
+      ['<code>Step</code> with <code>execute</code>', '<code>Step</code> with <code>run</code>'],
+      ['<code>onFailure</code>', '<code>undo</code> in <code>UndoableStep</code>. It also runs when its own step fails.'],
+      ['<code>parallel { step(A); step(B) }</code>', '<code>parallel.both({ step(a, x) }, { step(b, y) })</code>, or <code>map</code> for a list'],
+      ['<code>asyncStep(X)</code>', '<code>events.publish</code> or <code>events.notify</code>, from the blueprint'],
+      ['Shared <code>FlowContext</code>', 'The input and result of each step'],
+      ['Timeout per step', 'The timeout of the client the step calls'],
+    ],
   },
   blueprint: {
     title: 'Quarkus example',
@@ -430,7 +533,7 @@ export default {
     title: 'Versions and source',
     label: 'Project',
     intro:
-      'This guide documents the <code>0.3.0</code> API. Check tags and release notes to see which artifacts are published.',
+      'This guide documents the <code>0.3.1</code> API. Check tags and release notes to see which artifacts are published.',
     changelog: 'Changelog',
     releases: 'GitHub releases',
     source: 'kotlin-utils · source code',

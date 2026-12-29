@@ -10,9 +10,11 @@ import LangSwitch from '../LangSwitch.astro';
 import CodeSample from './CodeSample.astro';
 import Configuration from './Configuration.astro';
 import RequestDiagram from './RequestDiagram.astro';
+import Concepts from './Concepts.astro';
+import BuildFlow from './BuildFlow.astro';
 import { localePath, localeUrl, type Lang } from '../../i18n/site';
 import { kotlinUtilsDicts } from '../../i18n/kotlin-utils';
-import { taskIds } from '../../i18n/kotlin-utils/types';
+import { flowIds, taskIds } from '../../i18n/kotlin-utils/types';
 import { installSnippet, snippets } from './snippets';
 import { DOCUMENTED_VERSION, getLatestVersion } from './latestRelease';
 
@@ -47,19 +49,26 @@ const toc: { id: string; label: string; minor?: boolean }[] = [
   { id: 'install', label: t.install.title },
   { id: 'requirements', label: t.install.requirements, minor: true },
   { id: 'installation', label: t.install.setup, minor: true },
-  { id: 'first-saga', label: t.install.sagaTitle, minor: true },
+  { id: 'concepts', label: t.concepts.title },
+  { id: 'what-is-a-saga', label: t.concepts.saga.title, minor: true },
+  { id: 'what-is-a-step', label: t.concepts.step.title, minor: true },
+  { id: 'event-bus', label: t.concepts.bus.title, minor: true },
+  { id: 'outbox', label: t.concepts.outbox.title, minor: true },
+  { id: 'which-one', label: t.concepts.choose.title, minor: true },
+  { id: 'build-flow', label: t.flow.title },
+  ...flowIds.map((id) => ({ id, label: t.flow.steps[id].title, minor: true })),
   { id: 'modules', label: t.reference.title },
   ...taskIds.map((id) => ({ id, label: t.reference.tasks[id].title, minor: true })),
-  { id: 'compatibility', label: t.compatibility.title },
   { id: 'blueprint', label: t.blueprint.title },
   { id: 'principles', label: t.diagram.title, minor: true },
   { id: 'configuration', label: t.config.nav, minor: true },
   { id: 'new-http-client', label: t.config.addClient, minor: true },
   { id: 'debug-integration', label: t.config.debug, minor: true },
+  { id: 'compatibility', label: t.compatibility.title },
   { id: 'versions', label: t.versions.title },
 ];
-const fragments = [...toc.map(({ id }) => id), 'context'];
-const sagaSteps = ['create_account', 'save_account', 'undo create_account'];
+const fragments = [...toc.map(({ id }) => id), 'context', 'migration'];
+const sagaSteps = ['reserve_stock', 'save_order', 'undo reserve_stock'];
 const sources = [
   [t.versions.changelog, `${repo}/blob/v${DOCUMENTED_VERSION}/CHANGELOG.md`],
   [t.versions.releases, `${repo}/releases`],
@@ -131,7 +140,7 @@ const sources = [
             <p class="hero-meta"><span>Java 25</span><span>Kotlin 2.4.10</span><span>MIT</span></p>
           </div>
           <figure class="trace">
-            <figcaption><code>link_account</code><span>{t.hero.sagaLabel}</span></figcaption>
+            <figcaption><code>place_order</code><span>{t.hero.sagaLabel}</span></figcaption>
             <div class="trace-body">
               <ol class="trace-steps">
                 {sagaSteps.map((step, index) => (
@@ -163,13 +172,10 @@ const sources = [
             <CodeSample title="build.gradle.kts" lang="kotlin" code={installSnippet(version)} copy={t.copy} />
             <p class="note" set:html={t.install.logging} />
           </div>
-          <div class="sub">
-            <h3 id="first-saga" tabindex="-1">{t.install.sagaTitle}</h3>
-            <p>{t.install.sagaIntro}</p>
-            <CodeSample title="Main.kt" lang="kotlin" code={snippets.firstSaga} copy={t.copy} />
-            <p class="note" set:html={t.install.sagaNote} />
-          </div>
         </section>
+
+        <Concepts concepts={t.concepts} />
+        <BuildFlow flow={t.flow} copy={t.copy} />
 
         <section class="chapter" aria-labelledby="modules">
           <header class="chapter-header">
@@ -201,15 +207,6 @@ const sources = [
           })}
         </section>
 
-        <section class="chapter" aria-labelledby="compatibility">
-          <header class="chapter-header">
-            <p class="eyebrow">{t.compatibility.label}</p>
-            <h2 id="compatibility" tabindex="-1">{t.compatibility.title}</h2>
-            <p set:html={t.compatibility.intro} />
-          </header>
-          <p class="note" set:html={t.compatibility.migration} />
-        </section>
-
         <section class="chapter" aria-labelledby="blueprint">
           <header class="chapter-header">
             <p class="eyebrow">{t.blueprint.label}</p>
@@ -218,6 +215,26 @@ const sources = [
           </header>
           <RequestDiagram diagram={t.diagram} />
           <Configuration t={t} />
+        </section>
+
+        <section class="chapter" aria-labelledby="compatibility">
+          <header class="chapter-header">
+            <p class="eyebrow">{t.compatibility.label}</p>
+            <h2 id="compatibility" tabindex="-1">{t.compatibility.title}</h2>
+            <p set:html={t.compatibility.intro} />
+          </header>
+          <div class="sub">
+            <h3 id="migration" tabindex="-1">{t.compatibility.migrationTitle}</h3>
+            <p set:html={t.compatibility.migration} />
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="migration">
+              <table>
+                <thead><tr>{t.compatibility.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+                <tbody>
+                  {t.compatibility.rows.map(([before, now]) => <tr><td set:html={before} /><td set:html={now} /></tr>)}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
         <section class="chapter" aria-labelledby="versions">
@@ -265,12 +282,24 @@ const sources = [
     }
   }
 
+  // The index can be taller than the screen: keep the current entry in view, without moving the page.
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  function revealCurrent() {
+    const link = rail.querySelector<HTMLElement>('[aria-current]');
+    if (!link) return;
+    const { top, bottom } = rail.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    if (box.top < top) rail.scrollTop -= top - box.top + 40;
+    else if (box.bottom > bottom) rail.scrollTop += box.bottom - bottom + 40;
+  }
+
   let pending = false;
   function updateCurrent() {
     if (pending) return;
     pending = true;
     requestAnimationFrame(() => {
       setCurrent();
+      revealCurrent();
       pending = false;
     });
   }

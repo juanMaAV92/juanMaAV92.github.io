@@ -1,0 +1,81 @@
+---
+import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+
+interface Props {
+  concepts: KotlinUtilsDict['concepts'];
+}
+
+const { concepts: t } = Astro.props;
+const forward = ['reserve_stock', 'charge_card', 'save_order'];
+const back = ['undo reserve_stock', 'undo charge_card'];
+---
+
+<section class="chapter" aria-labelledby="concepts">
+  <header class="chapter-header">
+    <p class="eyebrow">{t.label}</p>
+    <h2 id="concepts" tabindex="-1">{t.title}</h2>
+    <p>{t.intro}</p>
+  </header>
+
+  <div class="sub">
+    <h3 id="what-is-a-saga" tabindex="-1">{t.saga.title}</h3>
+    {t.saga.body.map((paragraph) => <p set:html={paragraph} />)}
+    <figure class="undo-figure">
+      <figcaption>{t.figure.caption}</figcaption>
+      <p class="sr">{t.figure.description}</p>
+      <div class="undo-grid" aria-hidden="true">
+        <span class="lane">{t.figure.forward} →</span>
+        {forward.map((name, index) => (
+          <span class:list={['node', { fault: index === 2 }]}>
+            <code>{name}</code>{index === 2 && <small>{t.figure.failed}</small>}
+          </span>
+        ))}
+        <span class="lane">← {t.figure.back}</span>
+        {back.map((name) => <span class="node undo"><code>{name}</code></span>)}
+      </div>
+    </figure>
+  </div>
+
+  <div class="sub">
+    <h3 id="what-is-a-step" tabindex="-1">{t.step.title}</h3>
+    <p set:html={t.step.intro} />
+    <dl class="api">
+      {t.step.terms.map(([term, definition]) => (
+        <div><dt><code>{term}</code></dt><dd set:html={definition} /></div>
+      ))}
+    </dl>
+    <p class="note" set:html={t.step.key} />
+  </div>
+
+  <div class="sub">
+    <h3 id="event-bus" tabindex="-1">{t.bus.title}</h3>
+    <p set:html={t.bus.body} />
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="event-bus">
+      <table>
+        <thead><tr>{t.bus.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+        <tbody>
+          {t.bus.rows.map(([name, guarantee, example]) => (
+            <tr><th scope="row"><code>{name}</code></th><td>{guarantee}</td><td>{example}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 id="outbox" tabindex="-1">{t.outbox.title}</h3>
+    {t.outbox.body.map((paragraph) => <p set:html={paragraph} />)}
+  </div>
+
+  <div class="sub">
+    <h3 id="which-one" tabindex="-1">{t.choose.title}</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="which-one">
+      <table>
+        <thead><tr>{t.choose.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+        <tbody>
+          {t.choose.rows.map(([situation, use]) => <tr><td>{situation}</td><td set:html={use} /></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
