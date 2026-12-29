@@ -327,7 +327,7 @@ export default {
             'Permite reutilizar el puerto de escucha en producción. Revisa si el entorno de despliegue lo admite.',
           inboundLogs: 'Registra peticiones entrantes y excluye <code>/health</code>.',
           logHeaders:
-            'Reduce o amplía la lista según el diagnóstico. Las credenciales se excluyen aunque se incluyan en la lista.',
+            'Reduce o amplía la lista según el diagnóstico. Las credenciales se excluyen aunque se incluyan en la lista, y se oculta la cabecera que lleve un secreto en el nombre o en el valor.',
           errorBody:
             'Actívalo temporalmente para registrar, cuando el estado es 4xx o 5xx, el JSON recibido en las peticiones entrantes y el enviado y recibido por los clientes con log activo. Solo se enmascaran credenciales y correos.',
           errorBodyLimit:
@@ -336,7 +336,7 @@ export default {
             'Las líneas de la aplicación pasan a una cola y otro hilo las escribe, así una petición no espera a la consola. Una muerte brusca del proceso pierde lo que quede en la cola.',
           logQueue: 'Súbelo si hay ráfagas de logs. También aumenta lo que se puede perder en una muerte brusca.',
           logOverflow:
-            'Con <code>block</code>, si la cola se llena, quien escribe espera y no se pierden líneas. <code>discard</code> prioriza la latencia y las descarta.',
+            'Con <code>block</code>, si la cola se llena, quien escribe espera y no se pierden líneas; las HTTP se descartan, y se cuentan, si hay 10.000 pendientes. <code>discard</code> prioriza la latencia y las descarta.',
           coreThreads:
             'Dimensiona el mínimo de hilos del pool de Quarkus según la carga. Coordina con el máximo.',
           maxThreads:
@@ -426,7 +426,7 @@ export default {
     required: 'Requerido (prod)',
     hostFallback: 'HOSTNAME, nombre del host o unknown',
     grace:
-      '<strong>Gracia de apagado.</strong> 30 s en ECS y Kubernetes. 10 s en Docker, Docker Swarm y Dokploy. Para usar el presupuesto de 25 s, aumenta la gracia de 10 s a al menos 30 s (p. ej. <code>docker stop -t 30</code> en Docker). Los 5 s de entregas son compartidos por el relay y <code>notify</code> y están fijados en el código.',
+      '<strong>Gracia de apagado.</strong> 30 s en ECS y Kubernetes. 10 s en Docker, Docker Swarm y Dokploy. Para usar el presupuesto de 25 s, aumenta la gracia de 10 s a al menos 30 s (<code>stop_grace_period: 30s</code> en Compose o en un stack de Swarm; <code>docker stop -t 30</code> en Docker). Los 5 s de entregas son compartidos por el relay y <code>notify</code> y están fijados en el código.',
     addClient: 'Agregar un cliente HTTP',
     addIntro:
       'Ejemplo para el <code>configKey="billing"</code> de <code>@RegisterRestClient</code>. Integra las claves en los bloques <code>quarkus</code> y <code>app</code> existentes.',

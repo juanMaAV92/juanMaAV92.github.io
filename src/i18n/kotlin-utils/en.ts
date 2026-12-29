@@ -322,7 +322,7 @@ export default {
             'Allows reuse of the listening port in production. Check whether the deployment environment supports it.',
           inboundLogs: 'Logs incoming requests, excluding <code>/health</code>.',
           logHeaders:
-            'Narrow or expand the allowlist for diagnosis. Credentials are excluded even when listed.',
+            'Narrow or expand the allowlist for diagnosis. Credentials are excluded even when listed, and a header with a secret in its name or value is hidden.',
           errorBody:
             'Enable temporarily to log, when the status is 4xx or 5xx, the JSON received by incoming requests and the JSON sent and received by the clients whose log is on. Only credentials and email addresses are masked.',
           errorBodyLimit:
@@ -331,7 +331,7 @@ export default {
             'Application lines go to a queue and another thread writes them, so a request does not wait for the console. An abrupt kill loses what is still queued.',
           logQueue: 'Raise it for bursts of logs. It also raises what an abrupt kill can lose.',
           logOverflow:
-            'With <code>block</code>, callers wait when the queue is full and no line is lost. <code>discard</code> favours latency and drops them.',
+            'With <code>block</code>, callers wait when the queue is full and no line is lost; HTTP lines are dropped, and counted, once 10,000 are pending. <code>discard</code> favours latency and drops them.',
           coreThreads: 'Size the Quarkus pool minimum for the workload. Coordinate with the maximum.',
           maxThreads:
             'Adjust if Quarkus-managed work saturates the pool. Parallel uses its own virtual threads.',
@@ -414,7 +414,7 @@ export default {
     required: 'Required (prod)',
     hostFallback: 'HOSTNAME, host name, or unknown',
     grace:
-      '<strong>Shutdown grace.</strong> 30 s in ECS and Kubernetes. 10 s in Docker, Docker Swarm and Dokploy. For the 25 s budget, increase a 10 s grace period to at least 30 s (e.g. <code>docker stop -t 30</code> in Docker). The 5 s delivery budget is shared by the relay and <code>notify</code> and fixed in code.',
+      '<strong>Shutdown grace.</strong> 30 s in ECS and Kubernetes. 10 s in Docker, Docker Swarm and Dokploy. For the 25 s budget, increase a 10 s grace period to at least 30 s (<code>stop_grace_period: 30s</code> in Compose or a Swarm stack; <code>docker stop -t 30</code> in Docker). The 5 s delivery budget is shared by the relay and <code>notify</code> and fixed in code.',
     addClient: 'Add an HTTP client',
     addIntro:
       'Example for <code>@RegisterRestClient</code> with <code>configKey="billing"</code>. Merge the keys into the existing <code>quarkus</code> and <code>app</code> blocks.',
