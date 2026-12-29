@@ -17,7 +17,7 @@ const PAGES: { path: string; priority: string }[] = [
 export const GET: APIRoute = async () => {
   const docs = await getCollection('steer-docs');
   const docPaths = docs.map((d) => ({
-    path: d.slug === 'getting-started' ? '/steer/docs' : `/steer/docs/${d.slug}`,
+    path: d.id === 'getting-started' ? '/steer/docs' : `/steer/docs/${d.id}`,
     priority: '0.4',
   }));
   const urls = [...PAGES, ...docPaths].flatMap(({ path, priority }) =>
