@@ -193,8 +193,8 @@ export const libraries: Repo[] = [
   {
     name: 'kotlin-utils',
     description: {
-      en: 'Portable Kotlin/JVM flow engine (coroutines-native): saga orchestration, structured logging, backoff retry and a validation DSL. Zero framework coupling.',
-      es: 'Motor de flujos portable para Kotlin/JVM (nativo en corrutinas): orquestación de sagas, logging estructurado, reintentos con backoff y un DSL de validación. Sin acoplamiento a ningún framework.',
+      en: 'Kotlin/JVM library for sagas, concurrent tasks, retries, validation, typed errors, and JSON logging.',
+      es: 'Librería Kotlin/JVM para sagas, tareas concurrentes, reintentos, validación, errores tipados y logs JSON.',
     },
     url: 'https://github.com/juanMaAV92/kotlin-utils',
     tags: ['Kotlin', 'Library', 'JVM'],
@@ -217,8 +217,8 @@ export const libraries: Repo[] = [
   {
     name: 'kotlin-quarkus-blueprint',
     description: {
-      en: 'Quarkus + Kotlin microservice template with hexagonal architecture and coroutines, built on kotlin-utils.',
-      es: 'Plantilla de microservicio en Quarkus + Kotlin con arquitectura hexagonal y corrutinas, construida sobre kotlin-utils.',
+      en: 'Quarkus and Kotlin microservice template with hexagonal architecture, PostgreSQL, and an outbox, built on kotlin-utils.',
+      es: 'Plantilla de microservicio en Quarkus y Kotlin con arquitectura hexagonal, PostgreSQL y outbox, basada en kotlin-utils.',
     },
     url: 'https://github.com/juanMaAV92/kotlin-quarkus-blueprint',
     tags: ['Kotlin', 'Quarkus', 'Hexagonal'],

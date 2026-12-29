@@ -1,0 +1,57 @@
+---
+import { Code } from 'astro:components';
+import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+
+interface Props {
+  title: string;
+  code: string;
+  lang?: 'kotlin' | 'yaml';
+  copy: KotlinUtilsDict['copy'];
+}
+
+const { title, code, lang, copy } = Astro.props;
+---
+
+<figure class="codebox">
+  <figcaption>
+    <span>{title}</span>
+    <button class="copy" type="button" hidden aria-label={`${copy.label} · ${title}`} data-copy
+      data-copied={copy.copied} data-success={copy.success} data-selected={copy.selected}
+      data-use-system={copy.useSystem}>{copy.label}</button>
+    <span class="sr" role="status"></span>
+  </figcaption>
+  <Code code={code} lang={lang} theme="github-dark-high-contrast" wrap={false} tabindex="0" aria-label={title} />
+</figure>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const code = button.closest('figure')!.querySelector('code')!;
+    const status = button.parentElement!.querySelector('[role="status"]')!;
+    const label = button.textContent;
+    const { copied, success, selected, useSystem } = button.dataset;
+    let reset: number;
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = copied ?? '';
+        status.textContent = success ?? '';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        button.textContent = selected ?? '';
+        status.textContent = useSystem ?? '';
+      }
+
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        button.textContent = label;
+        status.textContent = '';
+      }, 3000);
+    });
+  }
+</script>

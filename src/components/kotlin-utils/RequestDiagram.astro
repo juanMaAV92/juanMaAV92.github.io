@@ -1,0 +1,294 @@
+---
+import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+
+interface Props {
+  diagram: KotlinUtilsDict['diagram'];
+}
+
+const { diagram } = Astro.props;
+const endpoints = ['POST /users', 'GET /users/{id}/profile', 'POST /users/{id}/account'];
+---
+
+<h3 class="request-heading" id="principles" tabindex="-1">{diagram.title}</h3>
+<figure class="request-diagram" role="img" aria-labelledby="principles" aria-describedby="request-description">
+  <div id="request-description" hidden>
+    {diagram.description.map((paragraph) => <p set:html={paragraph} />)}
+  </div>
+  <div aria-hidden="true">
+    <div class="entry">
+      {diagram.entry.map((label, index) => (
+        <div class="node">
+          {label}
+          {index === 1 && <small>{diagram.filterHint}</small>}
+        </div>
+      ))}
+    </div>
+
+    <div class="database-path">
+      <div class="node transaction">{diagram.transaction}</div>
+      <div class="branches">
+        <div class="branch">
+          <span class="edge-label">{diagram.duringWrite}</span>
+          <span class="node">{diagram.database}</span>
+          <span class="edge-label onward">{diagram.afterCommit}</span>
+          <span class="node">{diagram.relay}</span>
+        </div>
+        <div class="branch">
+          <span class="edge-label">{diagram.afterCommit}</span>
+          <span class="node">{diagram.notify}</span>
+        </div>
+        <div class="branch">
+          <span class="edge-label">{diagram.readEnds}</span>
+          <span class="node">{diagram.http}</span>
+          <div class="clients">
+            <span class="node">{diagram.account}</span>
+            <span class="node">{diagram.preferences}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry">
+      <p>{diagram.telemetry}</p>
+      <div class="pipeline">
+        <span>{diagram.logs}</span>
+        <code class="node">stdout</code>
+        <code class="node">Fluent Bit</code>
+        <code class="node">Loki</code>
+      </div>
+      <div class="pipeline">
+        <span>{diagram.traces}</span>
+        <code class="node">OpenTelemetry</code>
+        <code class="node">OTLP</code>
+      </div>
+    </div>
+  </div>
+</figure>
+<p class="notify-note" set:html={diagram.notifyNote} />
+<dl class="routes">
+  {endpoints.map((endpoint, index) => (
+    <div>
+      <dt><code>{endpoint}</code></dt>
+      <dd set:html={diagram.routes[index]} />
+    </div>
+  ))}
+</dl>
+
+<style>
+  h3.request-heading { margin-top: 26px; }
+  .request-diagram {
+    --edge: #a18ac8;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    margin: 12px 0 0;
+    padding: clamp(12px, 2vw, 24px);
+    font-size: 12px;
+  }
+  .node {
+    display: grid;
+    align-content: center;
+    min-height: 38px;
+    padding: 7px 9px;
+    border: 1px solid #6a568a;
+    border-radius: 4px;
+    background: var(--purple-panel);
+    color: var(--heading);
+    line-height: 1.4;
+    text-align: center;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .entry .node, .pipeline code { position: relative; }
+  .entry .node + .node::before, .pipeline code + code::before {
+    content: '→';
+    position: absolute;
+    inset-inline-end: 100%;
+    align-self: center;
+    width: 26px;
+    text-align: center;
+    color: var(--edge);
+  }
+  .entry small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+  .database-path {
+    position: relative;
+    padding-top: 24px;
+  }
+  .database-path::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: calc((100% - 72px) / 8);
+    height: 16px;
+    border-right: 1px solid var(--edge);
+  }
+  .transaction {
+    color: var(--soft);
+    font-weight: 700;
+  }
+  .transaction::before {
+    content: '↓';
+    position: absolute;
+    top: 8px;
+    right: calc((100% - 72px) / 8 - 4px);
+    color: var(--edge);
+  }
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    position: relative;
+    margin-top: 15px;
+  }
+  .branches::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    height: 15px;
+    border-left: 1px solid var(--edge);
+  }
+  .branches::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: calc((100% - 24px) / 6);
+    border-top: 1px solid var(--edge);
+  }
+  .branch { display: grid; align-content: start; }
+  .edge-label {
+    display: grid;
+    justify-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+  }
+  .edge-label::before {
+    content: '↓';
+    color: var(--edge);
+    font-size: 14px;
+  }
+  .branch > .node { margin-top: 4px; }
+  .onward { margin-top: 2px; }
+  .clients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 18px;
+    position: relative;
+  }
+  .clients::before {
+    content: '';
+    position: absolute;
+    height: 9px;
+    left: 50%;
+    top: -18px;
+    border-left: 1px solid var(--edge);
+  }
+  .clients::after {
+    content: '';
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: -9px;
+    height: 9px;
+    border: 1px solid var(--edge);
+    border-bottom: 0;
+  }
+  .clients .node { color: var(--soft); overflow-wrap: anywhere; }
+  .telemetry {
+    display: grid;
+    gap: 8px;
+    border-top: 1px dashed var(--edge);
+    padding-top: 12px;
+    margin-top: 20px;
+    font-size: 11px;
+  }
+  .telemetry p { margin: 0; color: var(--muted); }
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .pipeline > span { color: var(--green); min-width: 7ch; }
+  .pipeline .node { min-height: 30px; color: var(--soft); }
+  p.notify-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+  .routes { margin: 15px 0 0; font-size: 12px; }
+  .routes div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr);
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 0;
+  }
+  .routes dt { color: var(--soft); }
+  .routes dd { margin: 0; }
+
+  @media (max-width: 680px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .entry .node + .node::before {
+      content: '↓';
+      align-self: auto;
+      inset: auto auto 100% 50%;
+      transform: translateX(-50%);
+    }
+    .database-path::before { right: 50%; }
+    .transaction::before { right: calc(50% - 4px); }
+    .branches {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 0;
+      margin-left: 6px;
+      padding-left: 19px;
+    }
+    .branches::after {
+      inset: 0 auto auto 0;
+      width: calc(50% + 7px);
+    }
+    .branches::before {
+      display: none;
+    }
+    .branch { position: relative; }
+    .branch::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto -12px -19px;
+      border-left: 1px solid var(--edge);
+    }
+    .branch:last-child::before {
+      bottom: auto;
+      height: 16px;
+    }
+    .edge-label {
+      display: block;
+      position: relative;
+      text-align: left;
+      margin-top: 6px;
+    }
+    .edge-label::before {
+      content: '→';
+      position: absolute;
+      right: calc(100% + 3px);
+      line-height: 1.3;
+    }
+    .edge-label.onward {
+      display: grid;
+      justify-items: center;
+      margin-top: 2px;
+    }
+    .edge-label.onward::before {
+      content: '↓';
+      position: static;
+    }
+    .pipeline { gap: 16px; }
+    .pipeline code + code::before { width: 17px; }
+    .pipeline > span { min-width: 6ch; }
+    .pipeline .node { padding-inline: 6px; }
+    .routes div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  }
+</style>

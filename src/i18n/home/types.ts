@@ -9,6 +9,7 @@ export type HomeDict = {
   hero: {
     ctaWork: string;
     ctaTalk: string;
+    ctaOpenSource: string;
     sendMessage: string;
     contactLinksLabel: string;
     stackLabel: string;
