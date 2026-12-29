@@ -1,18 +1,18 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import SteerDocsLayout from '../../../layouts/SteerDocsLayout.astro';
 
 export async function getStaticPaths() {
   const docs = (await getCollection('steer-docs')).sort((a, b) => a.data.order - b.data.order);
   return docs.map((doc) => ({
     // getting-started es la portada: se sirve en /steer/docs
-    params: { slug: doc.slug === 'getting-started' ? undefined : doc.slug },
+    params: { slug: doc.id === 'getting-started' ? undefined : doc.id },
     props: { doc, docs },
   }));
 }
 
 const { doc, docs } = Astro.props;
-const { Content, headings } = await doc.render();
+const { Content, headings } = await render(doc);
 ---
 
 <SteerDocsLayout lang="en" doc={doc} docs={docs} headings={headings}>

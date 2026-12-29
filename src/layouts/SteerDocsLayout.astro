@@ -26,8 +26,8 @@ const repo = 'https://github.com/juanMaAV92/steer';
 
 // Las docs tienen los mismos slugs en todos los idiomas: la ruta en inglés identifica la página.
 const docHref = (slug: string) => localePath(lang, docPath(slug));
-const path = docPath(doc.slug);
-const idx = docs.findIndex((d) => d.slug === doc.slug);
+const path = docPath(doc.id);
+const idx = docs.findIndex((d) => d.id === doc.id);
 const prev = idx > 0 ? docs[idx - 1] : null;
 const next = idx >= 0 && idx < docs.length - 1 ? docs[idx + 1] : null;
 const toc = headings.filter((h) => h.depth === 2);
@@ -70,7 +70,7 @@ const toc = headings.filter((h) => h.depth === 2);
         <ul class="side-list">
           {docs.map((d) => (
             <li>
-              <a class:list={['side-link', { on: d.slug === doc.slug }]} href={docHref(d.slug)}>{d.data.title}</a>
+              <a class:list={['side-link', { on: d.id === doc.id }]} href={docHref(d.id)}>{d.data.title}</a>
             </li>
           ))}
         </ul>
@@ -82,7 +82,7 @@ const toc = headings.filter((h) => h.depth === 2);
           <summary>{t.sideTitle} <span aria-hidden="true">+</span></summary>
           <ul class="side-list">
             {docs.map((d) => (
-              <li><a class:list={['side-link', { on: d.slug === doc.slug }]} href={docHref(d.slug)}>{d.data.title}</a></li>
+              <li><a class:list={['side-link', { on: d.id === doc.id }]} href={docHref(d.id)}>{d.data.title}</a></li>
             ))}
           </ul>
         </details>
@@ -95,8 +95,8 @@ const toc = headings.filter((h) => h.depth === 2);
         </article>
 
         <nav class="pager" aria-label={t.pagerAria}>
-          {prev ? <a class="pager-link" href={docHref(prev.slug)}>← {prev.data.title}</a> : <span />}
-          {next ? <a class="pager-link pager-next" href={docHref(next.slug)}>{next.data.title} →</a> : <span />}
+          {prev ? <a class="pager-link" href={docHref(prev.id)}>← {prev.data.title}</a> : <span />}
+          {next ? <a class="pager-link pager-next" href={docHref(next.id)}>{next.data.title} →</a> : <span />}
         </nav>
       </main>
 

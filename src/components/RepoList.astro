@@ -15,7 +15,7 @@ const pageBadge = lang === 'es' ? 'página' : 'page';
     const internal = !!repo.page;
     const href = repo.page ? localePath(lang, repo.page) : repo.url;
     return (
-      <li class="repo reveal" data-featured={repo.featured} data-internal={internal}>
+      <li class="repo reveal" data-featured={repo.featured ? '' : undefined} data-internal={internal ? '' : undefined}>
         <a class="repo-link" href={href} {...(internal ? {} : { target: '_blank', rel: 'noopener' })}>
           <div class="repo-top">
             <span class="arrow" aria-hidden="true">▸</span>
