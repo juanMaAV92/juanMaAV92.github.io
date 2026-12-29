@@ -3,7 +3,7 @@ import type { KotlinUtilsDict } from './types';
 export default {
   meta: {
     title: 'kotlin-utils · Documentación',
-    description: 'Guía de kotlin-utils 0.3.0, referencia de la API y configuración del blueprint de Quarkus.',
+    description: 'Guía de kotlin-utils 0.3.1, referencia de la API y configuración del blueprint de Quarkus.',
   },
   nav: {
     topSection: 'Inicio',
@@ -23,24 +23,112 @@ export default {
     outcome: 'La saga relanza el error de guardado.',
   },
   install: {
-    title: 'Inicio rápido',
-    label: 'Guía',
+    title: 'Instalación',
+    label: 'Primero',
     requirements: 'Requisitos',
     runtime: 'Entorno de ejecución',
     dependency: 'Dependencia',
-    setup: 'Instalación',
+    setup: 'Gradle',
     credentials:
       'Configura <code>GITHUB_USERNAME</code> y <code>GITHUB_TOKEN</code> en tu entorno de Gradle. Usa un token con <code>read:packages</code> y acceso al paquete de GitHub Packages.',
     logging:
       'Para ver los logs fuera de Quarkus, añade un backend SLF4J 2.0 en runtime. Con Logback, configura la categoría <code>structured</code> para escribir con <code>%msg%n</code>.',
-    sagaTitle: 'Tu primera saga',
-    sagaIntro:
-      'Este ejemplo simula una cuenta remota con un conjunto en memoria. La crea en el primer paso y fuerza un fallo al guardar el vínculo en el segundo.',
-    sagaNote:
-      '<strong>Qué pasa al fallar.</strong> La saga ejecuta las compensaciones registradas en orden inverso y relanza el error original. Si un undo falla, queda en <code>suppressed</code> y los demás continúan. Las compensaciones viven en memoria y se pierden si el proceso termina.',
+  },
+  concepts: {
+    title: 'Conceptos',
+    label: 'Antes de empezar',
+    intro:
+      'Los conceptos y el flujo usan el mismo ejemplo: hacer un pedido. Se reserva el inventario en un servicio, se cobra en otro y se guarda el pedido en tu base de datos.',
+    saga: {
+      title: 'Qué es una saga',
+      body: [
+        'Una <strong>saga</strong> es una operación de varios pasos en la que se puede deshacer lo ya hecho. Si un paso falla, se deshacen los anteriores, del último al primero.',
+        'Dentro de una sola base de datos no hace falta: la transacción revierte todo. Pero un <code>rollback</code> no devuelve un cobro que ya hizo otro servicio. Eso se corrige con otra llamada, y a esa acción se le llama <strong>compensación</strong>.',
+      ],
+    },
+    figure: {
+      caption: 'El guardado falla después de reservar y cobrar',
+      forward: 'Se ejecuta',
+      back: 'Se deshace',
+      failed: 'falla',
+      description:
+        'Se ejecutan reserve_stock y charge_card. Luego falla save_order. La saga deshace charge_card y después reserve_stock, y relanza el error de save_order.',
+    },
+    step: {
+      title: 'Paso, run y undo',
+      intro: 'Un <strong>paso</strong> es una parte de la saga con nombre propio, que es el que ves en los logs y en las trazas. Puede ser una clase o una lambda.',
+      terms: [
+        ['run', 'El trabajo del paso. Recibe una entrada y devuelve un resultado, que puedes pasar al paso siguiente.'],
+        ['undo', 'Revierte lo que hizo <code>run</code>. Solo lo tienen los pasos que cambian algo fuera de tu transacción. Consultar o validar no lo necesita.'],
+      ],
+      key: '<strong>El <code>undo</code> también corre si falla su propio paso.</strong> Si el cobro termina en timeout, no sabes si se hizo. Por eso conviene mandar una <strong>clave de idempotencia</strong> que elijas antes de llamar, como el id del pedido: sirve para cancelar aunque nunca haya llegado la respuesta.',
+    },
+    bus: {
+      title: 'Bus de eventos',
+      body: 'No todo tiene que terminar antes de responder. Con el <strong>bus de eventos</strong>, el pedido anuncia que algo pasó, y uno o varios <em>handlers</em> reaccionan después del commit, en otro hilo. El bus viene en el blueprint de Quarkus, no en la librería.',
+      columns: ['Función', 'Garantía', 'Ejemplo'],
+      rows: [
+        ['events.publish', 'Se guarda con tus datos y se entrega al menos una vez, con reintentos.', 'Enviar el correo de confirmación'],
+        ['events.notify', 'Queda en memoria y tiene un solo intento. Se puede perder.', 'Refrescar una pantalla'],
+      ],
+    },
+    outbox: {
+      title: 'Outbox',
+      body: [
+        'El <strong>outbox</strong> es la tabla donde <code>publish</code> guarda el evento, en la misma transacción que tus datos. Así se guardan los dos o ninguno: no queda un pedido sin su correo ni un correo de un pedido que no existe.',
+        'Después del commit, un proceso lee la tabla y entrega cada evento. Si el servicio se cae, sigue al volver. Un evento puede llegar más de una vez, así que el handler debe tolerar repetidos.',
+      ],
+    },
+    choose: {
+      title: 'Cuál usar',
+      columns: ['Situación', 'Usa'],
+      rows: [
+        ['Todo ocurre en tu base de datos', 'Una transacción. En el blueprint, <code>tx.write</code>'],
+        ['Cambias algo en otro servicio y después puede fallar otra cosa', '<code>saga</code>'],
+        ['Varias llamadas que no dependen entre sí', '<code>Parallel</code>, solo o dentro de una saga'],
+        ['Puede hacerse después, pero no se puede perder', '<code>events.publish</code>'],
+        ['Puede hacerse después y perderse', '<code>events.notify</code>'],
+      ],
+    },
+  },
+  flow: {
+    title: 'Construir un flujo',
+    label: 'Paso a paso',
+    intro: 'El pedido, desde sus pasos sueltos hasta el flujo completo.',
+    steps: {
+      'write-steps': {
+        title: 'Escribe los pasos',
+        body: 'Cada paso es una clase con sus dependencias en el constructor. Implementa <code>Step</code> si no hay nada que deshacer, o <code>UndoableStep</code> si lo hay. Los tipos son la entrada y el resultado.',
+        note: '<code>output</code> es <code>null</code> si <code>run</code> falló. Por eso la reserva se libera con el id del pedido y no con su resultado.',
+      },
+      'order-steps': {
+        title: 'Ponlos en orden',
+        body: 'Llamar a <code>step</code> ejecuta el paso en ese momento, así que el orden es el de las líneas. Cada resultado es una variable con su tipo: si un paso necesita un dato que aún no existe, no compila.',
+        note: 'Si falla <code>saveOrder</code>, se deshacen el cobro y la reserva, y <code>placeOrder</code> lanza ese mismo error. <code>checkCustomer</code> no tiene <code>undo</code> y se salta. Entre los pasos puedes usar <code>if</code>, bucles o cualquier código de Kotlin.',
+      },
+      'parallel-steps': {
+        title: 'Ejecuta pasos en paralelo',
+        body: 'Si dos pasos no dependen entre sí, ponlos en <code>Parallel</code> dentro de la saga. El flujo sigue cuando terminan los dos.',
+        note: 'Si uno falla, se interrumpe el otro y la saga deshace los dos.',
+      },
+      'async-work': {
+        title: 'Deja trabajo para después',
+        body: 'El correo no debe frenar ni deshacer el pedido. El último paso guarda el pedido y publica el evento en la misma transacción. El handler lo recibe después, con reintentos.',
+        note: 'Publica dentro de la transacción del último paso. Un evento ya guardado no se deshace con la saga.',
+      },
+      'inline-step': {
+        title: 'Pasos cortos sin clase',
+        body: 'Para una o dos líneas basta una lambda. Las dos formas se pueden mezclar en la misma saga, y esta también acepta <code>undo</code>.',
+      },
+      'first-saga': {
+        title: 'Pruébalo completo',
+        body: 'Este programa solo necesita la librería. Reserva en memoria, falla al guardar y comprueba que la reserva se deshizo.',
+        note: '<strong>Límite.</strong> Los <code>undo</code> viven en memoria: si el proceso muere a la mitad, nadie compensa. Si un <code>undo</code> falla, se registra, queda en <code>suppressed</code> del error original y los demás continúan.',
+      },
+    },
   },
   reference: {
-    title: 'Referencia por tarea',
+    title: 'Referencia',
     label: 'Librería',
     intro:
       '<strong>kotlin-utils</strong> se configura con argumentos de Kotlin. El <code>application.yml</code> pertenece al servicio que la usa.',
@@ -51,12 +139,16 @@ export default {
         intro:
           'La saga registra el <code>undo</code> antes de ejecutar cada paso y lo ejecuta también si ese paso falla a mitad. Cuando falla la acción, el <code>undo</code> recibe <code>null</code>.',
         integration:
-          '<code>LinkAccountUseCase</code> inyecta <code>OtelStepObserver</code> y el logger. Si falla el guardado, deshace el vínculo si tiene el ID y borra la cuenta remota por su clave de idempotencia, incluso si la creación no respondió.',
+          '<code>LinkAccountUseCase</code> ordena los pasos <code>CreateAccount</code> y <code>SaveAccount</code>, e inyecta <code>OtelStepObserver</code> y el logger. Si falla el guardado, deshace el vínculo si tiene el ID y borra la cuenta remota por su clave de idempotencia, incluso si la creación no respondió.',
         parameters: [
           ['saga · name / logger / block', 'Obligatorios. El nombre identifica el fallo en el log.'],
           [
             'saga · observer',
             '<code>StepObserver.NONE</code>. Observa pasos y <code>undo &lt;nombre&gt;</code> si lo conectas a trazas.',
+          ],
+          [
+            'step · step / input',
+            'Obligatorios. Ejecuta un <code>Step</code> o un <code>UndoableStep</code> con esa entrada y devuelve su resultado.',
           ],
           [
             'step · name / action / undo',
@@ -186,8 +278,19 @@ export default {
     label: 'Entorno',
     intro:
       'El artefacto requiere JVM 25 y se compila con Kotlin 2.4.10. Quarkus es el ejemplo de integración. Puedes usar la librería en cualquier aplicación JVM compatible y conectar SLF4J u OpenTelemetry desde el adaptador.',
+    migrationTitle: 'Si vienes de FlowEngine (0.2.x)',
     migration:
-      'Desde <code>0.2.x</code>, migra los flujos con corrutinas a <code>saga</code> y <code>Parallel</code>. <code>retry</code> ahora bloquea el hilo.',
+      'La 0.3 reemplaza el motor de flujos con corrutinas. <code>retry</code> ahora bloquea el hilo.',
+    columns: ['Antes', 'Ahora'],
+    rows: [
+      ['<code>flow(context, logger) { … }</code>', '<code>saga("nombre", logger) { … }</code>'],
+      ['<code>Step</code> con <code>execute</code>', '<code>Step</code> con <code>run</code>'],
+      ['<code>onFailure</code>', '<code>undo</code> en <code>UndoableStep</code>. También corre si falla su propio paso.'],
+      ['<code>parallel { step(A); step(B) }</code>', '<code>parallel.both({ step(a, x) }, { step(b, y) })</code>, o <code>map</code> para una lista'],
+      ['<code>asyncStep(X)</code>', '<code>events.publish</code> o <code>events.notify</code>, del blueprint'],
+      ['<code>FlowContext</code> compartido', 'La entrada y el resultado de cada paso'],
+      ['Timeout por paso', 'El timeout del cliente que llama el paso'],
+    ],
   },
   blueprint: {
     title: 'Ejemplo Quarkus',
@@ -442,7 +545,7 @@ export default {
     title: 'Versiones y código',
     label: 'Proyecto',
     intro:
-      'Esta guía documenta la API de <code>0.3.0</code>. Consulta las etiquetas y las notas de versión para comprobar qué artefactos están publicados.',
+      'Esta guía documenta la API de <code>0.3.1</code>. Consulta las etiquetas y las notas de versión para comprobar qué artefactos están publicados.',
     changelog: 'Historial de cambios',
     releases: 'Versiones en GitHub',
     source: 'kotlin-utils · código fuente',

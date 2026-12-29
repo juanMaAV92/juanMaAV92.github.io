@@ -1,0 +1,41 @@
+---
+import CodeSample from './CodeSample.astro';
+import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+import { flowIds } from '../../i18n/kotlin-utils/types';
+import { snippets } from './snippets';
+
+interface Props {
+  flow: KotlinUtilsDict['flow'];
+  copy: KotlinUtilsDict['copy'];
+}
+
+const { flow: t, copy } = Astro.props;
+const samples = {
+  'write-steps': ['Steps.kt', snippets.writeSteps],
+  'order-steps': ['PlaceOrder.kt', snippets.orderSteps],
+  'parallel-steps': ['PlaceOrder.kt', snippets.parallelSteps],
+  'async-work': ['SaveOrder.kt · Quarkus', snippets.asyncWork],
+  'inline-step': ['PlaceOrder.kt', snippets.inlineStep],
+  'first-saga': ['Main.kt', snippets.firstSaga],
+} as const;
+---
+
+<section class="chapter" aria-labelledby="build-flow">
+  <header class="chapter-header">
+    <p class="eyebrow">{t.label}</p>
+    <h2 id="build-flow" tabindex="-1">{t.title}</h2>
+    <p>{t.intro}</p>
+  </header>
+  {flowIds.map((id, index) => {
+    const { title, body, note } = t.steps[id];
+    const [file, code] = samples[id];
+    return (
+      <div class="sub">
+        <h3 id={id} tabindex="-1"><span class="ordinal">{index + 1}.</span> {title}</h3>
+        <p set:html={body} />
+        <CodeSample title={file} lang="kotlin" code={code} copy={copy} />
+        {note && <p class="note" set:html={note} />}
+      </div>
+    );
+  })}
+</section>

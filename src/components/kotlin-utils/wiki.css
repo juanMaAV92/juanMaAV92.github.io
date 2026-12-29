@@ -733,6 +733,82 @@
   justify-content: space-between;
   gap: 15px;
 }
+.kotlin-wiki .ordinal {
+  color: var(--accent);
+}
+.kotlin-wiki .table-wrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.kotlin-wiki table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.kotlin-wiki th,
+.kotlin-wiki td {
+  padding: 9px 18px 9px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.kotlin-wiki thead th {
+  color: var(--muted);
+  font-size: 11px;
+}
+.kotlin-wiki table code {
+  color: var(--soft);
+}
+.kotlin-wiki table th code {
+  white-space: nowrap;
+}
+.kotlin-wiki .undo-figure {
+  margin: 20px 0 0;
+  padding: 14px 17px 18px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+.kotlin-wiki .undo-figure figcaption {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+.kotlin-wiki .undo-grid {
+  display: grid;
+  grid-template-columns: 104px repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  font-size: 12px;
+}
+.kotlin-wiki .lane {
+  align-self: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+.kotlin-wiki .node {
+  --signal: var(--green);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--signal);
+  border-radius: 4px;
+}
+.kotlin-wiki .node.fault {
+  --signal: var(--warn);
+}
+.kotlin-wiki .node.undo {
+  --signal: var(--accent);
+  border-style: dashed;
+}
+.kotlin-wiki .node small {
+  color: var(--signal);
+  font-size: 10px;
+}
 @media (max-width: 1120px) {
   .kotlin-wiki .shell {
     grid-template-columns: 164px minmax(0, 1fr);
@@ -883,6 +959,20 @@
   .kotlin-wiki .api > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
+  }
+  .kotlin-wiki .undo-figure {
+    padding-inline: 11px;
+  }
+  .kotlin-wiki .undo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 6px;
+    font-size: 10.5px;
+  }
+  .kotlin-wiki .lane {
+    grid-column: 1/-1;
+  }
+  .kotlin-wiki .node {
+    padding: 7px;
   }
   .kotlin-wiki .codebox pre {
     padding-inline: 11px;
