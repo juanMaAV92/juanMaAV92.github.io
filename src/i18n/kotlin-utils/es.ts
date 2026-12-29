@@ -73,7 +73,7 @@ export default {
         parameters: [
           [
             'Parallel · propagator',
-            '<code>ContextPropagator.NONE</code>. Pasa un propagador para transportar el contexto del hilo llamante.',
+            '<code>ContextPropagator.NONE</code>. Los hilos nuevos no heredan ningún <code>ThreadLocal</code>, tampoco la traza ni el MDC. Pasa un propagador para llevar ese contexto.',
           ],
           ['both · a / b', 'Dos funciones obligatorias. Devuelve un <code>Pair</code> en ese orden.'],
           [
@@ -95,7 +95,7 @@ export default {
           ],
           [
             'initialDelay / factor / maxDelay',
-            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Controlan el backoff exponencial y su límite. Un valor negativo lanza <code>IllegalArgumentException</code> antes del primer intento.',
+            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Controlan el backoff exponencial y su límite. Una duración negativa o un <code>factor</code> que no sea positivo y finito lanza <code>IllegalArgumentException</code> antes del primer intento.',
           ],
           [
             'jitter / random',
@@ -162,7 +162,7 @@ export default {
           ],
           [
             'redactor / levelCase',
-            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. El redactor enmascara claves sensibles como <code>password</code>, <code>token</code> y <code>cookie</code>, incluso dentro de mapas y listas anidados. Los objetos de tus clases se escriben con <code>toString()</code>. Sus campos quedan fuera de este enmascarado.',
+            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. El redactor enmascara claves sensibles como <code>password</code>, <code>token</code>, <code>cookie</code>, <code>credential</code> y <code>api_key</code>, incluso dentro de mapas y listas anidados. Los objetos de tus clases se escriben con <code>toString()</code>. Sus campos quedan fuera de este enmascarado.',
           ],
           [
             'clock / instance',

@@ -73,7 +73,7 @@ export default {
         parameters: [
           [
             'Parallel · propagator',
-            '<code>ContextPropagator.NONE</code>. Supply a propagator to carry the caller thread context.',
+            '<code>ContextPropagator.NONE</code>. New threads inherit no <code>ThreadLocal</code>, including the trace and MDC. Supply a propagator to carry that context.',
           ],
           ['both · a / b', 'Two required functions. Returns a <code>Pair</code> in that order.'],
           [
@@ -95,7 +95,7 @@ export default {
           ],
           [
             'initialDelay / factor / maxDelay',
-            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Control exponential backoff and its cap. A negative value throws <code>IllegalArgumentException</code> before the first attempt.',
+            '<code>100 ms</code> / <code>2.0</code> / <code>10 s</code>. Control exponential backoff and its cap. A negative duration, or a <code>factor</code> that is not positive and finite, throws <code>IllegalArgumentException</code> before the first attempt.',
           ],
           [
             'jitter / random',
@@ -162,7 +162,7 @@ export default {
           ],
           [
             'redactor / levelCase',
-            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. The redactor masks sensitive keys such as <code>password</code>, <code>token</code> and <code>cookie</code>, including keys inside nested maps and lists. Custom objects are written using <code>toString()</code>. Their fields are outside this masking.',
+            '<code>DefaultRedactor</code> / <code>LevelCase.LOWER</code>. The redactor masks sensitive keys such as <code>password</code>, <code>token</code>, <code>cookie</code>, <code>credential</code> and <code>api_key</code>, including keys inside nested maps and lists. Custom objects are written using <code>toString()</code>. Their fields are outside this masking.',
           ],
           [
             'clock / instance',
