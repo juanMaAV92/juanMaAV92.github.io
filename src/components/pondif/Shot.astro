@@ -18,7 +18,7 @@ const src = (mode: string) => `/pondif/${name}-${lang}-${mode}.webp`;
 <button type="button" class="frame zoomable" aria-label={`${zoom.label}${alt}`}>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset={src('dark')} />
-    <img src={src('light')} alt={alt} width="1600" height="1037" loading={eager ? 'eager' : 'lazy'} />
+    <img src={src('light')} alt={alt} width="1600" height="1037" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
   </picture>
   <span class="zoom-hint" aria-hidden="true">{zoom.hint}</span>
 </button>

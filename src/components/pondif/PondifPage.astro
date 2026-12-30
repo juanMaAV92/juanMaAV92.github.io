@@ -162,7 +162,7 @@ const appSchema = {
         <button type="button" class="next" aria-label={t.zoom.next}>›</button>
         <button type="button" class="close" aria-label={t.zoom.close}>✕</button>
       </div>
-      <img alt="" />
+      <div class="large"><img alt="" /></div>
     </dialog>
 
     <script>
@@ -186,6 +186,7 @@ const appSchema = {
         prev.disabled = index === 0;
         next.disabled = index === shots.length - 1;
         dialog.scrollTop = 0;
+        large.parentElement!.scrollLeft = 0;
       };
 
       shots.forEach((shot, index) =>
@@ -248,7 +249,6 @@ const appSchema = {
   .window { position: absolute; inset: 1.5rem 0 0 calc(50vw + 1.5rem); }
   .window :global(.frame) { height: 100%; border-width: 1px 0 0 1px; border-radius: 14px 0 0 0; }
   .window :global(img) { width: max(1000px, 62vw); max-width: none; }
-  .window :global(.frame:focus-visible) { outline-offset: -4px; }
   .facts a { color: var(--action); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0.9rem; }
   .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 8px; background: var(--action); color: var(--on-action); font-weight: 600; text-decoration: none; }
@@ -288,6 +288,7 @@ const appSchema = {
   .lightbox { width: min(1640px, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0 1rem 1rem; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); }
   .lightbox::backdrop { background: color-mix(in srgb, var(--brand) 70%, transparent); }
   .lightbox img { width: 100%; border: 1px solid var(--divider); }
+  .large { overflow-x: auto; }
   .bar { position: sticky; top: 0; display: flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0; background: var(--panel); }
   .bar button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 1.4rem; cursor: pointer; }
   .bar button:hover:enabled { background: var(--selected); }
@@ -304,6 +305,8 @@ const appSchema = {
   @media (max-width: 800px) {
     .tools, .feature, .feature.flip, .privacy, .systems { grid-template-columns: 1fr; }
     .feature { gap: 1.5rem; }
+    /* Ajustada al celular se vería más pequeña que en la página: se recorre con el dedo. */
+    .lightbox img { width: 1000px; max-width: none; }
     .feature.flip > :global(.frame) { order: 0; }
     .systems > div + div { padding: 2rem 0 0; border: 0; border-top: 1px solid var(--divider); }
   }
