@@ -49,7 +49,7 @@ Formato:
 ### Idiomas: todo existe en inglés y en español
 
 - **Rutas:** el inglés vive en la raíz (`/steer`) y el español bajo `/es/` (`/es/steer`). Una página nueva se publica en los dos idiomas o no se publica.
-- **Textos:** van en diccionarios `src/i18n/<página>/{types,en,es}.ts` (ejemplo: `src/i18n/pdf-tool/`). El markup vive en `src/components/<página>/<Nombre>Page.astro` con la prop `lang`.
+- **Textos:** van en diccionarios `src/i18n/<página>/{types,en,es}.ts` (ejemplo: `src/i18n/pondif/`). El markup vive en `src/components/<página>/<Nombre>Page.astro` con la prop `lang`.
 - **Rutas de página:**
   - `src/pages/<página>.astro` renderiza `lang="en"`.
   - `src/pages/es/<página>.astro` renderiza `lang="es"`.

@@ -1,0 +1,40 @@
+/* Generado por scripts/build_tokens.py desde design/tokens.json. No editar. */
+:root {
+  --surface: light-dark(#FFFFFF, #17161F);
+  --panel: light-dark(#F5F5F8, #201F2B);
+  --canvas: light-dark(#E8E7EF, #2B2A38);
+  --text: light-dark(#211F30, #EDECF4);
+  --text-muted: light-dark(#5A586C, #B2B0C4);
+  --divider: light-dark(#DAD9E3, #393748);
+  --border: light-dark(#85839A, #8683A0);
+  --action: light-dark(#4A4685, #BDB8EE);
+  --on-action: light-dark(#FFFFFF, #221E52);
+  --action-inverse: light-dark(#BDB8EE, #4A4685);
+  --selected: light-dark(#E6E4F3, #38355A);
+  --on-selected: light-dark(#35316B, #E4E1FB);
+  --success: light-dark(#1D6B4B, #8AD4B0);
+  --success-soft: light-dark(#DFF1E8, #17382B);
+  --error: light-dark(#A8322B, #FFB3AB);
+  --error-soft: light-dark(#FBE9E7, #4A211E);
+  --brand: light-dark(#2E2A5E, #4B4696);
+}
+
+.on-brand {
+  --surface: #17161F;
+  --panel: #201F2B;
+  --canvas: #2B2A38;
+  --text: #EDECF4;
+  --text-muted: #B2B0C4;
+  --divider: #393748;
+  --border: #8683A0;
+  --action: #BDB8EE;
+  --on-action: #221E52;
+  --action-inverse: #4A4685;
+  --selected: #38355A;
+  --on-selected: #E4E1FB;
+  --success: #8AD4B0;
+  --success-soft: #17382B;
+  --error: #FFB3AB;
+  --error-soft: #4A211E;
+  --brand: #2E2A5E;
+}

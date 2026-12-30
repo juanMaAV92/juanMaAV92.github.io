@@ -14,7 +14,7 @@ export type Repo = {
   tags: string[];
   /** optional: marks the repo as featured (highlighted) */
   featured?: boolean;
-  /** optional: internal product page, as its English path (e.g. "/pdf-tool"). If set, the card opens this page (in the current language) instead of the repo. */
+  /** optional: internal product page, as its English path (e.g. "/pondif"). If set, the card opens this page (in the current language) instead of the repo. */
   page?: string;
   /** optional portfolio context shown under the repository description */
   context?: Localized;
@@ -127,18 +127,18 @@ export const projects: Repo[] = [
     },
   },
   {
-    name: 'pdf-tool',
+    name: 'Pondif',
     description: {
-      en: 'Compress, merge, protect and watermark PDFs without an internet connection, from a desktop app or the command line. Built in Python, with releases for macOS and Windows.',
-      es: 'Comprime, une, protege y pone marcas de agua a tus PDF sin conexión, desde una app de escritorio o la línea de comandos. Hecha en Python, con versiones para macOS y Windows.',
+      en: 'Merge, split, compress and protect PDFs without uploading them. Built in Python, for macOS and Windows.',
+      es: 'Une, divide, comprime y protege tus PDF sin subirlos a internet. Hecha en Python, para macOS y Windows.',
     },
-    url: 'https://github.com/juanMaAV92/pdf-tool',
-    tags: ['Python', 'Flet', 'CLI', 'PyPI'],
+    url: '/pondif',
+    tags: ['Python', 'Flet', 'macOS', 'Windows'],
     featured: true,
-    page: '/pdf-tool',
+    page: '/pondif',
     context: {
-      en: 'Desktop app + CLI · works offline · open source',
-      es: 'App de escritorio + CLI · PDFs sin salir de tu equipo · código abierto',
+      en: 'Desktop app · works offline · free, in beta',
+      es: 'App de escritorio · funciona sin conexión · gratis, en beta',
     },
   },
   {

@@ -1,0 +1,319 @@
+---
+import { downloads } from '../../data/downloads';
+import '@fontsource-variable/hanken-grotesk';
+import '../../styles/interaction.css';
+import '../../styles/pondif-tokens.css';
+import I18nHead from '../I18nHead.astro';
+import LangSwitch from '../LangSwitch.astro';
+import Shot from './Shot.astro';
+import pictures from '../../data/pondif-pictures.json';
+import { pondif } from '../../i18n/pondif';
+import { SITE, localePath, localeUrl, type Lang } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pondif[lang];
+const path = '/pondif';
+const release = downloads.pondif;
+// El aviso desaparece solo al enlazar la versión final.
+const beta = release.version.includes('-');
+const og = `${SITE}/pondif/og-${lang}.png`;
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Pondif',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'macOS, Windows',
+  description: t.meta.description,
+  inLanguage: lang,
+  url: localeUrl(lang, path),
+  softwareVersion: release.version,
+  downloadUrl: release.page,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'Juan Manuel Armero Viveros', url: `${SITE}/` },
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/pondif/logo.svg" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content="Juan Manuel Armero Viveros" />
+    <I18nHead lang={lang} path={path} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pondif" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={og} />
+    <script type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+  </head>
+
+  <body>
+    <div class="top on-brand" id="top">
+      <header class="nav">
+        <a class="brand" href="#top">
+          <img src="/pondif/logo.svg" alt="" width="32" height="32" />
+          <span>Pondif</span>
+        </a>
+        <nav>
+          <a class="quiet portfolio" href={localePath(lang, '/')}>{t.nav.portfolio}</a>
+          <LangSwitch lang={lang} path={path} />
+          <a class="quiet" href="#install">{t.nav.download}</a>
+        </nav>
+      </header>
+      <section class="hero">
+        <div class="pitch">
+          <h1>{t.hero.title} <span>{t.hero.promise}</span></h1>
+          <p class="lede">{t.hero.lede}</p>
+          <div class="actions">
+            <a class="btn" href={release.mac}>{t.hero.mac}</a>
+            <a class="btn" href={release.windows}>{t.hero.windows}</a>
+          </div>
+          <p class="facts">{t.hero.facts} {beta && t.hero.beta} <a href="#install">{t.hero.how}</a></p>
+        </div>
+        <div class="window"><Shot name="home" lang={lang} alt={t.hero.alt} zoom={t.zoom} eager /></div>
+      </section>
+    </div>
+
+    <main>
+      <section class="block">
+        <h2>{t.tools.title}</h2>
+        <ul class="tools">
+          {t.tools.items.map((tool) => (
+            <li>
+              <svg viewBox="0 0 112 64" width="112" height="64" aria-hidden="true">
+                <Fragment set:html={pictures[tool.id]} />
+                <path d="M53 27l5 5-5 5" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3>{tool.name}</h3>
+                <p>{tool.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="privacy">
+        <h2>{t.privacy.title}</h2>
+        <p>{t.privacy.text}</p>
+      </section>
+
+      {t.shots.map((shot, i) => (
+        <section class:list={['feature', { flip: i % 2 }]}>
+          <div>
+            <h2>{shot.title}</h2>
+            <p>{shot.text}</p>
+          </div>
+          <Shot name={shot.id} lang={lang} alt={shot.alt} zoom={t.zoom} />
+        </section>
+      ))}
+
+      <section class="block" id="install">
+        <h2>{t.install.title}</h2>
+        <p class="sub">{t.install.sub}</p>
+        <div class="systems">
+          {[{ name: 'Mac', steps: t.install.mac, file: release.mac, get: t.hero.mac },
+            { name: 'Windows', steps: t.install.windows, file: release.windows, get: t.hero.windows }].map((system) => (
+            <div>
+              <h3>{system.name}</h3>
+              <ol>{system.steps.map((step) => <li set:html={step} />)}</ol>
+              <a class="btn" href={system.file}>{system.get}</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>{t.faq.title}</h2>
+        <div class="faq">
+          {t.faq.items.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>{t.contact.title} <a href={localePath(lang, '/#contacto')}>{t.contact.cta}</a></p>
+      <p><a href={localePath(lang, '/')}>{t.footer.by}</a></p>
+    </footer>
+
+    <dialog class="lightbox" aria-label={t.zoom.dialog}>
+      <div class="bar">
+        <button type="button" class="prev" aria-label={t.zoom.prev}>‹</button>
+        <span class="count" aria-live="polite"></span>
+        <button type="button" class="next" aria-label={t.zoom.next}>›</button>
+        <button type="button" class="close" aria-label={t.zoom.close}>✕</button>
+      </div>
+      <div class="large"><img alt="" /></div>
+    </dialog>
+
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+      const large = dialog.querySelector('img')!;
+      const count = dialog.querySelector('.count')!;
+      const prev = dialog.querySelector<HTMLButtonElement>('.prev')!;
+      const next = dialog.querySelector<HTMLButtonElement>('.next')!;
+      const shots = Array.from(document.querySelectorAll<HTMLButtonElement>('.zoomable'));
+      let current = 0;
+
+      const show = (index: number) => {
+        if (index < 0 || index >= shots.length) return;
+        current = index;
+        const image = shots[index].querySelector('img')!;
+        // Una captura diferida aún no tiene currentSrc: se elige igual que el <picture>.
+        const dark = shots[index].querySelector('source')!;
+        large.src = matchMedia(dark.media).matches ? dark.srcset : image.src;
+        large.alt = image.alt;
+        count.textContent = `${index + 1} / ${shots.length}`;
+        prev.disabled = index === 0;
+        next.disabled = index === shots.length - 1;
+        dialog.scrollTop = 0;
+        large.parentElement!.scrollLeft = 0;
+      };
+
+      shots.forEach((shot, index) =>
+        shot.addEventListener('click', () => {
+          show(index);
+          dialog.showModal();
+        }),
+      );
+      prev.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+      dialog.addEventListener('close', () => shots[current].focus());
+    </script>
+  </body>
+</html>
+
+<!-- Los colores salen solo de pondif-tokens.css, que genera el repo de la app. -->
+<style is:global>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--surface); color: var(--text-muted); line-height: 1.55;
+    font: 400 1.0625rem/1.55 'Hanken Grotesk Variable', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, strong { color: var(--text); }
+  h1, h2 { text-wrap: balance; letter-spacing: -0.02em; line-height: 1.1; font-weight: 700; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
+  h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); }
+  h3 { font-size: 1.125rem; font-weight: 700; }
+  img { max-width: 100%; height: auto; display: block; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<style>
+  .nav, main, footer { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 1.25rem; font-weight: 700; color: var(--text); text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 1.25rem; color: var(--text-muted); --ls-active: var(--text); --ls-opacity: 1; }
+  .quiet { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; }
+  .quiet:hover { color: var(--text); }
+
+  .top { background: var(--brand); color: var(--text-muted); overflow: clip; }
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: 600px; padding: 2.5rem max(1.25rem, 50vw - 560px) 4rem; }
+  .pitch { width: min(30rem, 40vw); }
+  .pitch h1 { font-size: clamp(2.75rem, 4.7vw, 4rem); line-height: 1.05; }
+  .pitch h1 span { display: block; margin-top: 1rem; color: var(--action); font-size: 1.625rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+  .lede { margin-top: 1rem; font-size: 1.1875rem; }
+  /* La ventana sigue fuera de la pantalla: se recortan la derecha y el pie. */
+  .window { position: absolute; inset: 1.5rem 0 0 calc(50vw + 1.5rem); }
+  .window :global(.frame) { height: 100%; border-width: 1px 0 0 1px; border-radius: 14px 0 0 0; }
+  .window :global(img) { width: max(1000px, 62vw); max-width: none; }
+  .facts a { color: var(--action); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0.9rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 8px; background: var(--action); color: var(--on-action); font-weight: 600; text-decoration: none; }
+  .btn:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  .block { padding-top: clamp(4rem, 9vw, 7rem); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; margin-top: 1.5rem; list-style: none; }
+  .tools li { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--divider); }
+  .tools svg { flex: none; }
+
+  .feature { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: center; padding-top: clamp(4rem, 8vw, 6rem); }
+  .feature p { margin-top: 0.9rem; }
+  .feature.flip { grid-template-columns: 2fr 1fr; }
+  .feature.flip > :global(.frame) { order: -1; }
+
+  .privacy { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 4rem; margin-top: clamp(4rem, 9vw, 7rem); padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 16px; background: var(--selected); color: var(--on-selected); }
+  .privacy h2 { color: inherit; }
+  .privacy p { font-size: 1.1875rem; }
+
+  .sub { margin-top: 0.9rem; max-width: 62ch; }
+  .systems { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin: 2rem 0; }
+  .systems > div + div { padding-left: 4rem; border-left: 1px solid var(--divider); }
+  .systems > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .systems .btn { margin-top: auto; }
+  ol { margin: 0.75rem 0 1.25rem; padding-left: 1.4rem; }
+  ol li { padding: 0.35rem 0 0.35rem 0.35rem; }
+  ol li::marker { color: var(--action); font-weight: 700; }
+
+  .faq { margin-top: 1.5rem; border-top: 1px solid var(--divider); }
+  details { border-bottom: 1px solid var(--divider); }
+  summary { padding: 0.9rem 0; color: var(--text); font-weight: 600; cursor: pointer; }
+  details p { max-width: 68ch; padding: 0 0 1.2rem; }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(4rem, 9vw, 7rem); padding: 1.75rem 0 2.5rem; border-top: 1px solid var(--divider); }
+  footer a { display: inline-block; padding: 0.6rem 0; color: var(--action); }
+
+  .lightbox { width: min(1640px, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0 1rem 1rem; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); }
+  .lightbox::backdrop { background: color-mix(in srgb, var(--brand) 70%, transparent); }
+  .lightbox img { width: 100%; border: 1px solid var(--divider); }
+  .large { overflow-x: auto; }
+  .bar { position: sticky; top: 0; display: flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0; background: var(--panel); }
+  .bar button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 1.4rem; cursor: pointer; }
+  .bar button:hover:enabled { background: var(--selected); }
+  .bar button:disabled { opacity: 0.35; cursor: default; }
+  .count { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .close { margin-left: auto; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding: 2rem 0 0 max(1.25rem, 50vw - 560px); }
+    .pitch { width: auto; max-width: 34rem; padding-right: 1.25rem; }
+    .window { position: static; height: 20rem; margin-top: 2.25rem; }
+    .window :global(img) { width: max(600px, 100vw); }
+  }
+  @media (max-width: 800px) {
+    .tools, .feature, .feature.flip, .privacy, .systems { grid-template-columns: 1fr; }
+    .feature { gap: 1.5rem; }
+    /* Ajustada al celular se vería más pequeña que en la página: se recorre con el dedo. */
+    .lightbox img { width: 1000px; max-width: none; }
+    .feature.flip > :global(.frame) { order: 0; }
+    .systems > div + div { padding: 2rem 0 0; border: 0; border-top: 1px solid var(--divider); }
+  }
+  @media (max-width: 520px) {
+    .portfolio { display: none; }
+    .tools li { gap: 1rem; }
+    .tools svg { width: 84px; height: 48px; }
+    .actions .btn { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
