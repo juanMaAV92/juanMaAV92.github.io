@@ -97,6 +97,21 @@ export const experience: Job[] = [
 // ─────────────────────────────────────────────────────────────
 export const projects: Repo[] = [
   {
+    name: 'Fundación Larimar',
+    description: {
+      en: 'Web platform for a nonprofit that provides psychosocial support: public website, workshop registration, verifiable certificates and an admin panel.',
+      es: 'Plataforma web para una fundación de acompañamiento psicosocial: sitio público, inscripción a talleres, certificados verificables y panel administrativo.',
+    },
+    url: '/larimar',
+    tags: ['Next.js', 'TypeScript', 'Supabase'],
+    featured: true,
+    page: '/larimar',
+    context: {
+      en: 'Client work · launching soon',
+      es: 'Trabajo para cliente · próximo lanzamiento',
+    },
+  },
+  {
     name: 'cuentas-claras',
     description: {
       en: 'Self-hosted budgeting and investments app that replaced a family spreadsheet. TypeScript monorepo: React SPA + Hono API, SQLite with rehearsed migrations, verified backups and invite-only auth with passkeys.',

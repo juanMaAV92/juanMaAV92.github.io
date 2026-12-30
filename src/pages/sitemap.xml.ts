@@ -5,6 +5,7 @@ import { DEFAULT_LANG, LANGS, localeUrl } from '../i18n/site';
 
 const PAGES: { path: string; priority: string }[] = [
   { path: '/', priority: '1.0' },
+  { path: '/larimar', priority: '0.8' },
   { path: '/pdf-tool', priority: '0.8' },
   { path: '/steer', priority: '0.8' },
   { path: '/cuentas-claras', priority: '0.8' },

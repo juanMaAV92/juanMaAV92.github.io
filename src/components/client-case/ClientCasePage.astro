@@ -1,0 +1,232 @@
+---
+// Plantilla única para trabajos de clientes. Usa la marca del portafolio (la de la portada):
+// la marca del cliente solo aparece dentro de las capturas.
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource-variable/fraunces';
+import '../../styles/interaction.css';
+import I18nHead from '../I18nHead.astro';
+import LangSwitch from '../LangSwitch.astro';
+import CaseShot from './CaseShot.astro';
+import { localePath, type Lang } from '../../i18n/site';
+import { caseLabels, type ClientCaseDict, type ClientCaseImage } from '../../i18n/client-case';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  t: ClientCaseDict;
+  images: { hero: ClientCaseImage; shots: ClientCaseImage[]; phones: ClientCaseImage[] };
+}
+const { lang, path, t, images } = Astro.props;
+const l = caseLabels[lang];
+const home = localePath(lang, '/');
+const contact = localePath(lang, '/#contacto');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%96%AE%3C/text%3E%3C/svg%3E" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content="Juan Manuel Armero Viveros" />
+    <meta name="theme-color" content="#0d0f12" />
+    <I18nHead lang={lang} path={path} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content="https://juanmaav92.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav" aria-label={l.navLabel}>
+        <a href={home}><span class="sigil" aria-hidden="true">←</span> {l.back}</a>
+        <span class="nav-end"><LangSwitch lang={lang} path={path} /><a class="nav-talk" href={contact}>{l.talk}</a></span>
+      </nav>
+
+      <main>
+        <header class="hero">
+          <p class="prompt"><span class="sigil">$</span> cat ~/clients/{t.slug}</p>
+          <p class="kicker">{l.kicker}</p>
+          <h1>{t.title}</h1>
+          <p class="lede">{t.lede}</p>
+          <dl class="facts">
+            {t.facts.map((f) => <div><dt>{f.term}</dt><dd>{f.value}</dd></div>)}
+          </dl>
+        </header>
+
+        <CaseShot image={images.hero} text={t.hero} group="desktop" zoom={l.zoom} eager />
+
+        <section class="block split">
+          <h2>{l.need}</h2>
+          <p class="big">{t.need}</p>
+        </section>
+
+        <section class="block">
+          <h2>{l.solution}</h2>
+          <ul class="solution">
+            {t.solution.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>{l.screens}</h2>
+          <div class="shots">
+            {images.shots.map((img, i) => <CaseShot image={img} text={t.shots[i]} group="desktop" zoom={l.zoom} />)}
+          </div>
+          <div class="phones">
+            {images.phones.map((img, i) => <CaseShot image={img} text={t.phones[i]} group="mobile" zoom={l.zoom} />)}
+          </div>
+          <p class="note">{t.note}</p>
+        </section>
+
+        <section class="block split">
+          <h2>{l.inside}</h2>
+          <div>
+            <p class="big">{t.inside.title}</p>
+            <ul class="inside">{t.inside.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        </section>
+
+        <section class="cta">
+          <h2>{l.ctaTitle}</h2>
+          <p>{l.ctaBody}</p>
+          <a class="cta-btn" href={contact}>{l.ctaButton} <span aria-hidden="true">→</span></a>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="lightbox" aria-label={l.zoom.dialog}>
+      <div class="lb-inner"><img alt="" /></div>
+      <button type="button" class="lb-close" aria-label={l.zoom.close}>✕</button>
+      <button type="button" class="lb-nav lb-prev" aria-label={l.zoom.prev}>‹</button>
+      <button type="button" class="lb-nav lb-next" aria-label={l.zoom.next}>›</button>
+      <p class="lb-count" aria-live="polite"></p>
+    </dialog>
+
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+      const lbImg = dialog?.querySelector('img');
+      const lbCount = dialog?.querySelector<HTMLElement>('.lb-count');
+      const lbPrev = dialog?.querySelector<HTMLButtonElement>('.lb-prev');
+      const lbNext = dialog?.querySelector<HTMLButtonElement>('.lb-next');
+      let group: HTMLButtonElement[] = [];
+      let idx = 0;
+      const show = (i: number) => {
+        if (!dialog || !lbImg) return;
+        idx = Math.max(0, Math.min(group.length - 1, i));
+        const img = group[idx]?.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        dialog.scrollTop = 0;
+        // Capturas de celular: completas en la pantalla, sin scroll.
+        dialog.classList.toggle('fit', group[idx].dataset.group === 'mobile');
+        if (lbPrev) lbPrev.disabled = idx === 0;
+        if (lbNext) lbNext.disabled = idx === group.length - 1;
+        if (lbCount) lbCount.textContent = `${idx + 1} / ${group.length}`;
+      };
+      const all = Array.from(document.querySelectorAll<HTMLButtonElement>('.zoomable'));
+      all.forEach((btn) => btn.addEventListener('click', () => {
+        group = all.filter((b) => b.dataset.group === btn.dataset.group);
+        show(group.indexOf(btn));
+        dialog?.showModal();
+      }));
+      lbPrev?.addEventListener('click', () => show(idx - 1));
+      lbNext?.addEventListener('click', () => show(idx + 1));
+      dialog?.querySelector('.lb-close')?.addEventListener('click', () => dialog.close());
+      dialog?.addEventListener('click', (e) => {
+        const el = e.target as HTMLElement;
+        if (el === dialog || el.classList.contains('lb-inner')) dialog.close();
+      });
+      dialog?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show(idx + 1);
+        if (e.key === 'ArrowLeft') show(idx - 1);
+      });
+      dialog?.addEventListener('close', () => group[idx]?.focus({ preventScroll: true }));
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0d0f12; --bg-soft: #14171c; --ink: #d7dce3; --muted: #8793a3; --line: #20252d;
+    --accent: #6ee7a8; --amber: #e8c07d;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    --ls-active: var(--accent); --ls-hover: var(--accent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+</style>
+
+<style>
+  .wrap { width: min(100% - 2rem, 1080px); margin-inline: auto; }
+  .sigil { color: var(--accent); }
+  .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; font-size: 0.82rem; }
+  .nav a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; text-decoration: none; }
+  .nav a:hover { color: var(--accent); }
+  .nav-end { display: flex; align-items: center; gap: 1.2rem; }
+
+  .hero { padding: 4.5rem 0 3.5rem; }
+  .prompt { color: var(--muted); font-size: 0.86rem; overflow-wrap: anywhere; }
+  .kicker { margin-top: 1.6rem; color: var(--amber); font-size: 0.9rem; }
+  h1, .cta h2 { font-family: var(--display); font-weight: 420; color: #fff; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
+  h1 { max-width: 17ch; margin: 0.5rem 0 1.4rem; font-size: clamp(2.5rem, 7vw, 4.6rem); }
+  .lede { max-width: 62ch; color: #aab2bd; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 0.82rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin-top: 0.2rem; }
+
+  .block { margin-top: 5.5rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .block h2 { font-family: var(--mono); font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .split { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; }
+  .big { max-width: 34ch; font-family: var(--display); font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.32; color: #fff; }
+  .split > .big { max-width: 40ch; }
+  .solution { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; margin-top: 1.8rem; list-style: none; }
+  .solution h3 { font-size: 1rem; color: #fff; }
+  .solution p { margin-top: 0.35rem; color: #aab2bd; font-size: 0.9rem; }
+  .inside { margin-top: 1.5rem; list-style: none; }
+  .inside li { padding: 0.9rem 0; border-top: 1px solid var(--line); color: #aab2bd; font-size: 0.9rem; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; margin-top: 1.8rem; }
+  .shots > :global(:first-child) { grid-column: 1 / -1; }
+  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); justify-content: center; gap: 1.5rem; margin-top: 2.5rem; }
+  .note { max-width: 70ch; margin: 2.2rem auto 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+  .cta { margin: 6rem 0 5rem; padding: 3.5rem 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft); text-align: center; }
+  .cta h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+  .cta p { max-width: 48ch; margin: 0.9rem auto 1.8rem; color: #aab2bd; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 54px; padding: 0 1.8rem; border-radius: 8px; background: var(--accent); color: #0d0f12; font-weight: 700; text-decoration: none; }
+  .cta-btn:hover { background: #8df0bd; }
+
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: transparent; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+  .lightbox::backdrop { background: rgba(5, 7, 9, 0.9); }
+  .lb-inner { min-height: 100%; display: flex; align-items: flex-start; justify-content: center; padding: 4rem 4.5rem 3.5rem; }
+  .lb-inner img { width: min(100%, 1400px); height: auto; margin: auto 0; border-radius: 10px; }
+  .lightbox.fit .lb-inner { align-items: center; }
+  .lightbox.fit .lb-inner img { width: auto; max-width: 100%; max-height: calc(100dvh - 7.5rem); }
+  .lb-close, .lb-nav { position: fixed; border: 1px solid var(--line); border-radius: 50%; background: var(--bg-soft); color: var(--accent); cursor: pointer; }
+  .lb-close { top: 14px; right: 14px; width: 44px; height: 44px; }
+  .lb-nav { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 1.6rem; line-height: 1; }
+  .lb-prev { left: 12px; } .lb-next { right: 12px; }
+  .lb-nav:disabled { opacity: 0.3; cursor: default; }
+  .lb-count { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); font-size: 0.75rem; }
+
+  @media (max-width: 760px) {
+    .hero { padding: 2.5rem 0 2.5rem; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .split, .solution, .shots { grid-template-columns: 1fr; }
+    .split { gap: 1.2rem; }
+    .block { margin-top: 4rem; }
+    .phones { gap: 0.9rem; }
+    .cta-btn { padding: 0 1.1rem; font-size: 0.86rem; }
+    .lb-inner { padding: 4.2rem 0.75rem 4.5rem; }
+    .lb-nav { top: auto; bottom: 10px; transform: none; }
+  }
+</style>

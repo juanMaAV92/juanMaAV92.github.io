@@ -30,6 +30,13 @@ Formato:
 - `width` y `height` declarados en el `<img>`.
 - `loading="lazy"` en todas menos la primera.
 
+### Productos propios y trabajos para clientes
+
+- **Productos propios:** cada página usa la marca de su producto (logo, colores y tipografía).
+- **Trabajos para clientes:** todos usan la misma plantilla, `src/components/client-case/ClientCasePage.astro`, con la marca del portafolio. No se copian el logo, los colores ni la tipografía del cliente; su marca solo aparece dentro de las capturas.
+- Un caso nuevo solo agrega sus textos (`src/i18n/<caso>/{en,es}.ts`), sus imágenes y sus dos rutas. Ejemplo: `larimar`.
+- Se publica solo con permiso del cliente, con datos ficticios en las capturas y sin enlazar entornos de prueba.
+
 ### Videos de demo
 
 - **Origen:** se graban sobre la app real. No se recrea la interfaz.
