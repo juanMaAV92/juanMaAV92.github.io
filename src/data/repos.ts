@@ -129,8 +129,8 @@ export const projects: Repo[] = [
   {
     name: 'Pondif',
     description: {
-      en: 'Desktop app to merge, split, organize, compress, convert and protect PDFs. Files never leave the computer. Built in Python, with installers for macOS and Windows.',
-      es: 'App de escritorio para unir, dividir, organizar, comprimir, convertir y proteger tus PDF. Los archivos no salen del computador. Hecha en Python, con instaladores para macOS y Windows.',
+      en: 'Merge, split, compress and protect PDFs without uploading them. Built in Python, for macOS and Windows.',
+      es: 'Une, divide, comprime y protege tus PDF sin subirlos a internet. Hecha en Python, para macOS y Windows.',
     },
     url: '/pondif',
     tags: ['Python', 'Flet', 'macOS', 'Windows'],

@@ -2,14 +2,14 @@ import type { PondifDict } from './types';
 
 const es: PondifDict = {
   meta: {
-    title: 'Pondif: une, divide y edita tus PDF en tu computador',
+    title: 'Pondif: une, divide y protege tus PDF en tu computador',
     description:
       'App gratis para macOS y Windows: une, divide, organiza, comprime, convierte, marca y protege tus PDF. Tus archivos no salen de tu computador.',
   },
   nav: { portfolio: 'Portafolio', download: 'Descargar' },
   hero: {
-    title: 'Tus PDF, sin salir de tu computador',
-    lede: 'Une, divide, organiza, comprime, convierte, marca y protege tus documentos con una sola app. Pondif viene de «Puedo dar forma».',
+    title: 'Une, divide y protege tus PDF sin subirlos a internet',
+    lede: 'Pondif es una app para Mac y Windows que funciona sin internet. Úsala para juntar documentos, sacar las páginas que necesitas o ponerle contraseña a un archivo.',
     mac: 'Descargar para Mac',
     windows: 'Descargar para Windows',
     facts: 'Gratis, sin anuncios y sin crear una cuenta.',
@@ -31,7 +31,7 @@ const es: PondifDict = {
       { id: 'merge', name: 'Unir PDFs', desc: 'Combina varios documentos en uno, en el orden que elijas.' },
       { id: 'split', name: 'Dividir PDF', desc: 'Sepáralo por rangos, página por página o cada cierto número de páginas.' },
       { id: 'organize', name: 'Organizar páginas', desc: 'Rota, reordena, elimina, extrae y duplica páginas.' },
-      { id: 'compress', name: 'Comprimir PDF', desc: 'Elige un tamaño objetivo en MB para uno o varios PDF y Pondif se acerca todo lo posible.' },
+      { id: 'compress', name: 'Comprimir PDF', desc: 'Indica cuántos MB quieres que pese cada PDF y Pondif se acerca lo más posible.' },
       { id: 'images2pdf', name: 'Imágenes a PDF', desc: 'Junta fotos JPG y PNG en un solo PDF, o crea uno por imagen.' },
       { id: 'pdf2images', name: 'PDF a imágenes', desc: 'Guarda cada página como una imagen JPG o PNG.' },
       { id: 'watermark', name: 'Marca de agua', desc: 'Repite un texto en diagonal sobre todas las páginas.' },
@@ -59,28 +59,28 @@ const es: PondifDict = {
     },
   ],
   privacy: {
-    title: 'Tus archivos se quedan contigo',
-    text: 'Muchas páginas para editar PDF te piden subir tus documentos. Pondif hace todo el trabajo en tu computador. Solo usa internet para revisar si hay una versión nueva, y nunca envía tus archivos.',
+    title: 'Tus archivos se quedan en tu computador',
+    text: 'Pondif los procesa ahí mismo y nunca los envía. Solo se conecta a internet para revisar si hay una versión nueva.',
   },
   install: {
     title: 'Cómo instalarla',
-    sub: 'Al abrirla por primera vez, tu sistema muestra un aviso de seguridad porque todavía no conoce al desarrollador. Comprueba que descargaste el instalador desde esta página y sigue estos pasos.',
+    sub: 'La primera vez puede aparecer un aviso de seguridad, porque tu sistema no reconoce al desarrollador. Antes de seguir, revisa que hayas descargado el instalador desde esta página.',
     mac: [
       'Abre el archivo <strong>.dmg</strong> y arrastra Pondif a <strong>Aplicaciones</strong>.',
       'Ábrela desde Aplicaciones y cierra el aviso de macOS.',
-      'Entra a <strong>Ajustes del Sistema</strong>, <strong>Privacidad y seguridad</strong>, y baja hasta Seguridad.',
-      'Pulsa <strong>Abrir igualmente</strong> y confirma con tu contraseña o Touch ID.',
+      'Entra a <strong>Configuración del Sistema</strong>, <strong>Privacidad y seguridad</strong>, y baja hasta Seguridad.',
+      'Haz clic en <strong>Abrir de todos modos</strong> y confirma con tu contraseña o Touch ID.',
     ],
     windows: [
       'Abre el instalador <strong>.exe</strong>.',
-      'Si aparece SmartScreen, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.',
+      'Si aparece SmartScreen, haz clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>.',
       'Sigue los pasos del instalador.',
     ],
   },
   faq: {
     title: 'Preguntas frecuentes',
     items: [
-      { q: '¿Es gratis?', a: 'Sí. No tiene anuncios, límites de uso ni cuentas.' },
+      { q: '¿Es gratis?', a: 'Sí. No hay anuncios ni límites de uso, y no tienes que registrarte.' },
       { q: '¿Funciona sin internet?', a: 'Sí. Todas las herramientas funcionan sin conexión.' },
       { q: '¿En qué computadores funciona?', a: 'En Mac, con chip Apple o Intel, y en Windows.' },
       { q: '¿Cómo se actualiza?', a: 'La app te avisa cuando hay una versión nueva. Descargas el instalador y lo abres; tus ajustes se conservan.' },
