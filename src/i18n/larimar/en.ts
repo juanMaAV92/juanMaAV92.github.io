@@ -3,11 +3,11 @@ import type { ClientCaseDict } from '../client-case';
 const en: ClientCaseDict = {
   meta: {
     title: 'Fundación Larimar · Client work · Juan Manuel Armero',
-    description: 'Web platform for a nonprofit: public website, workshop registration with no account, verifiable certificates and an admin panel.',
+    description: 'Web platform for a nonprofit: public website, workshop registration without an account, verifiable certificates and an admin panel.',
   },
   slug: 'fundacion-larimar',
-  title: 'From registration to certificate, in one place.',
-  lede: 'Web platform for a nonprofit that provides psychosocial support. It presents their work, takes workshop registrations and gives the team one panel to manage it all.',
+  title: 'Website and workshop registration for Fundación Larimar',
+  lede: 'I designed and built the platform for a nonprofit that provides psychosocial support. The website presents its work and takes workshop registrations, and the team runs it from an admin panel.',
   facts: [
     { term: 'Client', value: 'Fundación Larimar' },
     { term: 'My work', value: 'Design, development and infrastructure' },
@@ -16,27 +16,27 @@ const en: ClientCaseDict = {
   ],
   need: 'The foundation needed to show its projects and offer workshops with limited seats, without asking people to create an account or relying on a developer to publish.',
   solution: [
-    { title: 'Public website', body: 'Projects, workshops and contact, designed to read well on a phone and be found in search.' },
-    { title: 'Registration with no account', body: 'People pick a date, leave their details, and their seat is held for a limited time.' },
+    { title: 'Public website', body: 'Projects, workshops and contact. It reads well on a phone and is set up to be found in search.' },
+    { title: 'Registration without an account', body: 'People pick a date, leave their details, and their seat is held for a limited time.' },
     { title: 'Verifiable certificates', body: 'Each certificate carries a QR code that anyone can check on the website.' },
     { title: 'Admin panel', body: 'The team publishes workshops, confirms payments, prints attendance lists and downloads reports.' },
   ],
   hero: { caption: 'Website home page', alt: 'Fundación Larimar home page with links to its projects and workshops' },
   shots: [
     { caption: 'Workshops published by the team', alt: 'List of workshops with duration and facilitators' },
-    { caption: 'Registration with date, price and seats in view', alt: 'Registration form next to a summary of the chosen date' },
-    { caption: 'Public check of a certificate', alt: 'Page confirming that a certificate is valid' },
+    { caption: 'Registration page with date, price and available seats', alt: 'Registration form next to a summary of the chosen date' },
+    { caption: 'Checking a certificate on the public site', alt: 'Page confirming that a certificate is valid' },
   ],
   phones: [
     { caption: 'Home page on a phone', alt: 'Website home page on a phone' },
     { caption: 'Registration on a phone', alt: 'Workshop registration on a phone' },
   ],
   inside: {
-    title: 'Taking care of the data is part of the design.',
+    title: 'Seats, data and payments',
     items: [
-      'The database controls the seats, so two people can’t end up with the same spot.',
+      'The database controls the seats, so a workshop can’t be overbooked.',
       'Each registration stores the date and version of the consent the person accepted.',
-      'The panel requires an authorized account and checks the session twice before showing any information.',
+      'The panel requires an authorized account and checks the session again before showing any information.',
       'Online payments are integrated and awaiting final testing before launch.',
     ],
   },
