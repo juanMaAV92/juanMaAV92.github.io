@@ -2,8 +2,8 @@ import type { HomeDict } from './types';
 
 const en: HomeDict = {
   meta: {
-    titleSuffix: 'Backend Engineer & Tech Lead',
-    jobTitle: 'Backend Engineer & Tech Lead',
+    titleSuffix: 'Technology Lead',
+    jobTitle: 'Technology Lead',
   },
   hero: {
     ctaOpenSource: 'Open source',
@@ -22,7 +22,7 @@ const en: HomeDict = {
     emailLabel: 'email',
     emailPlaceholder: 'jane@company.com',
     messageLabel: 'message',
-    messagePlaceholder: 'Tell me about the role or project…',
+    messagePlaceholder: 'Tell me about your project…',
     send: 'send',
     retry: 'Try again',
     status: {
