@@ -26,13 +26,13 @@ export const caseLabels = {
   en: {
     navLabel: 'Main', back: 'portfolio', talk: 'Let’s talk', kicker: 'Client work',
     need: 'The need', solution: 'What I built', screens: 'On screen', inside: 'Under the hood',
-    ctaTitle: 'Need something similar?', ctaBody: 'Tell me what your organization needs and we’ll figure out where to start.', ctaButton: 'Tell me about your project',
+    ctaTitle: 'Need something similar?', ctaBody: 'Tell me what your organization needs and we’ll figure out where to start.', ctaButton: 'Get in touch',
     zoom: { label: 'Enlarge screenshot', hint: 'Enlarge ⤢', dialog: 'Enlarged screenshot', close: 'Close', prev: 'Previous screenshot', next: 'Next screenshot' },
   },
   es: {
     navLabel: 'Principal', back: 'portafolio', talk: 'Hablemos', kicker: 'Trabajo para cliente',
     need: 'La necesidad', solution: 'Lo que construí', screens: 'En pantalla', inside: 'Por dentro',
-    ctaTitle: '¿Necesitas algo parecido?', ctaBody: 'Cuéntame qué necesita tu organización y vemos por dónde empezar.', ctaButton: 'Cuéntame tu proyecto',
+    ctaTitle: '¿Necesitas algo parecido?', ctaBody: 'Cuéntame qué necesita tu organización y vemos por dónde empezar.', ctaButton: 'Escríbeme',
     zoom: { label: 'Ampliar captura', hint: 'Ampliar ⤢', dialog: 'Captura ampliada', close: 'Cerrar', prev: 'Captura anterior', next: 'Captura siguiente' },
   },
 } satisfies Record<Lang, unknown>;

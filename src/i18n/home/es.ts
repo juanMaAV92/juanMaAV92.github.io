@@ -13,7 +13,7 @@ const es: HomeDict = {
     contactLinksLabel: 'Enlaces de contacto',
     stackLabel: 'Stack técnico',
   },
-  sections: { experience: 'Experiencia', projects: 'Proyectos', openSource: 'Open source', contact: 'Contacto' },
+  sections: { experience: 'Experiencia', projects: 'Proyectos', openSource: 'Código abierto', contact: 'Contacto' },
   form: {
     prompt: 'envíame un mensaje',
     subject: 'Nuevo mensaje desde juanMaAV92.github.io (ES)',

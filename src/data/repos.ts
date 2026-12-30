@@ -46,8 +46,8 @@ export const experience: Job[] = [
     companyUrl: 'https://www.naowee.com/',
     period: { en: '2025 — Present', es: '2025 — Actualidad' },
     summary: {
-      en: 'I lead technology for social-impact initiatives in Colombian sport. I designed the platform architecture every project builds on, the CI/CD tooling that speeds up the team’s deployments, and our delivery processes, while staying hands-on with backend.',
-      es: 'Lidero la tecnología de iniciativas de impacto social para el deporte colombiano. Diseñé la arquitectura de plataforma sobre la que se construyen todos los proyectos, el tooling de CI/CD que agiliza los deploys del equipo y nuestros procesos de entrega, sin dejar de programar backend.',
+      en: 'I designed the architecture our projects share, the CI/CD tools that speed up deployments and the team’s delivery processes. I still write backend code.',
+      es: 'Diseñé la arquitectura que comparten los proyectos, las herramientas de CI/CD que agilizan los despliegues y los procesos de entrega del equipo. Sigo programando en el backend.',
     },
     tags: ['Go', 'Kotlin', 'AWS', 'CI/CD'],
   },
@@ -57,22 +57,22 @@ export const experience: Job[] = [
     companyUrl: 'https://y.uno/es',
     period: { en: '2023 — 2025', es: '2023 — 2025' },
     summary: {
-      en: 'Backend developer across two payment teams. On core-payment, built payment orchestrations — Google Pay, PIX, cards — and features like installments. On checkout-payment, owned backend for the mobile SDKs: logging and event pipelines for production debugging, plus backend-driven checkout styling. Part of the payment on-call rotation for production incidents.',
-      es: 'Desarrollador backend en dos equipos de pagos. En core-payment construí orquestaciones de pago (Google Pay, PIX, tarjetas) y funcionalidades como cuotas. En checkout-payment fui responsable del backend de los SDK móviles: pipelines de logs y eventos para depurar en producción, y estilos del checkout definidos desde el backend. Hice parte de la rotación on-call de pagos para incidentes en producción.',
+      en: 'I worked on two payment teams. On core-payment, I built payment orchestrations (Google Pay, PIX, cards) and features like installments. On checkout-payment, I owned the backend for the mobile SDKs, including the logging and event pipelines we used to debug production and the checkout styles served from the backend. I was also part of the on-call rotation for payment incidents.',
+      es: 'Trabajé en dos equipos de pagos. En core-payment construí orquestaciones de pago (Google Pay, PIX, tarjetas) y funcionalidades como las cuotas. En checkout-payment fui responsable del backend de los SDK móviles, con los logs y eventos que usábamos para depurar en producción y los estilos del checkout definidos desde el backend. También hice turnos de guardia para atender incidentes de pagos.',
     },
     tags: ['Go', 'Kotlin', 'Vert.x', 'Payments'],
   },
   {
     role: {
-      en: 'Instrumentation Engineer — Dams & Civil Infrastructure',
-      es: 'Ingeniero de instrumentación — Presas e infraestructura civil',
+      en: 'Instrumentation Engineer, Dams & Civil Infrastructure',
+      es: 'Ingeniero de instrumentación, presas e infraestructura civil',
     },
     company: 'Celsia Energía',
     companyUrl: 'https://www.celsia.com/es/',
     period: { en: '2019 — 2023', es: '2019 — 2023' },
     summary: {
-      en: 'Owned the dam-safety instrumentation & control program for hydroelectric plants — modernizing geodetic and hydroclimatological monitoring (sensors, processing and communications) and managing engineering projects end to end.',
-      es: 'Responsable del programa de instrumentación y control para la seguridad de presas en centrales hidroeléctricas: modernicé el monitoreo geodésico e hidroclimatológico (sensores, procesamiento y comunicaciones) y gestioné proyectos de ingeniería de principio a fin.',
+      en: 'I was responsible for the dam safety instrumentation and control program at hydroelectric plants. I modernized geodetic and hydroclimatological monitoring (sensors, processing and communications) and managed engineering projects from start to finish.',
+      es: 'Fui responsable del programa de instrumentación y control para la seguridad de presas en centrales hidroeléctricas. Modernicé el monitoreo geodésico e hidroclimatológico (sensores, procesamiento y comunicaciones) y gestioné proyectos de ingeniería de principio a fin.',
     },
     tags: ['Instrumentation', 'Data', 'Control', 'Project Mgmt'],
   },
@@ -85,8 +85,8 @@ export const experience: Job[] = [
     companyUrl: 'https://www.sena.edu.co/es-co/Paginas/default.aspx',
     period: { en: '2016 — 2018', es: '2016 — 2018' },
     summary: {
-      en: 'Taught industrial automation — pneumatics, hydraulics, electrical and PLC-based process control — and led applied research on PID controller-tuning methodologies for continuous process plants.',
-      es: 'Enseñé automatización industrial (neumática, hidráulica, electricidad y control de procesos con PLC) y lideré investigación aplicada en metodologías de sintonización de controladores PID para plantas de proceso continuo.',
+      en: 'I taught industrial automation (pneumatics, hydraulics, electrical systems and process control with PLCs) and led applied research on tuning PID controllers for continuous process plants.',
+      es: 'Enseñé automatización industrial (neumática, hidráulica, electricidad y control de procesos con PLC) y lideré una investigación aplicada sobre cómo sintonizar controladores PID en plantas de proceso continuo.',
     },
     tags: ['PLC', 'Process Control', 'Research', 'Teaching'],
   },
@@ -99,8 +99,8 @@ export const projects: Repo[] = [
   {
     name: 'Fundación Larimar',
     description: {
-      en: 'Web platform for a nonprofit that provides psychosocial support: public website, workshop registration, verifiable certificates and an admin panel.',
-      es: 'Plataforma web para una fundación de acompañamiento psicosocial: sitio público, inscripción a talleres, certificados verificables y panel administrativo.',
+      en: 'Website for a nonprofit that provides psychosocial support, with workshop registration, verifiable certificates and an admin panel for the team.',
+      es: 'Sitio web para una fundación de acompañamiento psicosocial, con inscripción a talleres, certificados verificables y un panel para que el equipo lo administre.',
     },
     url: '/larimar',
     tags: ['Next.js', 'TypeScript', 'Supabase'],
@@ -114,8 +114,8 @@ export const projects: Repo[] = [
   {
     name: 'cuentas-claras',
     description: {
-      en: 'Self-hosted budgeting and investments app that replaced a family spreadsheet. TypeScript monorepo: React SPA + Hono API, SQLite with rehearsed migrations, verified backups and invite-only auth with passkeys.',
-      es: 'App self-hosted de presupuesto e inversiones que reemplazó un sheet familiar. Monorepo en TypeScript: SPA en React + API en Hono, SQLite con migraciones ensayadas, backups verificados y acceso solo por invitación con passkeys.',
+      en: 'Budgeting and investments app that replaced a family spreadsheet. It runs on a private server and access is by invitation only. Built in TypeScript with React, Hono and SQLite.',
+      es: 'App de presupuesto e inversiones que reemplazó una hoja de cálculo familiar. Corre en un servidor propio y se entra solo por invitación. Hecha en TypeScript con React, Hono y SQLite.',
     },
     url: '/cuentas-claras',
     tags: ['TypeScript', 'Hono', 'SQLite', 'PWA'],
@@ -129,23 +129,23 @@ export const projects: Repo[] = [
   {
     name: 'pdf-tool',
     description: {
-      en: 'Desktop app and CLI in Python + Flet. Plugin architecture, logic/UI split, pytest, automated macOS/Windows releases, published on PyPI, and a Claude Code plugin for AI agents.',
-      es: 'App de escritorio y CLI en Python + Flet. Arquitectura de plugins, lógica separada de la UI, pytest, releases automáticos para macOS/Windows, publicada en PyPI y con un plugin de Claude Code para agentes de IA.',
+      en: 'Compress, merge, protect and watermark PDFs without an internet connection, from a desktop app or the command line. Built in Python, with releases for macOS and Windows.',
+      es: 'Comprime, une, protege y pone marcas de agua a tus PDF sin conexión, desde una app de escritorio o la línea de comandos. Hecha en Python, con versiones para macOS y Windows.',
     },
     url: 'https://github.com/juanMaAV92/pdf-tool',
     tags: ['Python', 'Flet', 'CLI', 'PyPI'],
     featured: true,
     page: '/pdf-tool',
     context: {
-      en: 'Desktop app + CLI · private PDF workflows · open source',
-      es: 'App de escritorio + CLI · PDFs sin salir de tu equipo · open source',
+      en: 'Desktop app + CLI · works offline · open source',
+      es: 'App de escritorio + CLI · PDFs sin salir de tu equipo · código abierto',
     },
   },
   {
     name: 'mermaid-styler',
     description: {
-      en: 'Local-first presentation layer for AI-generated Mermaid: paste the source, tune the visual system, and export a shareable SVG or PNG without sending the diagram away.',
-      es: 'Capa de presentación local-first para diagramas Mermaid generados con IA: pega el código, ajusta el sistema visual y exporta un SVG o PNG listo para compartir, sin enviar el diagrama a ningún lado.',
+      en: 'Paste an AI-generated Mermaid diagram, adjust how it looks and export it as SVG or PNG without uploading it anywhere.',
+      es: 'Pega el código de un diagrama Mermaid generado con IA, ajusta su apariencia y expórtalo como SVG o PNG sin subirlo a ningún lado.',
     },
     url: 'https://github.com/juanMaAV92/mermaid-styler',
     tags: ['Astro', 'Mermaid', 'SVG/PNG'],
@@ -158,8 +158,8 @@ export const projects: Repo[] = [
   {
     name: 'pulso',
     description: {
-      en: 'B2B SaaS MVP: an AI bot that books appointments and handles WhatsApp conversations for local service businesses. Go + Next.js, event-driven architecture.',
-      es: 'MVP de SaaS B2B: un bot con IA que agenda citas y atiende conversaciones de WhatsApp para negocios de servicios locales. Go + Next.js, arquitectura orientada a eventos.',
+      en: 'An AI bot that books appointments and handles WhatsApp conversations for local service businesses. It’s an MVP in Go and Next.js with an event-driven architecture.',
+      es: 'Un bot con IA que agenda citas y atiende conversaciones de WhatsApp para negocios de servicios locales. Es un MVP en Go y Next.js con arquitectura orientada a eventos.',
     },
     url: '/pulso',
     tags: ['Go', 'Next.js', 'AI', 'WhatsApp'],
@@ -178,8 +178,8 @@ export const libraries: Repo[] = [
   {
     name: 'go-utils',
     description: {
-      en: 'Production foundation for observable Go services: structured logging, OpenTelemetry tracing, typed errors, data adapters and messaging. Interface-driven, config-from-env.',
-      es: 'Base de producción para servicios Go observables: logging estructurado, tracing con OpenTelemetry, errores tipados, adaptadores de datos y mensajería. Basada en interfaces, configuración desde variables de entorno.',
+      en: 'Go library with the pieces a production service usually needs: structured logging, OpenTelemetry tracing, typed errors, data adapters and messaging. Interface-based and configured through environment variables.',
+      es: 'Librería de Go con lo que suele necesitar un servicio en producción: logs estructurados, trazas con OpenTelemetry, errores tipados, adaptadores de datos y mensajería. Trabaja con interfaces y se configura con variables de entorno.',
     },
     url: 'https://github.com/juanMaAV92/go-utils',
     tags: ['Go', 'Library', 'Observability'],
@@ -187,7 +187,7 @@ export const libraries: Repo[] = [
     page: '/go-utils',
     context: {
       en: 'Library · observable Go services · open source',
-      es: 'Librería · servicios Go observables · open source',
+      es: 'Librería · servicios Go observables · código abierto',
     },
   },
   {
@@ -202,14 +202,14 @@ export const libraries: Repo[] = [
     page: '/kotlin-utils',
     context: {
       en: 'Library · Kotlin/JVM teams · open source',
-      es: 'Librería · equipos Kotlin/JVM · open source',
+      es: 'Librería · equipos Kotlin/JVM · código abierto',
     },
   },
   {
     name: 'go-echo-blueprint',
     description: {
-      en: 'Production-ready Echo microservice template built on go-utils — graceful shutdown, OTel tracing, health checks and identity middleware.',
-      es: 'Plantilla de microservicio en Echo lista para producción, construida sobre go-utils: graceful shutdown, tracing con OTel, health checks y middleware de identidad.',
+      en: 'Microservice template for Echo, built on go-utils. Includes graceful shutdown, OpenTelemetry tracing, health checks and identity middleware.',
+      es: 'Plantilla de microservicio en Echo, basada en go-utils. Incluye apagado ordenado, trazas con OpenTelemetry, health checks y middleware de identidad.',
     },
     url: 'https://github.com/juanMaAV92/go-echo-blueprint',
     tags: ['Go', 'Echo', 'Template'],
@@ -243,13 +243,13 @@ export const profile = {
   } satisfies Record<Lang, string[]>,
   /** presentación; también es la meta description y el JSON-LD */
   blurb: {
-    en: 'I lead teams and design platforms that stay reliable as the business grows. At Naowee I lead the technology behind social-impact initiatives for Colombian sport: architecture, delivery processes and backend development. Before that, I built payment orchestration at Yuno and worked on hydroelectric dam safety, where I learned to design for what can fail.',
-    es: 'Lidero equipos y diseño plataformas que se mantienen estables cuando el negocio crece. En Naowee dirijo la tecnología detrás de iniciativas de impacto social para el deporte colombiano: arquitectura, procesos de entrega y desarrollo backend. Antes construí orquestación de pagos en Yuno y trabajé en la seguridad de presas hidroeléctricas, donde aprendí a diseñar pensando en lo que puede fallar.',
+    en: 'I’m the Technology Lead at Naowee, where we build platforms for social-impact initiatives in Colombian sport. Before that I worked on payment orchestration at Yuno and on hydroelectric dam safety, where I learned to think first about what can fail.',
+    es: 'Soy líder de tecnología en Naowee, donde desarrollamos plataformas para iniciativas de impacto social en el deporte colombiano. Antes trabajé en la orquestación de pagos de Yuno y en la seguridad de presas hidroeléctricas, donde aprendí a pensar primero en lo que puede fallar.',
   } satisfies Localized,
   /** trabajo independiente: segundo párrafo de la presentación */
   independent: {
-    en: 'Independently, I also design and build digital products: websites, apps and custom systems, from the first idea to a working product.',
-    es: 'Por mi cuenta, también diseño y construyo productos digitales: páginas web, aplicaciones y sistemas a la medida, desde la idea hasta que están funcionando.',
+    en: 'I also take on independent work, designing and building websites, apps and custom software.',
+    es: 'Por mi cuenta diseño y desarrollo sitios web, aplicaciones y sistemas a la medida.',
   } satisfies Localized,
   /** invitación de la sección de contacto */
   invitation: {
