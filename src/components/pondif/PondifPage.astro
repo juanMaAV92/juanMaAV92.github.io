@@ -62,22 +62,21 @@ const appSchema = {
   </head>
 
   <body>
-    <header class="nav">
-      <a class="brand" href="#top">
-        <img src="/pondif/logo.svg" alt="" width="32" height="32" />
-        <span>Pondif</span>
-      </a>
-      <nav>
-        <a class="quiet portfolio" href={localePath(lang, '/')}>{t.nav.portfolio}</a>
-        <LangSwitch lang={lang} path={path} />
-        <a class="quiet" href="#install">{t.nav.download}</a>
-      </nav>
-    </header>
-
-    <main id="top">
+    <div class="top on-brand" id="top">
+      <header class="nav">
+        <a class="brand" href="#top">
+          <img src="/pondif/logo.svg" alt="" width="32" height="32" />
+          <span>Pondif</span>
+        </a>
+        <nav>
+          <a class="quiet portfolio" href={localePath(lang, '/')}>{t.nav.portfolio}</a>
+          <LangSwitch lang={lang} path={path} />
+          <a class="quiet" href="#install">{t.nav.download}</a>
+        </nav>
+      </header>
       <section class="hero">
-        <h1>{t.hero.title}</h1>
-        <div>
+        <div class="pitch">
+          <h1>{t.hero.title} <span>{t.hero.promise}</span></h1>
           <p class="lede">{t.hero.lede}</p>
           <div class="actions">
             <a class="btn" href={release.mac}>{t.hero.mac}</a>
@@ -85,10 +84,11 @@ const appSchema = {
           </div>
           <p class="facts">{t.hero.facts} {beta && t.hero.beta} <a href="#install">{t.hero.how}</a></p>
         </div>
+        <div class="window"><Shot name="home" lang={lang} alt={t.hero.alt} zoom={t.zoom} eager /></div>
       </section>
+    </div>
 
-      <Shot name="home" lang={lang} alt={t.hero.alt} zoom={t.zoom} eager />
-
+    <main>
       <section class="block">
         <h2>{t.tools.title}</h2>
         <ul class="tools">
@@ -107,8 +107,13 @@ const appSchema = {
         </ul>
       </section>
 
-      {t.shots.map((shot) => (
-        <section class="feature">
+      <section class="privacy">
+        <h2>{t.privacy.title}</h2>
+        <p>{t.privacy.text}</p>
+      </section>
+
+      {t.shots.map((shot, i) => (
+        <section class:list={['feature', { flip: i % 2 }]}>
           <div>
             <h2>{shot.title}</h2>
             <p>{shot.text}</p>
@@ -116,11 +121,6 @@ const appSchema = {
           <Shot name={shot.id} lang={lang} alt={shot.alt} zoom={t.zoom} />
         </section>
       ))}
-
-      <section class="privacy">
-        <h2>{t.privacy.title}</h2>
-        <p>{t.privacy.text}</p>
-      </section>
 
       <section class="block" id="install">
         <h2>{t.install.title}</h2>
@@ -238,8 +238,17 @@ const appSchema = {
   .quiet { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; }
   .quiet:hover { color: var(--text); }
 
-  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 4rem; align-items: end; padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3.5rem); }
-  .lede { font-size: 1.1875rem; }
+  .top { background: var(--brand); color: var(--text-muted); overflow: clip; }
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: 600px; padding: 2.5rem max(1.25rem, 50vw - 560px) 4rem; }
+  .pitch { width: min(30rem, 40vw); }
+  .pitch h1 { font-size: clamp(2.75rem, 4.7vw, 4rem); line-height: 1.05; }
+  .pitch h1 span { display: block; margin-top: 1rem; color: var(--action); font-size: 1.625rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+  .lede { margin-top: 1rem; font-size: 1.1875rem; }
+  /* La ventana sigue fuera de la pantalla: se recortan la derecha y el pie. */
+  .window { position: absolute; inset: 1.5rem 0 0 calc(50vw + 1.5rem); }
+  .window :global(.frame) { height: 100%; border-width: 1px 0 0 1px; border-radius: 14px 0 0 0; }
+  .window :global(img) { width: max(1000px, 62vw); max-width: none; }
+  .window :global(.frame:focus-visible) { outline-offset: -4px; }
   .facts a { color: var(--action); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0.9rem; }
   .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 8px; background: var(--action); color: var(--on-action); font-weight: 600; text-decoration: none; }
@@ -247,11 +256,13 @@ const appSchema = {
 
   .block { padding-top: clamp(4rem, 9vw, 7rem); }
   .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; margin-top: 1.5rem; list-style: none; }
-  .tools li { display: flex; align-items: center; gap: 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--divider); }
+  .tools li { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--divider); }
   .tools svg { flex: none; }
 
   .feature { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: center; padding-top: clamp(4rem, 8vw, 6rem); }
   .feature p { margin-top: 0.9rem; }
+  .feature.flip { grid-template-columns: 2fr 1fr; }
+  .feature.flip > :global(.frame) { order: -1; }
 
   .privacy { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 4rem; margin-top: clamp(4rem, 9vw, 7rem); padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 16px; background: var(--selected); color: var(--on-selected); }
   .privacy h2 { color: inherit; }
@@ -259,6 +270,7 @@ const appSchema = {
 
   .sub { margin-top: 0.9rem; max-width: 62ch; }
   .systems { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin: 2rem 0; }
+  .systems > div + div { padding-left: 4rem; border-left: 1px solid var(--divider); }
   .systems > div { display: flex; flex-direction: column; align-items: flex-start; }
   .systems .btn { margin-top: auto; }
   ol { margin: 0.75rem 0 1.25rem; padding-left: 1.4rem; }
@@ -283,9 +295,17 @@ const appSchema = {
   .count { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
   .close { margin-left: auto; }
 
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding: 2rem 0 0 max(1.25rem, 50vw - 560px); }
+    .pitch { width: auto; max-width: 34rem; padding-right: 1.25rem; }
+    .window { position: static; height: 20rem; margin-top: 2.25rem; }
+    .window :global(img) { width: max(600px, 100vw); }
+  }
   @media (max-width: 800px) {
-    .hero, .tools, .feature, .privacy, .systems { grid-template-columns: 1fr; }
+    .tools, .feature, .feature.flip, .privacy, .systems { grid-template-columns: 1fr; }
     .feature { gap: 1.5rem; }
+    .feature.flip > :global(.frame) { order: 0; }
+    .systems > div + div { padding: 2rem 0 0; border: 0; border-top: 1px solid var(--divider); }
   }
   @media (max-width: 520px) {
     .portfolio { display: none; }

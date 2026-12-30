@@ -8,8 +8,9 @@ const es: PondifDict = {
   },
   nav: { portfolio: 'Portafolio', download: 'Descargar' },
   hero: {
-    title: 'Une, divide y protege tus PDF sin subirlos a internet',
-    lede: 'Pondif es una app para Mac y Windows que funciona sin internet. Úsala para juntar documentos, sacar las páginas que necesitas o ponerle contraseña a un archivo.',
+    title: 'Une, divide y protege tus PDF',
+    promise: 'Sin subirlos a internet',
+    lede: 'Pondif es una app para Mac y Windows. Hace todo en tu computador, incluso sin conexión.',
     mac: 'Descargar para Mac',
     windows: 'Descargar para Windows',
     facts: 'Gratis, sin anuncios y sin crear una cuenta.',

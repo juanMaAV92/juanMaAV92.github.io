@@ -18,3 +18,23 @@
   --error-soft: light-dark(#FBE9E7, #4A211E);
   --brand: light-dark(#2E2A5E, #4B4696);
 }
+
+.on-brand {
+  --surface: #17161F;
+  --panel: #201F2B;
+  --canvas: #2B2A38;
+  --text: #EDECF4;
+  --text-muted: #B2B0C4;
+  --divider: #393748;
+  --border: #8683A0;
+  --action: #BDB8EE;
+  --on-action: #221E52;
+  --action-inverse: #4A4685;
+  --selected: #38355A;
+  --on-selected: #E4E1FB;
+  --success: #8AD4B0;
+  --success-soft: #17382B;
+  --error: #FFB3AB;
+  --error-soft: #4A211E;
+  --brand: #2E2A5E;
+}

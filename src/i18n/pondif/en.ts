@@ -8,8 +8,9 @@ const en: PondifDict = {
   },
   nav: { portfolio: 'Portfolio', download: 'Download' },
   hero: {
-    title: 'Merge, split and protect PDFs without uploading them',
-    lede: 'Pondif is an app for Mac and Windows that works offline. Use it to join documents, pull out the pages you need or put a password on a file.',
+    title: 'Merge, split and protect your PDFs',
+    promise: 'Without uploading them',
+    lede: 'Pondif is an app for Mac and Windows. It does everything on your computer, even offline.',
     mac: 'Download for Mac',
     windows: 'Download for Windows',
     facts: 'Free, with no ads and no account.',
