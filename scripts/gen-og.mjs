@@ -50,7 +50,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <!-- contenido -->
   <text x="128" y="240" font-family="${FONT}" font-size="30" fill="#6b7280"><tspan fill="#6ee7a8">$</tspan> whoami</text>
   <text x="128" y="350" font-family="${FONT}" font-size="92" font-weight="700" fill="#ffffff">Juan Manuel</text>
-  <text x="128" y="408" font-family="${FONT}" font-size="32" fill="#e8c07d">backend engineer &#183; tech lead &#183; distributed systems</text>
+  <text x="128" y="408" font-family="${FONT}" font-size="32" fill="#e8c07d">technology lead &#183; software architecture &#183; backend</text>
   <text x="128" y="500" font-family="${FONT}" font-size="30" fill="#d7dce3">juanmaav92.github.io</text>
   <rect x="500" y="478" width="16" height="28" fill="#6ee7a8"/>
 </svg>`;

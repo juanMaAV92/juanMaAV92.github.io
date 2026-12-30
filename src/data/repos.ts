@@ -41,13 +41,13 @@ export type Job = {
 // ─────────────────────────────────────────────────────────────
 export const experience: Job[] = [
   {
-    role: { en: 'Backend Engineer & Tech Lead', es: 'Backend Engineer y Tech Lead' },
+    role: { en: 'Technology Lead', es: 'Líder de tecnología' },
     company: 'Naowee',
     companyUrl: 'https://www.naowee.com/',
     period: { en: '2025 — Present', es: '2025 — Actualidad' },
     summary: {
-      en: 'Tech lead of the development team. I designed the platform architecture all projects build on, the CI/CD tooling that speeds up developer deployments, and the team’s delivery flows and processes — while staying hands-on with backend. Building social-impact initiatives for Colombian sport.',
-      es: 'Tech lead del equipo de desarrollo. Diseñé la arquitectura de plataforma sobre la que se construyen todos los proyectos, el tooling de CI/CD que agiliza los deploys del equipo y los flujos y procesos de entrega, sin dejar de programar backend. Construimos iniciativas de impacto social para el deporte colombiano.',
+      en: 'I lead technology for social-impact initiatives in Colombian sport. I designed the platform architecture every project builds on, the CI/CD tooling that speeds up the team’s deployments, and our delivery processes, while staying hands-on with backend.',
+      es: 'Lidero la tecnología de iniciativas de impacto social para el deporte colombiano. Diseñé la arquitectura de plataforma sobre la que se construyen todos los proyectos, el tooling de CI/CD que agiliza los deploys del equipo y nuestros procesos de entrega, sin dejar de programar backend.',
     },
     tags: ['Go', 'Kotlin', 'AWS', 'CI/CD'],
   },
@@ -97,36 +97,6 @@ export const experience: Job[] = [
 // ─────────────────────────────────────────────────────────────
 export const projects: Repo[] = [
   {
-    name: 'pdf-tool',
-    description: {
-      en: 'Desktop app and CLI in Python + Flet. Plugin architecture, logic/UI split, pytest, automated macOS/Windows releases, published on PyPI, and a Claude Code plugin for AI agents.',
-      es: 'App de escritorio y CLI en Python + Flet. Arquitectura de plugins, lógica separada de la UI, pytest, releases automáticos para macOS/Windows, publicada en PyPI y con un plugin de Claude Code para agentes de IA.',
-    },
-    url: 'https://github.com/juanMaAV92/pdf-tool',
-    tags: ['Python', 'Flet', 'CLI', 'PyPI'],
-    featured: true,
-    page: '/pdf-tool',
-    context: {
-      en: 'Desktop app + CLI · private PDF workflows · open source',
-      es: 'App de escritorio + CLI · PDFs sin salir de tu equipo · open source',
-    },
-  },
-  {
-    name: 'steer',
-    description: {
-      en: 'Open-source CLI + TUI that brings PaaS-like deploys to your own AWS. Deploy, scale, rollback, status and logs on ECS from a single Go binary, with guardrails built into the core.',
-      es: 'CLI + TUI open source que lleva deploys tipo PaaS a tu propia cuenta de AWS. Deploy, scale, rollback, estado y logs en ECS desde un solo binario de Go, con guardrails integrados en el core.',
-    },
-    url: '/steer',
-    tags: ['Go', 'AWS', 'CLI/TUI', 'DevOps'],
-    featured: true,
-    page: '/steer',
-    context: {
-      en: 'Dev tool · teams on AWS · alpha v0.1 released',
-      es: 'Dev tool · equipos en AWS · alpha v0.1 publicada',
-    },
-  },
-  {
     name: 'cuentas-claras',
     description: {
       en: 'Self-hosted budgeting and investments app that replaced a family spreadsheet. TypeScript monorepo: React SPA + Hono API, SQLite with rehearsed migrations, verified backups and invite-only auth with passkeys.',
@@ -139,6 +109,21 @@ export const projects: Repo[] = [
     context: {
       en: 'Product · personal & shared finances · in real use',
       es: 'Producto · finanzas personales y compartidas · en uso real',
+    },
+  },
+  {
+    name: 'pdf-tool',
+    description: {
+      en: 'Desktop app and CLI in Python + Flet. Plugin architecture, logic/UI split, pytest, automated macOS/Windows releases, published on PyPI, and a Claude Code plugin for AI agents.',
+      es: 'App de escritorio y CLI en Python + Flet. Arquitectura de plugins, lógica separada de la UI, pytest, releases automáticos para macOS/Windows, publicada en PyPI y con un plugin de Claude Code para agentes de IA.',
+    },
+    url: 'https://github.com/juanMaAV92/pdf-tool',
+    tags: ['Python', 'Flet', 'CLI', 'PyPI'],
+    featured: true,
+    page: '/pdf-tool',
+    context: {
+      en: 'Desktop app + CLI · private PDF workflows · open source',
+      es: 'App de escritorio + CLI · PDFs sin salir de tu equipo · open source',
     },
   },
   {
@@ -228,9 +213,9 @@ export const libraries: Repo[] = [
 /** Tech stack — rendered as a strip of tags. */
 export const stack: string[] = [
   'Go', 'Kotlin', 'Python', 'TypeScript',
-  'Echo', 'Spring Boot', 'Quarkus', 'FastAPI',
-  'PostgreSQL', 'MongoDB', 'Redis', 'Kafka',
-  'AWS', 'Terraform', 'Docker', 'Datadog',
+  'Echo', 'Spring Boot', 'Vert.x', 'Quarkus', 'FastAPI', 'React', 'Next.js',
+  'PostgreSQL', 'MongoDB', 'Redis', 'Kafka', 'SQS/SNS',
+  'AWS', 'Terraform', 'Docker', 'GitHub Actions', 'OpenTelemetry', 'Datadog',
 ];
 
 export const profile = {
@@ -238,17 +223,23 @@ export const profile = {
   name: 'Juan Manuel',
   surname: 'Armero Viveros',
   roles: {
-    en: ['backend engineer', 'tech lead', 'distributed systems'],
-    es: ['ingeniero backend', 'tech lead', 'sistemas distribuidos'],
+    en: ['technology lead', 'software architecture', 'backend'],
+    es: ['líder de tecnología', 'arquitectura de software', 'backend'],
   } satisfies Record<Lang, string[]>,
+  /** presentación; también es la meta description y el JSON-LD */
   blurb: {
-    en: 'Backend engineer & tech lead. I design the architecture, build the microservices behind it, and lead the team that keeps them running. I build distributed, event-driven systems that hold up under real traffic. Electronic Engineer (MSc).',
-    es: 'Ingeniero backend y tech lead. Diseño la arquitectura, construyo los microservicios que la sostienen y lidero al equipo que los mantiene en marcha. Construyo sistemas distribuidos y orientados a eventos que aguantan tráfico real. Ingeniero electrónico (MSc).',
+    en: 'I lead teams and design platforms that stay reliable as the business grows. At Naowee I lead the technology behind social-impact initiatives for Colombian sport: architecture, delivery processes and backend development. Before that, I built payment orchestration at Yuno and worked on hydroelectric dam safety, where I learned to design for what can fail.',
+    es: 'Lidero equipos y diseño plataformas que se mantienen estables cuando el negocio crece. En Naowee dirijo la tecnología detrás de iniciativas de impacto social para el deporte colombiano: arquitectura, procesos de entrega y desarrollo backend. Antes construí orquestación de pagos en Yuno y trabajé en la seguridad de presas hidroeléctricas, donde aprendí a diseñar pensando en lo que puede fallar.',
   } satisfies Localized,
-  /** línea de disponibilidad para la sección de contacto — edítala a tu gusto */
-  availability: {
-    en: 'Open to backend & tech-lead roles — and selected freelance work.',
-    es: 'Abierto a roles de backend y tech lead, y a proyectos freelance puntuales.',
+  /** trabajo independiente: segundo párrafo de la presentación */
+  independent: {
+    en: 'Independently, I also design and build digital products: websites, apps and custom systems, from the first idea to a working product.',
+    es: 'Por mi cuenta, también diseño y construyo productos digitales: páginas web, aplicaciones y sistemas a la medida, desde la idea hasta que están funcionando.',
+  } satisfies Localized,
+  /** invitación de la sección de contacto */
+  invitation: {
+    en: 'Have a product or a website in mind? Tell me what you need.',
+    es: '¿Tienes un producto o una página en mente? Cuéntame qué necesitas.',
   } satisfies Localized,
   /** enlaces directos (perfiles públicos, no se exponen datos sensibles) */
   links: [

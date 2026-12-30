@@ -17,7 +17,8 @@ const t = homeDict[lang];
 const PATH = '/';
 const blurb = profile.blurb[lang];
 const roles = profile.roles[lang];
-const availability = profile.availability[lang];
+const independent = profile.independent[lang];
+const invitation = profile.invitation[lang];
 
 const year = new Date().getFullYear();
 
@@ -148,12 +149,12 @@ const packets = [
           ))}
         </p>
         <p class="blurb rise" style="--d: 360ms">{blurb}</p>
+        <p class="blurb rise" style="--d: 400ms">{independent}</p>
         <div class="hero-actions rise" style="--d: 440ms">
           <a class="hero-btn hero-btn-primary" href="#projects">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a>
           <a class="hero-btn hero-btn-ghost" href="#contacto">{t.hero.ctaTalk} <span aria-hidden="true">→</span></a>
           <a class="hero-btn hero-btn-ghost" href="#open-source">{t.hero.ctaOpenSource} <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-availability rise" style="--d: 500ms">{availability}</p>
         <nav class="hero-contact rise" style="--d: 540ms" aria-label={t.hero.contactLinksLabel}>
           <a class="hero-contact-primary" href="#contacto">{t.hero.sendMessage} <span aria-hidden="true">↗</span></a>
           {profile.links.map((l) => (
@@ -215,7 +216,7 @@ const packets = [
         <h2 class="section-head reveal">
           <span class="sigil">$</span> <span class="cmd">ssh</span> <span class="path">juanmaav92</span>
         </h2>
-        <p class="avail reveal">{availability}</p>
+        <p class="avail reveal">{invitation}</p>
         <nav class="contact-links reveal">
           {profile.links.map((l) => (
             <a href={l.url} target="_blank" rel="noopener">
@@ -458,6 +459,8 @@ const packets = [
   .roles .sep { color: var(--line); margin: 0 0.5rem; }
   .blurb { max-width: 54ch; color: #aab2bd; font-size: 0.95rem; margin-bottom: 1.8rem; }
 
+  .blurb + .blurb { margin-top: -0.8rem; }
+
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.75rem; }
   .hero-btn {
     display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px;
@@ -469,7 +472,6 @@ const packets = [
   .hero-btn-primary:hover { background: #8af0b9; }
   .hero-btn-ghost { color: var(--ink); border: 1px solid var(--line); }
   .hero-btn-ghost:hover { color: var(--accent); border-color: rgba(110, 231, 168, 0.45); background: var(--bg-soft); }
-  .hero-availability { color: var(--muted); font-size: 0.76rem; margin-bottom: 1.35rem; }
   .hero-contact {
     display: flex; align-items: center; flex-wrap: wrap; gap: 0.15rem 0.85rem;
     margin: -0.75rem 0 1.2rem;
