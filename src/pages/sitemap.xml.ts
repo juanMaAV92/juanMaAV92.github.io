@@ -1,13 +1,11 @@
 // Sitemap con las dos versiones de cada página enlazadas por hreflang.
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { DEFAULT_LANG, LANGS, localeUrl } from '../i18n/site';
 
 const PAGES: { path: string; priority: string }[] = [
   { path: '/', priority: '1.0' },
   { path: '/larimar', priority: '0.8' },
   { path: '/pondif', priority: '0.8' },
-  { path: '/steer', priority: '0.8' },
   { path: '/cuentas-claras', priority: '0.8' },
   { path: '/mermaid-styler', priority: '0.7' },
   { path: '/pulso', priority: '0.6' },
@@ -15,13 +13,8 @@ const PAGES: { path: string; priority: string }[] = [
   { path: '/kotlin-utils', priority: '0.5' },
 ];
 
-export const GET: APIRoute = async () => {
-  const docs = await getCollection('steer-docs');
-  const docPaths = docs.map((d) => ({
-    path: d.id === 'getting-started' ? '/steer/docs' : `/steer/docs/${d.id}`,
-    priority: '0.4',
-  }));
-  const urls = [...PAGES, ...docPaths].flatMap(({ path, priority }) =>
+export const GET: APIRoute = () => {
+  const urls = PAGES.flatMap(({ path, priority }) =>
     LANGS.map((lang) => {
       const alternates = [
         ...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${localeUrl(l, path)}"/>`),

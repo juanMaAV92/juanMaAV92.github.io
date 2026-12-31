@@ -4,7 +4,7 @@ export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';
 export const SITE = 'https://juanmaav92.github.io';
 
-/** Ruta de una página en un idioma. `path` es la ruta en inglés: '/', '/steer', '/steer/docs/cli', '/#contacto'. */
+/** Ruta de una página en un idioma. `path` es la ruta en inglés: '/', '/pondif', '/#contacto'. */
 export function localePath(lang: Lang, path: string): string {
   if (lang === DEFAULT_LANG) return path;
   if (path === '/' || path.startsWith('/#')) return `/${lang}${path}`;
