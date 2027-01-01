@@ -1,0 +1,33 @@
+---
+// La malla de nodos de go-utils: quieta y solo detrás de la portada.
+const nodes = {
+  a: [160, 70], b: [470, 30], c: [820, 90], d: [1180, 55], e: [1380, 210], f: [980, 270],
+  g: [640, 220], h: [300, 250], i: [60, 400], j: [520, 420], k: [900, 450], l: [1240, 410],
+} as const;
+type Node = keyof typeof nodes;
+const edges = ['ab', 'bc', 'cd', 'de', 'cf', 'fe', 'bg', 'gf', 'ah', 'hg', 'hi', 'ij', 'jg', 'jk', 'kf', 'kl', 'le', 'gk'];
+const path = edges
+  .map((edge) => [...edge].map((id) => nodes[id as Node].join(' ')).join(' L '))
+  .map((line) => `M ${line}`)
+  .join(' ');
+---
+
+<svg class="mesh" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path d={path} />
+  {Object.values(nodes).map(([x, y]) => <circle cx={x} cy={y} r="4" />)}
+</svg>
+
+<style>
+  :global(.hero:has(> .mesh)) { position: relative; }
+  :global(.hero > .mesh ~ *) { position: relative; }
+  .mesh {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.42;
+  }
+  .mesh path { fill: none; stroke: #5f8ef7; stroke-opacity: 0.45; }
+  .mesh circle { fill: #74c7ff; }
+</style>

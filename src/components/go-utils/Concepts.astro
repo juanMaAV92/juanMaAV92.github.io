@@ -1,0 +1,56 @@
+---
+import DocsTable from '../library-docs/DocsTable.astro';
+import TermList from '../library-docs/TermList.astro';
+import UndoFigure from '../library-docs/UndoFigure.astro';
+import type { GoUtilsDict } from '../../i18n/go-utils/types';
+
+interface Props {
+  concepts: GoUtilsDict['concepts'];
+}
+
+const { concepts: t } = Astro.props;
+const events = t.events.rows.map(([name, ...rest]) => [`<code class="whole">${name}</code>`, ...rest]);
+---
+
+<section class="chapter" aria-labelledby="concepts">
+  <header class="chapter-header">
+    <p class="eyebrow">{t.label}</p>
+    <h2 id="concepts" tabindex="-1">{t.title}</h2>
+    <p>{t.intro}</p>
+  </header>
+
+  <div class="sub">
+    <h3 id="what-is-a-saga" tabindex="-1">{t.saga.title}</h3>
+    {t.saga.body.map((paragraph) => <p set:html={paragraph} />)}
+    <UndoFigure figure={t.figure} />
+  </div>
+
+  <div class="sub">
+    <h3 id="do-and-undo" tabindex="-1">{t.step.title}</h3>
+    <p set:html={t.step.intro} />
+    <TermList terms={t.step.terms} />
+    <p class="note" set:html={t.step.key} />
+  </div>
+
+  <div class="sub">
+    <h3 id="transactions" tabindex="-1">{t.transaction.title}</h3>
+    {t.transaction.body.map((paragraph) => <p set:html={paragraph} />)}
+  </div>
+
+  <div class="sub">
+    <h3 id="events" tabindex="-1">{t.events.title}</h3>
+    {t.events.body.map((paragraph) => <p set:html={paragraph} />)}
+    <DocsTable labelledby="events" columns={t.events.columns} rows={events} />
+    <p class="note" set:html={t.events.note} />
+  </div>
+
+  <div class="sub">
+    <h3 id="which-one" tabindex="-1">{t.choose.title}</h3>
+    <DocsTable labelledby="which-one" columns={t.choose.columns} rows={t.choose.rows} />
+  </div>
+</section>
+
+<style>
+  /* En celular la columna es angosta: el nombre de la función no se parte. */
+  :global(code.whole) { white-space: nowrap; }
+</style>
