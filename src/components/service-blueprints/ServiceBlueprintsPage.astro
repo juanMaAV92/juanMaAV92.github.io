@@ -5,7 +5,7 @@ import type { TocEntry } from '../library-docs/types';
 import Mark from './Mark.astro';
 import StepChart from './StepChart.astro';
 import ColdChart from './ColdChart.astro';
-import { colors, digitsFor, formatter, names, services, type Stat } from './format';
+import { colors, digitsFor, formatter, services, type Stat } from './format';
 import data from '../../data/service-blueprints.json';
 import type { Lang } from '../../i18n/site';
 import { serviceBlueprintsDicts } from '../../i18n/service-blueprints';
@@ -66,13 +66,29 @@ const toc: TocEntry[] = [
 ];
 const legend = { go: 'Go', kt: 'Kotlin · Quarkus' };
 const scenarioKeys = ['rps', 'p50', 'p95', 'p99', 'errors', 'cpu', 'mem', 'cpuPerReq', 'db'] as const;
-const scenarioRow = (id: (typeof scenarioIds)[number], s: 'go' | 'kt') => {
+const scenarioCells = (id: (typeof scenarioIds)[number], s: 'go' | 'kt') => {
   const r = data.scenarios[id][s];
   const rejected = r.busy.mid * 100;
   return [
     n(r.rps.mid), `${auto(r.p50.mid)} ms`, `${auto(r.p95.mid)} ms`, `${auto(r.p99.mid)} ms`, rejected ? `${n(rejected)} %` : '0',
-    n(r.cpu.mid, 2), `${n(r.mem.mid)} MB`, `${n(r.cpuPerReq.mid)} µs`, n(r.db.mid, 2),
+    `${n(r.cpu.mid, 2)} ${t.results.cores}`, `${n(r.mem.mid)} MB`, `${n(r.cpuPerReq.mid)} µs`, `${n(r.db.mid, 2)} ${t.results.cores}`,
   ];
+};
+const scenarioRows = (id: (typeof scenarioIds)[number]) => {
+  const [go, kt] = services.map((s) => scenarioCells(id, s));
+  const rows = scenarioKeys.map((key, i) => [t.scenarios.columns[key], go[i], kt[i]]);
+  const { write } = data.scenarios;
+  return id === 'write' ? [...rows, [t.scenarios.pending, n(write.go.pending.mid), n(write.kt.pending.mid)]] : rows;
+};
+const moreThan = (a: number, b: number) => n((a / b - 1) * 100);
+const memory = n(read.kt.mem.mid / read.go.mem.mid, 1);
+const verdict = t.hero.verdict({
+  go: n(data.supported.go.mid), kt: n(data.supported.kt.mid), mem: memory,
+  reads: moreThan(data.scenarios.capacity.go.rps.mid, data.scenarios.capacity.kt.rps.mid),
+});
+const readFacts = {
+  cpu: moreThan(read.kt.cpu.mid, read.go.cpu.mid), mem: memory, p99: n(read.kt.p99.mid / read.go.p99.mid),
+  unsentMin: n(read.kt.unsent.min), unsentMax: n(read.kt.unsent.max), unsentShare: n(read.kt.unsent.mid / 3600, 2), // de 360.000
 };
 const peakKeys = ['ok', 'busy', 'p99', 'busyP99', 'lateErrors', 'unanswered'] as const;
 const peakCell = (s: 'go' | 'kt', key: (typeof peakKeys)[number]) => {
@@ -87,6 +103,7 @@ const peakCell = (s: 'go' | 'kt', key: (typeof peakKeys)[number]) => {
       <p class="eyebrow">{t.hero.label}</p>
       <h1 id="overview" tabindex="-1" class="long">{t.hero.title}</h1>
       <p class="hero-lede">{t.hero.lede}</p>
+      <p class="verdict">{verdict}</p>
       <div class="actions">
         <a class="primary" href="#results">{t.hero.results} <span aria-hidden="true">↓</span></a>
         <a href="#choose">{t.hero.choose}</a>
@@ -186,16 +203,9 @@ const peakCell = (s: 'go' | 'kt', key: (typeof peakKeys)[number]) => {
         <div class="sub">
           <h3 id={`test-${id}`} tabindex="-1">{item.title}</h3>
           <p><code>{item.load}</code><br />{item.what}</p>
-          <div class="table-wrap numbers wide" tabindex="0" role="region" aria-labelledby={`test-${id}`}>
-            <table>
-              <thead><tr><th scope="col"><span class="sr">{t.results.columns[0]}</span></th>{scenarioKeys.map((key) => <th scope="col">{t.scenarios.columns[key]}</th>)}</tr></thead>
-              <tbody>
-                {services.map((s) => <tr><th scope="row"><Mark service={s} />{names[s]}</th>{scenarioRow(id, s).map((cell) => <td>{cell}</td>)}</tr>)}
-              </tbody>
-            </table>
-          </div>
-          {id === 'write' && <p class="extra">{t.scenarios.pending}: Go {n(data.scenarios.write.go.pending.mid)} · Kotlin {n(data.scenarios.write.kt.pending.mid)}</p>}
-          <p class="note">{item.reading}</p>
+          {id === 'write' && <p class="note caution" set:html={t.scenarios.writeError} />}
+          <div class="numbers"><DocsTable labelledby={`test-${id}`} columns={[t.results.columns[0], 'Go', 'Kotlin · Quarkus']} rows={scenarioRows(id)} /></div>
+          <p class="note">{typeof item.reading === 'function' ? item.reading(readFacts) : item.reading}</p>
         </div>
       );
     })}
@@ -252,6 +262,7 @@ const peakCell = (s: 'go' | 'kt', key: (typeof peakKeys)[number]) => {
 
 <style is:global>
   .docs .hero h1.long { white-space: normal; text-wrap: balance; font-size: clamp(2.5rem, 4.6vw, 4.2rem); line-height: 1.04; }
+  .docs .verdict { color: var(--heading); border-left: 2px solid var(--accent); padding-left: 15px; margin: 0 0 24px; }
   .docs .diagram { width: 100%; height: auto; }
   .docs .diagram text, .docs .chart text { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
   .docs .diagram .strong { fill: var(--heading); font-weight: 700; }
@@ -263,19 +274,18 @@ const peakCell = (s: 'go' | 'kt', key: (typeof peakKeys)[number]) => {
   .docs .legend { display: flex; flex-wrap: wrap; gap: 24px; margin: 0 0 20px; color: var(--heading); }
   .docs .charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .docs .chart h3 { font-size: 1rem; }
-  .docs .chart .sub-title, .docs .chart figcaption, .docs .extra { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .docs .chart .sub-title, .docs .chart figcaption { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
   .docs .chart figcaption { margin: 8px 0 0; }
   .docs .chart svg { display: block; width: 100%; height: auto; }
   .docs .chart-scroll { overflow-x: auto; }
   .docs .chart-scroll svg { min-width: 640px; }
   .docs .numbers td, .docs .numbers td:first-child { font-variant-numeric: tabular-nums; }
-  .docs .numbers td:not(:first-child), .docs .numbers thead th:not(:first-child), .docs .numbers.wide td { text-align: right; }
+  .docs .numbers td:not(:first-child), .docs .numbers thead th:not(:first-child) { text-align: right; }
   .docs .numbers small { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
-  .docs .numbers.wide { margin-bottom: 14px; }
-  .docs .numbers.wide th, .docs .numbers.wide td { white-space: nowrap; padding-right: 18px; }
-  .docs .numbers.wide thead th { white-space: normal; vertical-align: bottom; }
+  .docs .note.caution { border-left-color: var(--warn); }
   .docs .table-title { font-size: 1rem; margin: 22px 0 6px; }
   .docs #results ~ p + .note, .docs .numbers + .note { margin-top: 20px; }
   @media (max-width: 1120px) { .docs .charts { grid-template-columns: 1fr; } }
   @media (max-width: 720px) { .docs .choices { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) { .docs .numbers small { display: block; } .docs .numbers th, .docs .numbers td { padding-right: 12px; } }
 </style>

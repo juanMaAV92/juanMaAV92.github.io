@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Go y Kotlin: el mismo servicio, medido',
     description:
-      'Dos plantillas de microservicio con la misma API, una en Go y otra en Kotlin con Quarkus. Usuarios soportados, latencia, CPU y memoria con 1 CPU y 1 GB.',
+      'Dos plantillas de microservicio con la misma API, una en Go y otra en Kotlin con Quarkus. Usuarios soportados en lectura, latencia, CPU y memoria con 1 CPU y 1 GB.',
   },
   nav: {
     topSection: 'Inicio',
@@ -18,7 +18,9 @@ export default {
   hero: {
     label: 'go-blueprint · kotlin-quarkus-blueprint',
     title: 'Un mismo servicio, en Go y en Kotlin',
-    lede: 'Dos plantillas de microservicio con la misma API, los mismos errores y los mismos eventos. Aquí está cuánto soporta y cuánto consume cada una con el mismo hardware, la misma base y la misma carga.',
+    lede: 'Dos plantillas de microservicio con la misma API, los mismos errores y los mismos eventos, medidas con 1 CPU y 1 GB cada una, la misma base y la misma carga.',
+    verdict: ({ go, kt, reads, mem }) =>
+      `Go soporta ${go} usuarios y Kotlin ${kt}, con una lectura por segundo cada uno. Con la CPU al límite, Go atiende un ${reads} % más de lecturas. A 3.000 lecturas/s, Kotlin usa ${mem} veces la memoria de Go. En la consulta de 50 ms, con la base al límite, empatan en peticiones y latencia.`,
     results: 'Ver resultados',
     choose: 'Cuál elegir',
     diagram: {
@@ -55,7 +57,7 @@ export default {
     columns: ['Métrica', 'Kotlin / Go'],
     tie: 'empate',
     rows: {
-      supported: 'Usuarios soportados',
+      supported: 'Usuarios soportados (1 lectura/s cada uno)',
       capacity: 'Capacidad de lectura (peticiones/s)',
       cpu: 'CPU con 3.000 lecturas/s',
       cpuPerReq: 'CPU por lectura',
@@ -66,13 +68,13 @@ export default {
       image: 'Imagen comprimida (arm64)',
     },
     cores: 'núcleos',
-    note: '<strong>Usuario soportado:</strong> hace una petición por segundo. Cuenta el último escalón en el que ese y todos los anteriores atienden al menos el 99 % de la carga, con p99 menor de 200 ms y sin errores. <strong>Empate:</strong> la diferencia no pasa del 10 % o no se repite en todas las corridas.',
+    note: '<strong>Usuario soportado:</strong> lee un usuario por su id una vez por segundo; 7.000 usuarios son 7.000 lecturas/s, no 7.000 personas conectadas. Cuenta el último escalón en el que ese y todos los anteriores atienden al menos el 99 % de la carga, con p99 menor de 200 ms y sin errores. <strong>Empate:</strong> la diferencia no pasa del 10 % o no se repite en todas las corridas.',
   },
   users: {
     title: 'Usuarios y consumo',
     label: 'Carga creciente',
     intro: 'De 1.000 a 8.000 usuarios, en escalones de 20 s, leyendo un usuario por su id. Cada punto es la mediana de las corridas.',
-    axis: 'Usuarios (1 petición/s cada uno)',
+    axis: 'Usuarios (1 lectura/s cada uno)',
     charts: {
       p99: { title: 'p99 (ms)', sub: 'Menos es mejor', limit: 'objetivo 200' },
       cpu: { title: 'CPU del servicio (núcleos)', sub: 'El contenedor tiene 1', limit: 'límite 1' },
@@ -99,6 +101,8 @@ export default {
     intro: 'Dos minutos de calentamiento y dos de medición. En la consulta lenta, uno de calentamiento.',
     columns: { rps: 'Peticiones/s', p50: 'p50', p95: 'p95', p99: 'p99', errors: 'Rechazos', cpu: 'CPU', mem: 'Memoria', cpuPerReq: 'CPU/petición', db: 'CPU de PostgreSQL' },
     pending: 'Eventos sin entregar al terminar',
+    writeError:
+      '<strong>Esta prueba tuvo un error y falta repetirla.</strong> No había servicio de notificaciones, así que todos los correos de bienvenida fallaron y se reintentaron. Eso afecta la latencia, el consumo y los eventos sin entregar: no los uses para comparar.',
     items: {
       capacity: {
         title: 'Capacidad de lectura',
@@ -110,13 +114,14 @@ export default {
         title: 'Lectura a la misma tasa',
         load: 'GET /users/{id} · 3.000/s',
         what: 'La misma carga para los dos: compara latencia y consumo.',
-        reading: 'La mediana está por debajo de 1 ms en los dos. La diferencia está en el p99 y en la memoria.',
+        reading: ({ cpu, mem, p99, unsentMin, unsentMax, unsentShare }) =>
+          `La mediana está por debajo de 1 ms en los dos. Kotlin usa un ${cpu} % más de CPU y ${mem} veces la memoria, y su p99 es ${p99} veces el de Go. En cada corrida de Kotlin, k6 dejó sin enviar entre ${unsentMin} y ${unsentMax} de las 360.000 peticiones (mediana, ${unsentShare} %); en Go, ninguna. No son rechazos y no cuentan en la latencia.`,
       },
       write: {
         title: 'Escritura con outbox',
         load: 'POST /users · 1.100/s',
         what: 'Cada petición guarda el usuario y sus eventos en una transacción. La entrega va en segundo plano.',
-        reading: 'Contando la entrega de eventos, Kotlin usa toda su CPU y Go tres cuartas partes. A esta tasa, los dos acumulan eventos: se guardan más rápido de lo que se entregan. No se pierden, pero la cola crece mientras dure la carga.',
+        reading: 'Los dos guardaron 1.100 usuarios por segundo sin rechazos. Cada usuario deja dos eventos: auditoría y correo. De los pendientes, unos 264.000 en Go y 246.000 en Kotlin son correos imposibles de entregar. El resto es auditoría, unos 160.000 y 173.000, pero los reintentos ocupaban las mismas entregas: de aquí no sale a qué ritmo entrega cada servicio.',
       },
       slow: {
         title: 'Consulta de 50 ms',
@@ -154,7 +159,7 @@ export default {
       ['Usuarios', '12 escalones de <code>constant-arrival-rate</code>, de 1.000/s a 8.000/s', '120 s + 20 s por escalón', 'Último escalón dentro del objetivo'],
       ['Capacidad de lectura', '<code>constant-vus</code> 200', '120 s + 120 s', 'Peticiones/s con la CPU al límite'],
       ['Lectura', '<code>constant-arrival-rate</code> 3.000/s', '120 s + 120 s', 'Latencia, CPU y memoria'],
-      ['Escritura', '<code>constant-arrival-rate</code> 1.100/s', '120 s + 120 s', 'Latencia, consumo y eventos pendientes'],
+      ['Escritura', '<code>constant-arrival-rate</code> 1.100/s', '120 s + 120 s', 'Latencia, consumo y eventos pendientes. <a href="#test-write">Falta repetirla</a>'],
       ['Consulta lenta', '<code>constant-arrival-rate</code> 600/s', '60 s + 120 s', 'Atendidas y rechazadas'],
       ['Pico', '200 → 3.000 → 200 VUs', '130 s + 40 s', 'Rechazos y recuperación'],
     ],
@@ -163,6 +168,7 @@ export default {
       'La regla se fijó antes de la corrida final: hay diferencia solo si se repite en todas las parejas de corridas y pasa del 10 %. El criterio de usuarios soportados se fijó con una de las cinco corridas ya medida.',
       'Las corridas alternan cuál servicio va primero.',
       'CPU y memoria son las del contenedor, sin contar la caché de archivos. La memoria es el máximo de la medición.',
+      'En la prueba de escritura no había servicio de notificaciones: su latencia, su consumo y sus eventos pendientes incluyen correos fallidos y reintentos. El resumen no usa esa prueba.',
       `Ni k6 ni PostgreSQL fueron el cuello de botella: usaron como máximo ${k6} y ${db} de sus 2 núcleos.`,
       'Durante el calentamiento hay como máximo 200 peticiones a la vez, para que la JVM fría no acumule una cola que ensucie la medición.',
       'Se comparan dos plantillas completas, no dos lenguajes. Kotlin corre en la JVM, no como imagen nativa.',
