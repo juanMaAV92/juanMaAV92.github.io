@@ -19,7 +19,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = kotlinUtilsDicts[lang];
-const DOCUMENTED_VERSION = '0.3.1';
+const DOCUMENTED_VERSION = '0.4.0';
 const repo = 'https://github.com/juanMaAV92/kotlin-utils';
 const blueprint = 'https://github.com/juanMaAV92/kotlin-quarkus-blueprint';
 const version = await getLatestVersion('kotlin-utils', DOCUMENTED_VERSION);
@@ -67,7 +67,7 @@ const sources = [
   meta={t.meta}
   nav={t.nav}
   toc={toc}
-  extraFragments={['context', 'migration']}
+  extraFragments={['context', 'upgrade-0-4', 'migration']}
 >
   <Hero name="kotlin-utils" version={version} hero={t.hero} facts={['Java 25', 'Kotlin 2.4.10', 'MIT']} />
 
@@ -140,6 +140,18 @@ const sources = [
       <h2 id="compatibility" tabindex="-1">{t.compatibility.title}</h2>
       <p set:html={t.compatibility.intro} />
     </header>
+    <div class="sub">
+      <h3 id="upgrade-0-4" tabindex="-1">{t.compatibility.upgradeTitle}</h3>
+      <p>{t.compatibility.upgrade}</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="upgrade-0-4">
+        <table>
+          <thead><tr>{t.compatibility.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+          <tbody>
+            {t.compatibility.upgradeRows.map(([before, now]) => <tr><td set:html={before} /><td set:html={now} /></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
     <div class="sub">
       <h3 id="migration" tabindex="-1">{t.compatibility.migrationTitle}</h3>
       <p set:html={t.compatibility.migration} />

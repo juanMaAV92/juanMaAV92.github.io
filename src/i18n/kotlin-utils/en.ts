@@ -3,7 +3,7 @@ import type { KotlinUtilsDict } from './types';
 export default {
   meta: {
     title: 'kotlin-utils · Documentation',
-    description: 'kotlin-utils 0.3.1 quick start, API reference, and Quarkus blueprint configuration.',
+    description: 'kotlin-utils 0.4.0 quick start, API reference, and Quarkus blueprint configuration.',
   },
   nav: {
     topSection: 'Overview',
@@ -206,13 +206,13 @@ export default {
       exception: {
         title: 'Typed errors',
         intro:
-          'Identify errors with a stable <code>code</code> and classify them with <code>ErrorKind</code>. An HTTP adapter can map the kind to a status and use <code>toErrorResponse()</code> as the response body.',
+          'Identify errors with a stable <code>code</code> and classify them with <code>ErrorKind</code>. An HTTP adapter can map the kind to a status and use <code>toErrorResponse()</code> as the response body: it has <code>code</code>, <code>messages</code> and <code>details</code>, which is <code>null</code> when empty.',
         integration:
           '<code>PlatformExceptionMapper</code> maps <code>NOT_FOUND</code> to 404, <code>CONFLICT</code> to 409 and <code>UNAVAILABLE</code> to 503, for example. Use <code>HttpException</code> for failures received from downstream services.',
         parameters: [
           [
             'PlatformException',
-            '<code>code</code> and <code>messages</code> required. <code>kind = INTERNAL</code>, <code>timestamp = Instant.now()</code>, <code>details = emptyMap()</code>, <code>cause = null</code>. The single <code>message</code> overload uses the current time and empty details.',
+            '<code>code</code> and <code>messages</code> required. <code>kind = INTERNAL</code>, <code>details = emptyMap()</code>, <code>cause = null</code>. The single <code>message</code> overload uses empty details.',
           ],
           [
             'HttpException',
@@ -278,6 +278,14 @@ export default {
     label: 'Environment',
     intro:
       'The artifact requires JVM 25 and is built with Kotlin 2.4.10. Quarkus is the example integration. You can use the library from any compatible JVM application and wire SLF4J or OpenTelemetry in the adapter.',
+    upgradeTitle: 'From 0.3.1 to 0.4.0',
+    upgrade: 'Errors have the same format as in go-utils. They no longer carry the time: it is in the log and in the trace.',
+    upgradeRows: [
+      ['Fourth parameter of <code>PlatformException</code>: <code>timestamp</code>', 'Gone. <code>details</code> takes its place'],
+      ['<code>ErrorResponse</code> and <code>HttpErrorResponse</code> with <code>timestamp</code>', 'No <code>timestamp</code>'],
+      ['Empty <code>details</code> in the response: <code>{}</code>', '<code>null</code>'],
+      ['<code>validate</code> added <code>details.target</code>, the name of an internal class', 'No longer added'],
+    ],
     migrationTitle: 'Coming from FlowEngine (0.2.x)',
     migration:
       '0.3 replaces the coroutine flow engine. <code>retry</code> now blocks the thread.',
@@ -343,9 +351,9 @@ export default {
         value: '2 s < 10 s < 15 s',
       },
       {
-        title: 'Shutdown · 25 s by default',
-        label: 'Delay + requests + deliveries',
-        value: '0 s + 20 s + 5 s',
+        title: 'Shutdown · up to 27 s by default',
+        label: 'Delay + requests + deliveries + logs',
+        value: '0 s + 20 s + 5 s + 2 s',
       },
     ],
     groups: {
@@ -499,12 +507,12 @@ export default {
       },
       shutdown: {
         title: 'Shutdown',
-        preview: '25 s budget',
+        preview: 'Up to 27 s',
         intro:
-          'On SIGTERM the scheduler pauses and the relay stops taking rows. After the delay, new requests are refused except health, active requests drain, then deliveries drain. The orchestrator grace period must cover the whole sequence with headroom.',
+          'On SIGTERM the scheduler pauses and the relay stops taking rows. After the delay, new requests are refused except health, active requests drain, then deliveries drain. Pending logs are written last, with up to 2 s more if the output is stuck. The orchestrator grace period must cover the whole sequence with headroom.',
         descriptions: {
           shutdownDelay:
-            'Raise if the load balancer takes time to remove the replica. Adds to the timeout and 5 s delivery budget.',
+            'Raise if the load balancer takes time to remove the replica. Adds to the timeout, the 5 s for deliveries and the 2 s for logs.',
           shutdownTimeout:
             'Budget for active requests. If a saga can use the full 28 s account budget, review client timeouts or increase the grace period and drain time.',
           shutdownDelayEnabled:
@@ -517,7 +525,7 @@ export default {
     required: 'Required (prod)',
     hostFallback: 'HOSTNAME, host name, or unknown',
     grace:
-      '<strong>Shutdown grace.</strong> 30 s in ECS and Kubernetes. 10 s in Docker, Docker Swarm and Dokploy. For the 25 s budget, increase a 10 s grace period to at least 30 s (<code>stop_grace_period: 30s</code> in Compose or a Swarm stack; <code>docker stop -t 30</code> in Docker). The 5 s delivery budget is shared by the relay and <code>notify</code> and fixed in code.',
+      '<strong>Shutdown grace.</strong> 30 s in ECS and Kubernetes. 10 s in Docker, Docker Swarm and Dokploy. To cover the 27 s, increase a 10 s grace period to at least 30 s (<code>stop_grace_period: 30s</code> in Compose or a Swarm stack; <code>docker stop -t 30</code> in Docker). The 5 s delivery budget is shared by the relay and <code>notify</code> and fixed in code.',
     addClient: 'Add an HTTP client',
     addIntro:
       'Example for <code>@RegisterRestClient</code> with <code>configKey="billing"</code>. Merge the keys into the existing <code>quarkus</code> and <code>app</code> blocks.',
@@ -533,7 +541,7 @@ export default {
     title: 'Versions and source',
     label: 'Project',
     intro:
-      'This guide documents the <code>0.3.1</code> API. Check tags and release notes to see which artifacts are published.',
+      'This guide documents the <code>0.4.0</code> API. Check tags and release notes to see which artifacts are published.',
     changelog: 'Changelog',
     releases: 'GitHub releases',
     source: 'kotlin-utils · source code',

@@ -45,6 +45,9 @@ export type KotlinUtilsDict = {
   };
   compatibility: Chapter & {
     intro: string;
+    upgradeTitle: string;
+    upgrade: string;
+    upgradeRows: [string, string][];
     migrationTitle: string;
     migration: string;
     columns: [string, string];
