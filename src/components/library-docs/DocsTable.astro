@@ -1,0 +1,19 @@
+---
+interface Props {
+  /** id del título que describe la tabla */
+  labelledby: string;
+  columns: string[];
+  rows: string[][];
+}
+
+const { labelledby, columns, rows } = Astro.props;
+---
+
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby={labelledby}>
+  <table>
+    <thead><tr>{columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((cells) => <tr>{cells.map((cell) => <td set:html={cell} />)}</tr>)}
+    </tbody>
+  </table>
+</div>

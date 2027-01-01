@@ -1,0 +1,55 @@
+---
+import CodeSample from '../library-docs/CodeSample.astro';
+import DocsTable from '../library-docs/DocsTable.astro';
+import TermList from '../library-docs/TermList.astro';
+import { packageIds, packagePaths, type GoUtilsDict } from '../../i18n/go-utils/types';
+import { packages as code } from './snippets';
+
+interface Props {
+  packages: GoUtilsDict['packages'];
+  copy: GoUtilsDict['copy'];
+  /** árbol del repositorio en la versión documentada */
+  source: string;
+}
+
+const { packages: t, copy, source } = Astro.props;
+const rows = packagePaths.map((path) => {
+  const id = packageIds.find((name) => name === path.replace('postgres/', ''));
+  const link = id
+    ? `<a href="#${id}"><code>${path}</code></a>`
+    : `<a href="${source}/${path}"><code>${path}</code> <span aria-hidden="true">↗</span></a>`;
+  return [t.needs[path], link];
+});
+---
+
+<section class="chapter" aria-labelledby="packages">
+  <header class="chapter-header">
+    <p class="eyebrow">{t.label}</p>
+    <h2 id="packages" tabindex="-1">{t.title}</h2>
+    <p>{t.intro}</p>
+  </header>
+  <div class="sub package-index">
+    <h3 id="find-a-package" tabindex="-1">{t.findTitle}</h3>
+    <DocsTable labelledby="find-a-package" columns={t.columns} rows={rows} />
+  </div>
+  {packageIds.map((id) => {
+    const task = t.tasks[id];
+    return (
+      <article class="task" aria-labelledby={id}>
+        <div class="task-main">
+          <h3 id={id} tabindex="-1">{task.title}</h3>
+          <p set:html={task.intro} />
+        </div>
+        <CodeSample title={id === 'pgtest' ? 'Go · test' : 'Go'} lang="go" code={code[id]} copy={copy} />
+        <details class="params">
+          <summary>{t.parameters}</summary>
+          <TermList terms={task.parameters} />
+        </details>
+      </article>
+    );
+  })}
+</section>
+
+<style>
+  .package-index { margin-bottom: 34px; }
+</style>

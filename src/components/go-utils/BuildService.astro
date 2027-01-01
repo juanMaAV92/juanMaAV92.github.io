@@ -1,0 +1,44 @@
+---
+import CodeSample from '../library-docs/CodeSample.astro';
+import { flowIds, type FlowId, type GoUtilsDict } from '../../i18n/go-utils/types';
+import { flow as code, shell } from './snippets';
+
+interface Props {
+  flow: GoUtilsDict['flow'];
+  copy: GoUtilsDict['copy'];
+}
+
+const { flow: t, copy } = Astro.props;
+const samples: Record<FlowId, [file: string, code: string]> = {
+  receive: ['handler.go', code.receive],
+  'call-services': ['stock.go', code.callServices],
+  save: ['store.go', code.save],
+  'create-tables': ['database.go', code.migrate],
+  'place-order': ['service.go', code.placeOrder],
+  later: ['events.go · go-blueprint', code.later],
+  'start-stop': ['main.go', code.run],
+  'full-program': ['main.go', code.program],
+};
+---
+
+<section class="chapter" aria-labelledby="build-service">
+  <header class="chapter-header">
+    <p class="eyebrow">{t.label}</p>
+    <h2 id="build-service" tabindex="-1">{t.title}</h2>
+    <p>{t.intro}</p>
+  </header>
+  {flowIds.map((id, index) => {
+    const { title, body, note } = t.steps[id];
+    const [file, source] = samples[id];
+    return (
+      <div class="sub">
+        <h3 id={id} tabindex="-1"><span class="ordinal">{index + 1}.</span> {title}</h3>
+        <p set:html={body} />
+        {id === 'create-tables' && <CodeSample title="migrations/001_orders.up.sql" lang="sql" code={code.migrationSql} copy={copy} />}
+        <CodeSample title={file} lang="go" code={source} copy={copy} />
+        {id === 'full-program' && <CodeSample title={t.output} code={shell.programOutput} copy={copy} />}
+        {note && <p class="note" set:html={note} />}
+      </div>
+    );
+  })}
+</section>

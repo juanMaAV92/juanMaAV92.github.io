@@ -1,0 +1,50 @@
+---
+import CodeSample from '../library-docs/CodeSample.astro';
+import TermList from '../library-docs/TermList.astro';
+import type { GoUtilsDict } from '../../i18n/go-utils/types';
+import { shell } from './snippets';
+
+interface Props {
+  blueprint: GoUtilsDict['blueprint'];
+  copy: GoUtilsDict['copy'];
+}
+
+const { blueprint: t, copy } = Astro.props;
+---
+
+<section class="chapter" aria-labelledby="blueprint">
+  <header class="chapter-header">
+    <p class="eyebrow">{t.label}</p>
+    <h2 id="blueprint" tabindex="-1">{t.title}</h2>
+    <p>{t.intro}</p>
+  </header>
+  <div class="sub">
+    <h3 id="run-blueprint" tabindex="-1">{t.run.title}</h3>
+    <p set:html={t.run.body} />
+    <CodeSample title="Terminal" lang="bash" code={shell.blueprintRun} copy={copy} />
+    <p class="after-code" set:html={t.run.create} />
+    <CodeSample title="Terminal" lang="bash" code={shell.blueprintNew} copy={copy} />
+  </div>
+  <div class="sub">
+    <h3 id="request-path" tabindex="-1">{t.request.title}</h3>
+    <ol class="recipe">{t.request.steps.map((step) => <li set:html={step} />)}</ol>
+    <p class="note" set:html={t.request.note} />
+  </div>
+  <div class="sub">
+    <h3 id="configuration" tabindex="-1">{t.config.title}</h3>
+    <p set:html={t.config.body} />
+    <details class="params">
+      <summary>{t.config.summary}</summary>
+      <TermList terms={t.config.rows} />
+    </details>
+    <p class="note" set:html={t.config.shutdown} />
+  </div>
+  <div class="sub">
+    <h3 id="limits" tabindex="-1">{t.limits.title}</h3>
+    <ul class="recipe">{t.limits.items.map((item) => <li set:html={item} />)}</ul>
+  </div>
+</section>
+
+<style>
+  .after-code { margin-top: 20px; }
+</style>

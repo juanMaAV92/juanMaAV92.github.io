@@ -1,0 +1,158 @@
+---
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource-variable/fraunces';
+import '../../styles/interaction.css';
+import './docs.css';
+import I18nHead from '../I18nHead.astro';
+import LangSwitch from '../LangSwitch.astro';
+import { localePath, localeUrl, type Lang } from '../../i18n/site';
+import type { DocsNav, TocEntry } from './types';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  theme: 'kotlin' | 'go';
+  name: string;
+  repo: string;
+  language: string;
+  platform: string;
+  meta: { title: string; description: string };
+  nav: DocsNav;
+  toc: TocEntry[];
+  /** Anclas que no salen en el índice y que también conserva el cambio de idioma. */
+  extraFragments?: string[];
+}
+
+const { lang, path, theme, name, repo, language, platform, meta, nav, toc, extraFragments = [] } = Astro.props;
+const home = localePath(lang, '/');
+const fragments = [...toc.map(({ id }) => id), ...extraFragments];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name,
+  description: meta.description,
+  inLanguage: lang,
+  url: localeUrl(lang, path),
+  codeRepository: repo,
+  programmingLanguage: language,
+  runtimePlatform: platform,
+  author: { '@type': 'Person', name: 'Juan Manuel Armero Viveros', url: 'https://juanmaav92.github.io/' },
+  license: 'https://opensource.org/licenses/MIT',
+};
+---
+
+<!doctype html>
+<html lang={lang} class="docs" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%96%AE%3C/text%3E%3C/svg%3E" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="author" content="Juan Manuel Armero Viveros" />
+    <meta name="theme-color" content="#0d0f12" />
+    <I18nHead lang={lang} path={path} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://juanmaav92.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#overview">{nav.skip}</a>
+    <header class="site-header">
+      <div class="bar">
+        <div>
+          <a class="brand" href={home}><span class="prompt" aria-hidden="true">~/</span>Juan Manuel Armero</a>
+          <span class="crumb">{name}</span>
+        </div>
+        <div class="bar-end">
+          <details class="mobile-index">
+            <summary>{nav.menu} <span aria-hidden="true">⌄</span></summary>
+            <nav class="toc" aria-label={nav.index}>
+              {toc.map(({ id, label, minor }) => <a class:list={{ minor }} href={`#${id}`}>{label}</a>)}
+            </nav>
+          </details>
+          <LangSwitch lang={lang} path={path} fragments={fragments} />
+          <a class="bar-source" href={repo}>{nav.code} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="rail">
+        <p class="rail-label">{nav.index}</p>
+        <nav class="toc" aria-label={nav.index}>
+          {toc.map(({ id, label, minor }) => <a class:list={{ minor }} href={`#${id}`}>{label}</a>)}
+        </nav>
+      </aside>
+
+      <main aria-labelledby="overview">
+        <slot />
+        <footer class="footer">
+          <span>Juan Manuel Armero · MIT</span>
+          <a href="#overview">{nav.top} <span aria-hidden="true">↑</span></a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+
+<script>
+  const mobileIndex = document.querySelector<HTMLDetailsElement>('.mobile-index')!;
+  const indexes = document.querySelectorAll<HTMLAnchorElement>('.toc a');
+  const tracked = [...document.querySelectorAll<HTMLAnchorElement>('.rail .toc a')]
+    .map((link) => document.getElementById(link.hash.slice(1))!);
+
+  mobileIndex.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileIndex.open) {
+      mobileIndex.open = false;
+      mobileIndex.querySelector('summary')?.focus();
+    }
+  });
+
+  mobileIndex.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (event.target.closest('a[href^="#"]')) mobileIndex.open = false;
+  });
+
+  function setCurrent() {
+    const current = tracked.findLast((heading) => heading.getBoundingClientRect().top < 160) ?? tracked[0];
+    for (const link of indexes) {
+      if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  // The index can be taller than the screen: keep the current entry in view, without moving the page.
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  function revealCurrent() {
+    const link = rail.querySelector<HTMLElement>('[aria-current]');
+    if (!link) return;
+    const { top, bottom } = rail.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    if (box.top < top) rail.scrollTop -= top - box.top + 40;
+    else if (box.bottom > bottom) rail.scrollTop += box.bottom - bottom + 40;
+  }
+
+  let pending = false;
+  function updateCurrent() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      setCurrent();
+      revealCurrent();
+      pending = false;
+    });
+  }
+
+  window.addEventListener('scroll', updateCurrent, { passive: true });
+  window.addEventListener('resize', updateCurrent);
+  updateCurrent();
+</script>

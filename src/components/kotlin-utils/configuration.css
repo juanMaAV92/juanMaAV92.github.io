@@ -1,0 +1,195 @@
+.docs .wiring {
+  color: var(--muted);
+  border-left: 1px solid #655383;
+  padding-left: 11px;
+}
+.docs .wiring strong {
+  color: var(--soft);
+  font-weight: 700;
+}
+.docs .extras summary {
+  color: var(--soft);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 35px;
+  width: fit-content;
+}
+.docs .extras summary::before,
+.docs .group summary::before {
+  content: '+';
+  width: 17px;
+  text-align: center;
+  color: var(--accent);
+  flex: none;
+}
+.docs .extras[open] > summary::before,
+.docs .group[open] > summary::before {
+  content: '−';
+}
+.docs .config {
+  padding-top: 40px;
+  margin-top: 37px;
+  border-top: 1px solid var(--rule);
+}
+.docs .config .chapter-header {
+  margin-bottom: 18px;
+}
+.docs .config .eyebrow {
+  text-transform: none;
+  letter-spacing: 0.05em;
+}
+.docs .config .chapter-header h3 {
+  font: 490 clamp(2rem, 3.85vw, 3.45rem)/1.05 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0 0 13px;
+}
+.docs .budget {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 19px;
+  border-block: 1px solid var(--rule);
+  margin: 16px 0 23px;
+  font-size: 12px;
+}
+.docs .budget > div {
+  padding: 12px 0;
+}
+.docs .budget > div + div {
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+}
+.docs .budget dt {
+  color: var(--soft);
+  display: block;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+.docs .budget dd {
+  margin: 0;
+}
+.docs .budget span {
+  display: block;
+}
+.docs .groups {
+  border-top: 1px solid var(--rule);
+}
+.docs .group {
+  border-bottom: 1px solid var(--rule);
+}
+.docs .group summary {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 9px;
+  min-height: 47px;
+}
+.docs .group summary:hover,
+.docs .group[open] > summary {
+  background: var(--tint);
+}
+.docs .group summary:focus-visible {
+  outline-offset: -3px;
+}
+.docs .group-title {
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+.docs .group-preview {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+.docs .group-content {
+  padding: 12px 12px 15px;
+  background: var(--panel);
+}
+.docs .group-content > p {
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+.docs .config-rows {
+  margin: 0;
+}
+.docs .property {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  gap: 8px 19px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 11.5px;
+}
+.docs .property dt {
+  color: var(--soft);
+}
+.docs .property dd {
+  margin: 0;
+}
+.docs .setting {
+  display: flex;
+  gap: 3px 11px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0 0 3px;
+}
+.docs .setting .env {
+  color: var(--muted);
+}
+.docs .setting .default {
+  color: var(--heading);
+  font-weight: 700;
+}
+.docs .extras {
+  margin-top: 10px;
+  border-top: 1px dashed #424552;
+  padding-top: 5px;
+}
+.docs .config .sub {
+  margin-top: 28px;
+}
+.docs .config-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
+  margin: 17px 0 0;
+}
+@media (max-width: 580px) {
+  .docs .config {
+    margin-top: 26px;
+    padding-top: 26px;
+  }
+  .docs .budget {
+    gap: 0 10px;
+    font-size: 11px;
+  }
+  .docs .budget dt {
+    font-size: 10px;
+  }
+  .docs .budget > div + div {
+    padding-left: 10px;
+  }
+  .docs .group summary {
+    grid-template-columns: 15px minmax(0, 1fr);
+    gap: 0 7px;
+    padding: 8px 5px;
+  }
+  .docs .group summary::before {
+    grid-row: 1/3;
+  }
+  .docs .group-title {
+    font-size: 12px;
+  }
+  .docs .group-preview {
+    grid-column: 2;
+    text-align: left;
+    font-size: 10.5px;
+  }
+  .docs .property {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

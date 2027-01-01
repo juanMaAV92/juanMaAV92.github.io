@@ -1,0 +1,40 @@
+---
+import type { DocsHero } from './types';
+
+interface Props {
+  name: string;
+  version: string;
+  hero: DocsHero;
+  facts: string[];
+}
+
+const { name, version, hero, facts } = Astro.props;
+const sagaSteps = ['reserve_stock', 'save_order', 'undo reserve_stock'];
+---
+
+<section class="hero" aria-labelledby="overview">
+  <slot />
+  <div>
+    <p class="eyebrow">{hero.label} <span class="release">{version}</span></p>
+    <h1 id="overview" tabindex="-1">{name}</h1>
+    <p class="hero-lede">{hero.lede}</p>
+    <div class="actions">
+      <a class="primary" href="#install">{hero.start} <span aria-hidden="true">↓</span></a>
+      <a href="#blueprint">{hero.blueprint}</a>
+    </div>
+    <p class="hero-meta">{facts.map((fact) => <span>{fact}</span>)}</p>
+  </div>
+  <figure class="trace">
+    <figcaption><code>place_order</code><span>{hero.sagaLabel}</span></figcaption>
+    <div class="trace-body">
+      <ol class="trace-steps">
+        {sagaSteps.map((step, index) => (
+          <li class:list={{ fault: index === 1, undo: index === 2 }}>
+            <code>{step}</code><span class="result">{hero.statuses[index]}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="trace-end">{hero.outcome}</p>
+    </div>
+  </figure>
+</section>
