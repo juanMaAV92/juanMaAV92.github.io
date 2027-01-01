@@ -178,16 +178,16 @@ export const libraries: Repo[] = [
   {
     name: 'go-utils',
     description: {
-      en: 'Go library with the pieces a production service usually needs: structured logging, OpenTelemetry tracing, typed errors, data adapters and messaging. Interface-based and configured through environment variables.',
-      es: 'Librería de Go con lo que suele necesitar un servicio en producción: logs estructurados, trazas con OpenTelemetry, errores tipados, adaptadores de datos y mensajería. Trabaja con interfaces y se configura con variables de entorno.',
+      en: 'Go library for services on net/http: routes and errors, explicit SQL on PostgreSQL, sagas, safe retries, Redis, SQS and JSON logs with traces.',
+      es: 'Librería de Go para servicios sobre net/http: rutas y errores, SQL explícito en PostgreSQL, sagas, reintentos seguros, Redis, SQS y logs JSON con trazas.',
     },
     url: 'https://github.com/juanMaAV92/go-utils',
-    tags: ['Go', 'Library', 'Observability'],
+    tags: ['Go', 'Library', 'net/http'],
     featured: true,
     page: '/go-utils',
     context: {
-      en: 'Library · observable Go services · open source',
-      es: 'Librería · servicios Go observables · código abierto',
+      en: 'Library · Go 1.26 · v0.8 · open source',
+      es: 'Librería · Go 1.26 · v0.8 · código abierto',
     },
   },
   {
@@ -206,13 +206,13 @@ export const libraries: Repo[] = [
     },
   },
   {
-    name: 'go-echo-blueprint',
+    name: 'go-blueprint',
     description: {
-      en: 'Microservice template for Echo, built on go-utils. Includes graceful shutdown, OpenTelemetry tracing, health checks and identity middleware.',
-      es: 'Plantilla de microservicio en Echo, basada en go-utils. Incluye apagado ordenado, trazas con OpenTelemetry, health checks y middleware de identidad.',
+      en: 'Go microservice template on net/http, with no framework or ORM: PostgreSQL, an outbox, a saga, traces and graceful shutdown, built on go-utils.',
+      es: 'Plantilla de microservicio en Go sobre net/http, sin framework ni ORM: PostgreSQL, outbox, saga, trazas y apagado ordenado, basada en go-utils.',
     },
-    url: 'https://github.com/juanMaAV92/go-echo-blueprint',
-    tags: ['Go', 'Echo', 'Template'],
+    url: 'https://github.com/juanMaAV92/go-blueprint',
+    tags: ['Go', 'PostgreSQL', 'Template'],
   },
   {
     name: 'kotlin-quarkus-blueprint',
