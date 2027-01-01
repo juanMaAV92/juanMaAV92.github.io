@@ -206,22 +206,18 @@ export const libraries: Repo[] = [
     },
   },
   {
-    name: 'go-blueprint',
+    name: 'service-blueprints',
     description: {
-      en: 'Go microservice template on net/http, with no framework or ORM: PostgreSQL, an outbox, a saga, traces and graceful shutdown, built on go-utils.',
-      es: 'Plantilla de microservicio en Go sobre net/http, sin framework ni ORM: PostgreSQL, outbox, saga, trazas y apagado ordenado, basada en go-utils.',
+      en: 'Two microservice templates with the same API, one in Go and one in Kotlin with Quarkus: supported users, latency, CPU and memory measured side by side.',
+      es: 'Dos plantillas de microservicio con la misma API, una en Go y otra en Kotlin con Quarkus: usuarios soportados, latencia, CPU y memoria medidos lado a lado.',
     },
     url: 'https://github.com/juanMaAV92/go-blueprint',
-    tags: ['Go', 'PostgreSQL', 'Template'],
-  },
-  {
-    name: 'kotlin-quarkus-blueprint',
-    description: {
-      en: 'Quarkus and Kotlin microservice template with hexagonal architecture, PostgreSQL, and an outbox, built on kotlin-utils.',
-      es: 'Plantilla de microservicio en Quarkus y Kotlin con arquitectura hexagonal, PostgreSQL y outbox, basada en kotlin-utils.',
+    tags: ['Go', 'Kotlin', 'Quarkus', 'Benchmark'],
+    page: '/service-blueprints',
+    context: {
+      en: 'Service templates · open source',
+      es: 'Plantillas de servicio · código abierto',
     },
-    url: 'https://github.com/juanMaAV92/kotlin-quarkus-blueprint',
-    tags: ['Kotlin', 'Quarkus', 'Hexagonal'],
   },
 ];
 

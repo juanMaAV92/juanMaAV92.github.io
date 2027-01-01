@@ -28,6 +28,14 @@
   --menu-rule: #625481;
   --menu-current: #282039;
 }
+.docs[data-theme='blueprints'] {
+  --accent: #b6d69d;
+  --soft: #d3e6c4;
+  --tint: #151a14;
+  --badge-rule: #4c5b41;
+  --menu-rule: #4c5b41;
+  --menu-current: #222b1d;
+}
 .docs[data-theme='go'] {
   --accent: #5f8ef7;
   --soft: #8fc5ff;

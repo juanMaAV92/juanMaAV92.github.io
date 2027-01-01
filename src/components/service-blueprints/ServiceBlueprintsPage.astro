@@ -1,0 +1,281 @@
+---
+import DocsLayout from '../library-docs/DocsLayout.astro';
+import DocsTable from '../library-docs/DocsTable.astro';
+import type { TocEntry } from '../library-docs/types';
+import Mark from './Mark.astro';
+import StepChart from './StepChart.astro';
+import ColdChart from './ColdChart.astro';
+import { colors, digitsFor, formatter, names, services, type Stat } from './format';
+import data from '../../data/service-blueprints.json';
+import type { Lang } from '../../i18n/site';
+import { serviceBlueprintsDicts } from '../../i18n/service-blueprints';
+import { scenarioIds } from '../../i18n/service-blueprints/types';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = serviceBlueprintsDicts[lang];
+const n = formatter(lang);
+const auto = (value: number) => n(value, digitsFor(value));
+const scripts = 'https://github.com/juanMaAV92/juanMaAV92.github.io/tree/main/benchmarks/service-blueprints';
+const blueprints = { go: 'https://github.com/juanMaAV92/go-blueprint', kt: 'https://github.com/juanMaAV92/kotlin-quarkus-blueprint' };
+
+type Pair = { ratio: number | null; differs: boolean };
+const pairs = data.pairs as Record<string, Pair>;
+const ratio = ({ ratio: value, differs }: Pair) => (differs && value ? `${n(value, value < 10 ? 2 : 0)}×` : t.results.tie);
+const range = (s: Stat, digits = digitsFor(s.mid), unit = '') =>
+  `${n(s.mid, digits)}${unit} <small>(${n(s.min, digits)}–${n(s.max, digits)})</small>`;
+
+const read = data.scenarios.read;
+const summary = (
+  [
+    ['supported', data.supported, pairs.supported, 0, ''],
+    ['capacity', { go: data.scenarios.capacity.go.rps, kt: data.scenarios.capacity.kt.rps }, pairs.capacity_rps, 0, ''],
+    ['cpu', { go: read.go.cpu, kt: read.kt.cpu }, pairs.read_cpu, 2, ` ${t.results.cores}`],
+    ['cpuPerReq', { go: read.go.cpuPerReq, kt: read.kt.cpuPerReq }, pairs.read_cpuPerReq, 0, ' µs'],
+    ['loadedMem', { go: read.go.mem, kt: read.kt.mem }, pairs.read_mem, 0, ' MB'],
+    ['idleMem', data.idle.mem, pairs.idle_mem, 0, ' MB'],
+    ['p99', { go: read.go.p99, kt: read.kt.p99 }, pairs.read_p99, 1, ' ms'],
+    ['ready', data.idle.ready, pairs.ready, 2, ' s'],
+  ] as const
+).map(([id, v, pair, digits, unit]) => [t.results.rows[id], range(v.go, digits, unit), range(v.kt, digits, unit), ratio(pair)]);
+const images = { go: 7.8, kt: 137.6 };
+summary.push([t.results.rows.image, `${n(images.go)} MB`, `${n(images.kt)} MB`, `${n(images.kt / images.go)}×`]);
+
+const steps = data.steps.go.map((go, i) => ({ go, kt: data.steps.kt[i] }));
+const users = steps.map(({ go }) => go.users);
+const series = (key: 'p99' | 'cpu' | 'mem') => ({ go: data.steps.go.map((s) => s[key]), kt: data.steps.kt.map((s) => s[key]) });
+const ceiling = (values: number[], least: number, by: number) => Math.max(least, Math.ceil(Math.max(...values) / by) * by);
+const p99 = series('p99');
+
+const toc: TocEntry[] = [
+  { id: 'overview', label: t.nav.topSection },
+  { id: 'shared', label: t.shared.title },
+  { id: 'choose', label: t.choose.title },
+  { id: 'results', label: t.results.title },
+  { id: 'users', label: t.users.title },
+  { id: 'cold-start', label: t.cold.title },
+  { id: 'tests', label: t.scenarios.title },
+  ...scenarioIds.map((id) => ({ id: `test-${id}`, label: t.scenarios.items[id].title, minor: true })),
+  { id: 'peak', label: t.peak.title },
+  { id: 'method', label: t.setup.title },
+  { id: 'beyond', label: t.beyond.title },
+  { id: 'repeat', label: t.repeat.title },
+];
+const legend = { go: 'Go', kt: 'Kotlin · Quarkus' };
+const scenarioKeys = ['rps', 'p50', 'p95', 'p99', 'errors', 'cpu', 'mem', 'cpuPerReq', 'db'] as const;
+const scenarioRow = (id: (typeof scenarioIds)[number], s: 'go' | 'kt') => {
+  const r = data.scenarios[id][s];
+  const rejected = r.busy.mid * 100;
+  return [
+    n(r.rps.mid), `${auto(r.p50.mid)} ms`, `${auto(r.p95.mid)} ms`, `${auto(r.p99.mid)} ms`, rejected ? `${n(rejected)} %` : '0',
+    n(r.cpu.mid, 2), `${n(r.mem.mid)} MB`, `${n(r.cpuPerReq.mid)} µs`, n(r.db.mid, 2),
+  ];
+};
+const peakKeys = ['ok', 'busy', 'p99', 'busyP99', 'lateErrors', 'unanswered'] as const;
+const peakCell = (s: 'go' | 'kt', key: (typeof peakKeys)[number]) => {
+  const value = data.peak[s][key].mid;
+  return key === 'busy' ? `${n(value)} %` : key === 'p99' || key === 'busyP99' ? `${n(value)} ms` : n(value);
+};
+---
+
+<DocsLayout lang={lang} path="/service-blueprints" theme="blueprints" name={t.name} repo={scripts} meta={t.meta} nav={t.nav} toc={toc} extraFragments={['environment', 'test-list', 'limits']}>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">{t.hero.label}</p>
+      <h1 id="overview" tabindex="-1" class="long">{t.hero.title}</h1>
+      <p class="hero-lede">{t.hero.lede}</p>
+      <div class="actions">
+        <a class="primary" href="#results">{t.hero.results} <span aria-hidden="true">↓</span></a>
+        <a href="#choose">{t.hero.choose}</a>
+      </div>
+    </div>
+    <svg class="diagram" viewBox="0 0 480 300" role="img" aria-label={t.hero.diagram.description}>
+      <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#aeb2c3" /></marker></defs>
+      <g fill="#15181e" stroke="#30333d">
+        <rect x="10" y="16" width="120" height="44" /><rect x="30" y="240" width="130" height="44" /><rect x="320" y="240" width="130" height="44" />
+        <rect x="10" y="118" width="170" height="64" stroke={colors.go} stroke-width="2" /><rect x="300" y="118" width="170" height="64" stroke={colors.kt} stroke-width="2" />
+      </g>
+      <g stroke="#aeb2c3" fill="none" marker-end="url(#arrow)"><path d="M70 60V114" /><path d="M180 150H296" /><path d="M95 182V236" /><path d="M385 182V236" /></g>
+      <text class="strong" x="40" y="43">{t.hero.diagram.client}</text>
+      <text class="strong" x="34" y="147">{t.hero.diagram.orders}</text><text x="34" y="167">Go</text>
+      <text class="strong" x="324" y="147">{t.hero.diagram.accounts}</text><text x="324" y="167">Kotlin · Quarkus</text>
+      <text x="55" y="267">PostgreSQL</text><text x="345" y="267">PostgreSQL</text>
+      <text x="238" y="140" text-anchor="middle">{t.hero.diagram.api}</text><text x="238" y="172" text-anchor="middle">{t.hero.diagram.trace}</text>
+    </svg>
+  </section>
+
+  <section class="chapter" aria-labelledby="shared">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.shared.label}</p>
+      <h2 id="shared" tabindex="-1">{t.shared.title}</h2>
+      <p>{t.shared.intro}</p>
+    </header>
+    <ul class="shared">{t.shared.items.map((item) => <li>{item}</li>)}</ul>
+  </section>
+
+  <section class="chapter" aria-labelledby="choose">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.choose.label}</p>
+      <h2 id="choose" tabindex="-1">{t.choose.title}</h2>
+    </header>
+    <div class="choices">
+      {services.map((s) => (
+        <div class="choice">
+          <h3><Mark service={s} />{t.choose[s].title}</h3>
+          <ul class="recipe">{t.choose[s].items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="results">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.results.label}</p>
+      <h2 id="results" tabindex="-1">{t.results.title}</h2>
+      <p>{t.results.intro(data.runs)}</p>
+    </header>
+    <div class="numbers"><DocsTable labelledby="results" columns={[t.results.columns[0], 'Go', 'Kotlin · Quarkus', t.results.columns[1]]} rows={summary} /></div>
+    <p class="note" set:html={t.results.note} />
+  </section>
+
+  <section class="chapter" aria-labelledby="users">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.users.label}</p>
+      <h2 id="users" tabindex="-1">{t.users.title}</h2>
+      <p>{t.users.intro}</p>
+    </header>
+    <p class="legend">{services.map((s) => <span><Mark service={s} />{legend[s]}</span>)}</p>
+    <div class="charts">
+      <StepChart {...t.users.charts.p99} axis={t.users.axis} limit={{ value: 200, label: t.users.charts.p99.limit }} top={ceiling([...p99.go, ...p99.kt], 400, 100)} users={users} series={p99} n={n} />
+      <StepChart {...t.users.charts.cpu} axis={t.users.axis} limit={{ value: 1, label: t.users.charts.cpu.limit }} top={1.2} users={users} series={series('cpu')} n={n} digits={2} />
+      <StepChart {...t.users.charts.mem} axis={t.users.axis} limit={{ value: 1024, label: t.users.charts.mem.limit }} top={1200} users={users} series={series('mem')} n={n} />
+    </div>
+    <details class="params">
+      <summary>{t.users.table}</summary>
+      {services.map((s) => (
+        <div class="numbers">
+          <h3 id={`users-${s}`} class="table-title"><Mark service={s} />{legend[s]}</h3>
+          <DocsTable labelledby={`users-${s}`} columns={t.users.columns} rows={data.steps[s].map((r) => [n(r.users), n(r.served), n(r.p99), n(r.cpu, 2), n(r.mem)])} />
+        </div>
+      ))}
+    </details>
+  </section>
+
+  <section class="chapter" aria-labelledby="cold-start">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.cold.label}</p>
+      <h2 id="cold-start" tabindex="-1">{t.cold.title}</h2>
+      <p set:html={t.cold.intro} />
+    </header>
+    <p class="legend">{services.map((s) => <span><Mark service={s} />{legend[s]}</span>)}</p>
+    <ColdChart {...t.cold.chart} second={t.cold.second} seconds={data.cold.seconds} n={n} />
+  </section>
+
+  <section class="chapter" aria-labelledby="tests">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.scenarios.label}</p>
+      <h2 id="tests" tabindex="-1">{t.scenarios.title}</h2>
+      <p>{t.scenarios.intro}</p>
+    </header>
+    {scenarioIds.map((id) => {
+      const item = t.scenarios.items[id];
+      return (
+        <div class="sub">
+          <h3 id={`test-${id}`} tabindex="-1">{item.title}</h3>
+          <p><code>{item.load}</code><br />{item.what}</p>
+          <div class="table-wrap numbers wide" tabindex="0" role="region" aria-labelledby={`test-${id}`}>
+            <table>
+              <thead><tr><th scope="col"><span class="sr">{t.results.columns[0]}</span></th>{scenarioKeys.map((key) => <th scope="col">{t.scenarios.columns[key]}</th>)}</tr></thead>
+              <tbody>
+                {services.map((s) => <tr><th scope="row"><Mark service={s} />{names[s]}</th>{scenarioRow(id, s).map((cell) => <td>{cell}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+          {id === 'write' && <p class="extra">{t.scenarios.pending}: Go {n(data.scenarios.write.go.pending.mid)} · Kotlin {n(data.scenarios.write.kt.pending.mid)}</p>}
+          <p class="note">{item.reading}</p>
+        </div>
+      );
+    })}
+  </section>
+
+  <section class="chapter" aria-labelledby="peak">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.peak.label}</p>
+      <h2 id="peak" tabindex="-1">{t.peak.title}</h2>
+      <p>{t.peak.intro}</p>
+    </header>
+    <div class="numbers"><DocsTable labelledby="peak" columns={[t.results.columns[0], 'Go', 'Kotlin · Quarkus']} rows={peakKeys.map((key) => [t.peak.columns[key], peakCell('go', key), peakCell('kt', key)])} /></div>
+    <p class="note">{t.peak.reading}</p>
+  </section>
+
+  <section class="chapter" aria-labelledby="method">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.setup.label}</p>
+      <h2 id="method" tabindex="-1">{t.setup.title}</h2>
+    </header>
+    <div class="sub">
+      <h3 id="environment" tabindex="-1">{t.setup.environment}</h3>
+      <DocsTable labelledby="environment" columns={t.setup.columns} rows={t.setup.rows} />
+    </div>
+    <div class="sub">
+      <h3 id="test-list" tabindex="-1">{t.setup.tests}</h3>
+      <DocsTable labelledby="test-list" columns={t.setup.testColumns} rows={t.setup.testRows} />
+    </div>
+    <div class="sub">
+      <h3 id="limits" tabindex="-1">{t.setup.method}</h3>
+      <ul class="recipe">{t.setup.items({ k6: n(data.hosts.k6, 1), db: n(data.hosts.db, 1) }).map((item) => <li>{item}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="beyond">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.beyond.label}</p>
+      <h2 id="beyond" tabindex="-1">{t.beyond.title}</h2>
+    </header>
+    <DocsTable labelledby="beyond" columns={t.beyond.columns} rows={t.beyond.rows} />
+  </section>
+
+  <section class="chapter" aria-labelledby="repeat">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.repeat.label}</p>
+      <h2 id="repeat" tabindex="-1">{t.repeat.title}</h2>
+      <p>{t.repeat.body}</p>
+    </header>
+    <ul class="source-list">
+      {[[t.repeat.scripts, scripts], ['go-blueprint', blueprints.go], ['kotlin-quarkus-blueprint', blueprints.kt]].map(([label, href]) => <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}
+    </ul>
+  </section>
+</DocsLayout>
+
+<style is:global>
+  .docs .hero h1.long { white-space: normal; text-wrap: balance; font-size: clamp(2.5rem, 4.6vw, 4.2rem); line-height: 1.04; }
+  .docs .diagram { width: 100%; height: auto; }
+  .docs .diagram text, .docs .chart text { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+  .docs .diagram .strong { fill: var(--heading); font-weight: 700; }
+  .docs .shared { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .docs .shared li { border: 1px solid var(--rule); padding: 6px 12px; font-size: 12.5px; }
+  .docs .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .docs .choice, .docs .chart { background: var(--panel); padding: 22px; margin: 0; min-width: 0; }
+  .docs .choice h3 { font-size: 1.05rem; margin-bottom: 10px; }
+  .docs .legend { display: flex; flex-wrap: wrap; gap: 24px; margin: 0 0 20px; color: var(--heading); }
+  .docs .charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .docs .chart h3 { font-size: 1rem; }
+  .docs .chart .sub-title, .docs .chart figcaption, .docs .extra { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .docs .chart figcaption { margin: 8px 0 0; }
+  .docs .chart svg { display: block; width: 100%; height: auto; }
+  .docs .chart-scroll { overflow-x: auto; }
+  .docs .chart-scroll svg { min-width: 640px; }
+  .docs .numbers td, .docs .numbers td:first-child { font-variant-numeric: tabular-nums; }
+  .docs .numbers td:not(:first-child), .docs .numbers thead th:not(:first-child), .docs .numbers.wide td { text-align: right; }
+  .docs .numbers small { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+  .docs .numbers.wide { margin-bottom: 14px; }
+  .docs .numbers.wide th, .docs .numbers.wide td { white-space: nowrap; padding-right: 18px; }
+  .docs .numbers.wide thead th { white-space: normal; vertical-align: bottom; }
+  .docs .table-title { font-size: 1rem; margin: 22px 0 6px; }
+  .docs #results ~ p + .note, .docs .numbers + .note { margin-top: 20px; }
+  @media (max-width: 1120px) { .docs .charts { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .docs .choices { grid-template-columns: 1fr; } }
+</style>

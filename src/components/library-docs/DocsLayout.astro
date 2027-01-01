@@ -13,11 +13,12 @@ import type { DocsNav, TocEntry } from './types';
 interface Props {
   lang: Lang;
   path: string;
-  theme: 'kotlin' | 'go';
+  theme: 'kotlin' | 'go' | 'blueprints';
   name: string;
   repo: string;
-  language: string;
-  platform: string;
+  /** Sin lenguaje ni plataforma, la página se describe como un artículo técnico. */
+  language?: string;
+  platform?: string;
   meta: { title: string; description: string };
   nav: DocsNav;
   toc: TocEntry[];
@@ -31,14 +32,13 @@ const fragments = [...toc.map(({ id }) => id), ...extraFragments];
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareSourceCode',
+  ...(language
+    ? { '@type': 'SoftwareSourceCode', codeRepository: repo, programmingLanguage: language, runtimePlatform: platform }
+    : { '@type': 'TechArticle', headline: name }),
   name,
   description: meta.description,
   inLanguage: lang,
   url: localeUrl(lang, path),
-  codeRepository: repo,
-  programmingLanguage: language,
-  runtimePlatform: platform,
   author: { '@type': 'Person', name: 'Juan Manuel Armero Viveros', url: 'https://juanmaav92.github.io/' },
   license: 'https://opensource.org/licenses/MIT',
 };
