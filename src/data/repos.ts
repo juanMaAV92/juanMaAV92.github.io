@@ -176,6 +176,20 @@ export const projects: Repo[] = [
 // ─────────────────────────────────────────────────────────────
 export const libraries: Repo[] = [
   {
+    name: 'service-blueprints',
+    description: {
+      en: 'Two microservice templates with the same API, one in Go and one in Kotlin with Quarkus: supported users on reads, latency, CPU and memory measured side by side.',
+      es: 'Dos plantillas de microservicio con la misma API, una en Go y otra en Kotlin con Quarkus: usuarios soportados en lectura, latencia, CPU y memoria medidos lado a lado.',
+    },
+    url: 'https://github.com/juanMaAV92/go-blueprint',
+    tags: ['Go', 'Kotlin', 'Quarkus', 'Benchmark'],
+    page: '/service-blueprints',
+    context: {
+      en: 'Service templates · open source',
+      es: 'Plantillas de servicio · código abierto',
+    },
+  },
+  {
     name: 'go-utils',
     description: {
       en: 'Go library for services on net/http: routes and errors, explicit SQL on PostgreSQL, sagas, safe retries, Redis, SQS and JSON logs with traces.',
@@ -203,20 +217,6 @@ export const libraries: Repo[] = [
     context: {
       en: 'Library · Kotlin/JVM teams · open source',
       es: 'Librería · equipos Kotlin/JVM · código abierto',
-    },
-  },
-  {
-    name: 'service-blueprints',
-    description: {
-      en: 'Two microservice templates with the same API, one in Go and one in Kotlin with Quarkus: supported users, latency, CPU and memory measured side by side.',
-      es: 'Dos plantillas de microservicio con la misma API, una en Go y otra en Kotlin con Quarkus: usuarios soportados, latencia, CPU y memoria medidos lado a lado.',
-    },
-    url: 'https://github.com/juanMaAV92/go-blueprint',
-    tags: ['Go', 'Kotlin', 'Quarkus', 'Benchmark'],
-    page: '/service-blueprints',
-    context: {
-      en: 'Service templates · open source',
-      es: 'Plantillas de servicio · código abierto',
     },
   },
 ];

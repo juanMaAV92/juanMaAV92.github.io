@@ -4,7 +4,7 @@ export default {
   meta: {
     title: 'Go and Kotlin: the same service, measured',
     description:
-      'Two microservice templates with the same API, one in Go and one in Kotlin with Quarkus. Supported users, latency, CPU and memory with 1 CPU and 1 GB.',
+      'Two microservice templates with the same API, one in Go and one in Kotlin with Quarkus. Supported users on reads, latency, CPU and memory with 1 CPU and 1 GB.',
   },
   nav: {
     topSection: 'Overview',
@@ -18,7 +18,9 @@ export default {
   hero: {
     label: 'go-blueprint · kotlin-quarkus-blueprint',
     title: 'The same service, in Go and in Kotlin',
-    lede: 'Two microservice templates with the same API, the same errors and the same events. This is how much load each one takes and what it consumes on the same hardware, database and load.',
+    lede: 'Two microservice templates with the same API, the same errors and the same events, measured with 1 CPU and 1 GB each, the same database and the same load.',
+    verdict: ({ go, kt, reads, mem }) =>
+      `Go supports ${go} users and Kotlin ${kt}, at one read per second each. With the CPU at its limit, Go serves ${reads}% more reads. At 3,000 reads/s, Kotlin uses ${mem} times the memory of Go. On the 50 ms query, with the database at its limit, they tie in requests and latency.`,
     results: 'See the results',
     choose: 'Which one to choose',
     diagram: {
@@ -55,7 +57,7 @@ export default {
     columns: ['Metric', 'Kotlin / Go'],
     tie: 'tie',
     rows: {
-      supported: 'Supported users',
+      supported: 'Supported users (1 read/s each)',
       capacity: 'Read capacity (requests/s)',
       cpu: 'CPU at 3,000 reads/s',
       cpuPerReq: 'CPU per read',
@@ -66,13 +68,13 @@ export default {
       image: 'Compressed image (arm64)',
     },
     cores: 'cores',
-    note: '<strong>Supported user:</strong> makes one request per second. It counts the last step where that one and every step before it serve at least 99% of the load, with a p99 under 200 ms and no errors. <strong>Tie:</strong> the difference is not above 10% or does not repeat in every run.',
+    note: '<strong>Supported user:</strong> reads a user by id once per second; 7,000 users are 7,000 reads/s, not 7,000 people connected. It counts the last step where that one and every step before it serve at least 99% of the load, with a p99 under 200 ms and no errors. <strong>Tie:</strong> the difference is not above 10% or does not repeat in every run.',
   },
   users: {
     title: 'Users and consumption',
     label: 'Growing load',
     intro: 'From 1,000 to 8,000 users, in steps of 20 s, reading a user by id. Each point is the median of the runs.',
-    axis: 'Users (1 request/s each)',
+    axis: 'Users (1 read/s each)',
     charts: {
       p99: { title: 'p99 (ms)', sub: 'Lower is better', limit: 'target 200' },
       cpu: { title: 'Service CPU (cores)', sub: 'The container has 1', limit: 'limit 1' },
@@ -99,6 +101,8 @@ export default {
     intro: 'Two minutes of warm-up and two of measurement. The slow query has one of warm-up.',
     columns: { rps: 'Requests/s', p50: 'p50', p95: 'p95', p99: 'p99', errors: 'Rejected', cpu: 'CPU', mem: 'Memory', cpuPerReq: 'CPU/request', db: 'PostgreSQL CPU' },
     pending: 'Undelivered events at the end',
+    writeError:
+      '<strong>This test had an error and has yet to be repeated.</strong> There was no notification service, so every welcome email failed and was retried. That affects latency, consumption and undelivered events: do not use them to compare.',
     items: {
       capacity: {
         title: 'Read capacity',
@@ -110,13 +114,14 @@ export default {
         title: 'Reads at the same rate',
         load: 'GET /users/{id} · 3,000/s',
         what: 'The same load for both: it compares latency and consumption.',
-        reading: 'The median is under 1 ms in both. The difference is in the p99 and in memory.',
+        reading: ({ cpu, mem, p99, unsentMin, unsentMax, unsentShare }) =>
+          `The median is under 1 ms in both. Kotlin uses ${cpu}% more CPU and ${mem} times the memory, and its p99 is ${p99} times that of Go. In each Kotlin run, k6 left between ${unsentMin} and ${unsentMax} of the 360,000 requests unsent (median, ${unsentShare}%); in Go, none. They are not rejections and do not count in the latency.`,
       },
       write: {
         title: 'Writes with an outbox',
         load: 'POST /users · 1,100/s',
         what: 'Each request saves the user and its events in one transaction. Delivery runs in the background.',
-        reading: 'Counting event delivery, Kotlin uses all of its CPU and Go three quarters. At this rate both pile up events: they are saved faster than they are delivered. None is lost, but the queue grows for as long as the load lasts.',
+        reading: 'Both saved 1,100 users per second with no rejections. Each user leaves two events: audit and email. Of the pending ones, about 264,000 in Go and 246,000 in Kotlin are emails that could not be delivered. The rest are audit events, about 160,000 and 173,000, but the retries took up the same delivery slots: this does not tell how fast each service delivers.',
       },
       slow: {
         title: '50 ms query',
@@ -154,7 +159,7 @@ export default {
       ['Users', '12 steps of <code>constant-arrival-rate</code>, from 1,000/s to 8,000/s', '120 s + 20 s per step', 'Last step within the target'],
       ['Read capacity', '<code>constant-vus</code> 200', '120 s + 120 s', 'Requests/s with the CPU at its limit'],
       ['Reads', '<code>constant-arrival-rate</code> 3,000/s', '120 s + 120 s', 'Latency, CPU and memory'],
-      ['Writes', '<code>constant-arrival-rate</code> 1,100/s', '120 s + 120 s', 'Latency, consumption and pending events'],
+      ['Writes', '<code>constant-arrival-rate</code> 1,100/s', '120 s + 120 s', 'Latency, consumption and pending events. <a href="#test-write">To be repeated</a>'],
       ['Slow query', '<code>constant-arrival-rate</code> 600/s', '60 s + 120 s', 'Served and rejected'],
       ['Peak', '200 → 3,000 → 200 VUs', '130 s + 40 s', 'Rejections and recovery'],
     ],
@@ -163,6 +168,7 @@ export default {
       'The rule was set before the final run: there is a difference only if it repeats in every pair of runs and is above 10%. The criterion for supported users was set with one of the five runs already measured.',
       'The runs alternate which service goes first.',
       'CPU and memory are those of the container, without the file cache. Memory is the maximum of the measurement.',
+      'The write test had no notification service: its latency, consumption and pending events include failed emails and retries. The summary does not use that test.',
       `Neither k6 nor PostgreSQL was the bottleneck: they used at most ${k6} and ${db} of their 2 cores.`,
       'During warm-up there are at most 200 requests at once, so that the cold JVM does not build up a queue that would distort the measurement.',
       'It compares two complete templates, not two languages. Kotlin runs on the JVM, not as a native image.',
