@@ -157,17 +157,6 @@
   font-size: 12px;
   margin: 17px 0 0;
 }
-.docs .recipe {
-  padding-left: 22px;
-  margin: 0 0 12px;
-  font-size: 13px;
-}
-.docs .recipe li + li {
-  margin-top: 5px;
-}
-.docs .recipe li::marker {
-  color: var(--accent);
-}
 @media (max-width: 580px) {
   .docs .config {
     margin-top: 26px;

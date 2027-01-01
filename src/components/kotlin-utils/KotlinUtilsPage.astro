@@ -2,6 +2,8 @@
 import DocsLayout from '../library-docs/DocsLayout.astro';
 import Hero from '../library-docs/Hero.astro';
 import CodeSample from '../library-docs/CodeSample.astro';
+import DocsTable from '../library-docs/DocsTable.astro';
+import TermList from '../library-docs/TermList.astro';
 import Configuration from './Configuration.astro';
 import RequestDiagram from './RequestDiagram.astro';
 import Concepts from './Concepts.astro';
@@ -113,11 +115,7 @@ const sources = [
           <CodeSample title="Kotlin" lang="kotlin" code={snippets[id]} copy={t.copy} />
           <details class="params">
             <summary>{t.reference.parameters}</summary>
-            <dl class="api">
-              {task.parameters.map(([signature, description]) => (
-                <div><dt><code>{signature}</code></dt><dd set:html={description} /></div>
-              ))}
-            </dl>
+            <TermList terms={task.parameters} />
           </details>
         </article>
       );
@@ -143,26 +141,12 @@ const sources = [
     <div class="sub">
       <h3 id="upgrade-0-4" tabindex="-1">{t.compatibility.upgradeTitle}</h3>
       <p>{t.compatibility.upgrade}</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="upgrade-0-4">
-        <table>
-          <thead><tr>{t.compatibility.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-          <tbody>
-            {t.compatibility.upgradeRows.map(([before, now]) => <tr><td set:html={before} /><td set:html={now} /></tr>)}
-          </tbody>
-        </table>
-      </div>
+      <DocsTable labelledby="upgrade-0-4" columns={t.compatibility.columns} rows={t.compatibility.upgradeRows} />
     </div>
     <div class="sub">
       <h3 id="migration" tabindex="-1">{t.compatibility.migrationTitle}</h3>
       <p set:html={t.compatibility.migration} />
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="migration">
-        <table>
-          <thead><tr>{t.compatibility.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-          <tbody>
-            {t.compatibility.rows.map(([before, now]) => <tr><td set:html={before} /><td set:html={now} /></tr>)}
-          </tbody>
-        </table>
-      </div>
+      <DocsTable labelledby="migration" columns={t.compatibility.columns} rows={t.compatibility.rows} />
     </div>
   </section>
 

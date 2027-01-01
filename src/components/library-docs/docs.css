@@ -28,6 +28,14 @@
   --menu-rule: #625481;
   --menu-current: #282039;
 }
+.docs[data-theme='go'] {
+  --accent: #5f8ef7;
+  --soft: #8fc5ff;
+  --tint: #131a26;
+  --badge-rule: #3d557f;
+  --menu-rule: #3d557f;
+  --menu-current: #1c2a44;
+}
 .docs * {
   box-sizing: border-box;
 }
@@ -567,6 +575,17 @@
 .docs .api dd {
   margin: 0;
   color: var(--text);
+}
+.docs .recipe {
+  padding-left: 22px;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.docs .recipe li + li {
+  margin-top: 5px;
+}
+.docs .recipe li::marker {
+  color: var(--accent);
 }
 .docs .source-list {
   display: grid;
