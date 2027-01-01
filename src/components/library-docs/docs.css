@@ -1,4 +1,4 @@
-.kotlin-wiki .sr {
+.docs .sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -6,119 +6,125 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.kotlin-wiki {
+.docs {
   color-scheme: dark;
   --bg: #0d0f12;
   --panel: #15181e;
-  --purple-panel: #191521;
   --text: #dedee8;
   --heading: #f6f2fb;
   --muted: #aeb2c3;
   --rule: #30333d;
-  --accent: #b48eff;
-  --soft: #dbcbff;
   --green: #b6d69d;
   --warn: #fac0a7;
   --display: 'Fraunces Variable', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
-.kotlin-wiki * {
+/* Each library keeps its own colors. */
+.docs[data-theme='kotlin'] {
+  --accent: #b48eff;
+  --soft: #dbcbff;
+  --tint: #191521;
+  --badge-rule: #554568;
+  --menu-rule: #625481;
+  --menu-current: #282039;
+}
+.docs * {
   box-sizing: border-box;
 }
-.kotlin-wiki {
+.docs {
   background: var(--bg);
 }
-.kotlin-wiki body {
+.docs body {
   margin: 0;
   color: var(--text);
   font: 14px/1.8 var(--mono);
 }
-.kotlin-wiki a {
+.docs a {
   color: var(--soft);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }
-.kotlin-wiki a:hover {
+.docs a:hover {
   color: var(--heading);
 }
-.kotlin-wiki :focus-visible,
-.kotlin-wiki main [tabindex='-1']:focus {
+.docs :focus-visible,
+.docs main [tabindex='-1']:focus {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
   box-shadow: none;
 }
-.kotlin-wiki main [tabindex='-1'] {
+.docs main [tabindex='-1'] {
   scroll-margin-block-start: 92px;
 }
-.kotlin-wiki main [tabindex='-1']:target {
+.docs main [tabindex='-1']:target {
   color: var(--soft);
 }
-.kotlin-wiki p {
+.docs p {
   margin: 0 0 1rem;
 }
-.kotlin-wiki p:last-child {
+.docs p:last-child {
   margin-bottom: 0;
 }
-.kotlin-wiki code,
-.kotlin-wiki pre,
-.kotlin-wiki button {
+.docs code,
+.docs pre,
+.docs button {
   font-family: var(--mono);
 }
-.kotlin-wiki code,
-.kotlin-wiki pre {
+.docs code,
+.docs pre {
   font-variant-ligatures: none;
   font-feature-settings:
     'liga' 0,
     'clig' 0,
     'calt' 0;
 }
-.kotlin-wiki code {
+.docs code {
   overflow-wrap: anywhere;
 }
-.kotlin-wiki p code,
-.kotlin-wiki li code,
-.kotlin-wiki dd code {
+.docs p code,
+.docs li code,
+.docs dd code {
   color: var(--soft);
 }
-.kotlin-wiki button {
+.docs button {
   color: inherit;
 }
-.kotlin-wiki h1,
-.kotlin-wiki h2,
-.kotlin-wiki h3,
-.kotlin-wiki h4 {
+.docs h1,
+.docs h2,
+.docs h3,
+.docs h4 {
   color: var(--heading);
   margin: 0;
 }
-.kotlin-wiki h1,
-.kotlin-wiki h2 {
+.docs h1,
+.docs h2 {
   font-family: var(--display);
   font-weight: 490;
   letter-spacing: -0.045em;
   line-height: 1;
 }
-.kotlin-wiki h2 {
+.docs h2 {
   font-size: clamp(2.5rem, 4.45vw, 4.35rem);
 }
-.kotlin-wiki h3 {
+.docs h3 {
   font-size: clamp(1.12rem, 2vw, 1.34rem);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.05em;
 }
-.kotlin-wiki h4 {
+.docs h4 {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
 }
-.kotlin-wiki .site-header {
+.docs .site-header {
   position: sticky;
   top: 0;
   z-index: 5;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
 }
-.kotlin-wiki .bar {
+.docs .bar {
   min-height: 65px;
   max-width: 1328px;
   margin: auto;
@@ -128,38 +134,38 @@
   align-items: center;
   gap: 18px;
 }
-.kotlin-wiki .brand {
+.docs .brand {
   color: var(--heading);
   text-decoration: none;
   font-size: 13px;
   white-space: nowrap;
   letter-spacing: -0.045em;
 }
-.kotlin-wiki .prompt {
+.docs .prompt {
   color: var(--accent);
   font-weight: 700;
   margin-right: 8px;
 }
-.kotlin-wiki .crumb {
+.docs .crumb {
   color: var(--muted);
   margin-left: 14px;
   padding-left: 14px;
   border-left: 1px solid var(--rule);
   font-size: 12px;
 }
-.kotlin-wiki .bar-end {
+.docs .bar-end {
   display: flex;
   align-items: center;
   gap: 24px;
   font-size: 12px;
 }
-.kotlin-wiki .bar-end a {
+.docs .bar-end a {
   text-decoration: none;
 }
-.kotlin-wiki .bar-end .lang-switch a {
+.docs .bar-end .lang-switch a {
   opacity: 1;
 }
-.kotlin-wiki .skip {
+.docs .skip {
   position: fixed;
   left: 16px;
   top: 8px;
@@ -168,10 +174,10 @@
   z-index: 9;
   transform: translateY(-160%);
 }
-.kotlin-wiki .skip:focus {
+.docs .skip:focus {
   transform: none;
 }
-.kotlin-wiki .shell {
+.docs .shell {
   display: grid;
   grid-template-columns: 208px minmax(0, 1fr);
   gap: clamp(28px, 4.8vw, 75px);
@@ -180,7 +186,7 @@
   padding: 0 28px;
   align-items: start;
 }
-.kotlin-wiki .rail {
+.docs .rail {
   position: sticky;
   top: 98px;
   padding: 26px 0 24px;
@@ -189,23 +195,23 @@
   overflow: auto;
   scrollbar-width: thin;
 }
-.kotlin-wiki .rail-label,
-.kotlin-wiki .eyebrow {
+.docs .rail-label,
+.docs .eyebrow {
   color: var(--accent);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.kotlin-wiki .rail-label {
+.docs .rail-label {
   padding: 0 14px;
   margin: 0 0 14px;
 }
-.kotlin-wiki .toc {
+.docs .toc {
   display: grid;
   border-left: 1px solid var(--rule);
 }
-.kotlin-wiki .toc a {
+.docs .toc a {
   color: var(--muted);
   font-size: 12px;
   padding: 6px 12px 6px 15px;
@@ -214,31 +220,31 @@
   border-left: 2px solid transparent;
   margin-left: -1px;
 }
-.kotlin-wiki .toc .minor {
+.docs .toc .minor {
   padding-left: 26px;
   font-size: 11.5px;
 }
-.kotlin-wiki .toc a:hover,
-.kotlin-wiki .toc a[aria-current='location'] {
+.docs .toc a:hover,
+.docs .toc a[aria-current='location'] {
   color: var(--soft);
-  background: var(--purple-panel);
+  background: var(--tint);
   border-left-color: var(--accent);
 }
-.kotlin-wiki .toc a:focus-visible {
+.docs .toc a:focus-visible {
   outline-offset: -3px;
 }
-.kotlin-wiki .site-header .lang-switch {
+.docs .site-header .lang-switch {
   color: var(--soft);
   --ls-active: var(--heading);
   --ls-hover: var(--heading);
 }
-.kotlin-wiki .mobile-index {
+.docs .mobile-index {
   display: none;
 }
-.kotlin-wiki main {
+.docs main {
   min-width: 0;
 }
-.kotlin-wiki .hero {
+.docs .hero {
   padding: 79px 0 57px;
   border-bottom: 1px solid var(--rule);
   display: grid;
@@ -246,39 +252,39 @@
   align-items: center;
   gap: clamp(26px, 3.45vw, 56px);
 }
-.kotlin-wiki .hero .eyebrow {
+.docs .hero .eyebrow {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
 }
-.kotlin-wiki .release {
+.docs .release {
   padding: 3px 7px;
-  border: 1px solid #554568;
+  border: 1px solid var(--badge-rule);
   border-radius: 4px;
   color: var(--soft);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.25;
 }
-.kotlin-wiki .hero h1 {
+.docs .hero h1 {
   font-size: clamp(3.3rem, 6.7vw, 6.3rem);
   white-space: nowrap;
 }
-.kotlin-wiki .hero-lede {
+.docs .hero-lede {
   font-size: clamp(0.92rem, 1.4vw, 1.1rem);
   line-height: 1.7;
   margin: 24px 0 28px;
   max-width: 38ch;
 }
-.kotlin-wiki .actions {
+.docs .actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 14px 22px;
   font-size: 12px;
 }
-.kotlin-wiki .primary {
+.docs .primary {
   display: inline-flex;
   align-items: center;
   gap: 17px;
@@ -290,11 +296,11 @@
   text-decoration: none;
   min-height: 44px;
 }
-.kotlin-wiki .primary:hover {
+.docs .primary:hover {
   background: var(--soft);
   color: var(--bg);
 }
-.kotlin-wiki .hero-meta {
+.docs .hero-meta {
   display: flex;
   gap: 7px 15px;
   flex-wrap: wrap;
@@ -302,19 +308,19 @@
   font-size: 11px;
   color: var(--muted);
 }
-.kotlin-wiki .hero-meta span + span::before {
+.docs .hero-meta span + span::before {
   content: '/';
   color: var(--muted);
   margin-right: 15px;
 }
-.kotlin-wiki .trace {
+.docs .trace {
   margin: 0;
   background: var(--panel);
   border: 1px solid var(--rule);
   border-radius: 7px;
   overflow: hidden;
 }
-.kotlin-wiki .trace figcaption {
+.docs .trace figcaption {
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
   font-size: 11px;
@@ -324,20 +330,20 @@
   align-items: center;
   gap: 10px;
 }
-.kotlin-wiki .trace figcaption code {
+.docs .trace figcaption code {
   color: var(--soft);
 }
-.kotlin-wiki .trace-body {
+.docs .trace-body {
   padding: 14px 17px 18px;
 }
-.kotlin-wiki .trace-steps {
+.docs .trace-steps {
   list-style: none;
   padding: 0;
   margin: 0;
   position: relative;
   font-size: 12px;
 }
-.kotlin-wiki .trace-steps li {
+.docs .trace-steps li {
   --signal: var(--green);
   display: grid;
   grid-template-columns: 15px minmax(0, 1fr) auto;
@@ -346,7 +352,7 @@
   position: relative;
   padding: 6px 0;
 }
-.kotlin-wiki .trace-steps li::before {
+.docs .trace-steps li::before {
   content: '';
   display: block;
   width: 7px;
@@ -357,7 +363,7 @@
   background: var(--panel);
   z-index: 1;
 }
-.kotlin-wiki .trace-steps li:not(:last-child)::after {
+.docs .trace-steps li:not(:last-child)::after {
   content: '';
   position: absolute;
   left: 6px;
@@ -365,24 +371,24 @@
   height: 100%;
   border-left: 1px solid #535263;
 }
-.kotlin-wiki .trace-steps .fault {
+.docs .trace-steps .fault {
   --signal: var(--warn);
 }
-.kotlin-wiki .trace-steps .undo {
+.docs .trace-steps .undo {
   --signal: var(--accent);
 }
-.kotlin-wiki .trace-steps .fault::before {
+.docs .trace-steps .fault::before {
   border-radius: 1px;
   transform: rotate(45deg);
 }
-.kotlin-wiki .trace-steps .undo::before {
+.docs .trace-steps .undo::before {
   background: var(--signal);
 }
-.kotlin-wiki .trace-steps .result {
+.docs .trace-steps .result {
   color: var(--signal);
   font-size: 10px;
 }
-.kotlin-wiki .trace-end {
+.docs .trace-end {
   margin: 10px 0 0;
   padding: 9px 0 0 25px;
   border-top: 1px dashed #424552;
@@ -390,59 +396,59 @@
   font-size: 11px;
   line-height: 1.55;
 }
-.kotlin-wiki .chapter {
+.docs .chapter {
   padding: 52px 0;
   border-bottom: 1px solid var(--rule);
 }
-.kotlin-wiki .chapter-header {
+.docs .chapter-header {
   margin-bottom: 29px;
 }
-.kotlin-wiki .chapter-header .eyebrow {
+.docs .chapter-header .eyebrow {
   margin-bottom: 10px;
 }
-.kotlin-wiki .chapter-header h2 + p {
+.docs .chapter-header h2 + p {
   margin-top: 17px;
 }
-.kotlin-wiki .chapter p {
+.docs .chapter p {
   max-width: 76ch;
 }
-.kotlin-wiki .sub {
+.docs .sub {
   margin-top: 26px;
 }
-.kotlin-wiki .sub > h3,
-.kotlin-wiki .sub > h4 {
+.docs .sub > h3,
+.docs .sub > h4 {
   margin-bottom: 10px;
 }
-.kotlin-wiki .req {
+.docs .req {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-block: 1px solid var(--rule);
   margin: 0;
 }
-.kotlin-wiki .req div {
+.docs .req div {
   padding: 13px 15px 13px 0;
 }
-.kotlin-wiki .req div + div {
+.docs .req div + div {
   border-left: 1px solid var(--rule);
   padding-left: 17px;
 }
-.kotlin-wiki .req dt {
+.docs .req dt {
   color: var(--muted);
   font-size: 11px;
 }
-.kotlin-wiki .req dd {
+.docs .req dd {
   margin: 2px 0 0;
   color: var(--heading);
   font-size: 13px;
 }
-.kotlin-wiki .note {
+.docs .note {
   padding: 12px 15px;
   margin: 15px 0 0;
   border-left: 2px solid var(--accent);
-  background: var(--purple-panel);
+  background: var(--tint);
   font-size: 12px;
 }
-.kotlin-wiki .codebox {
+.docs .codebox {
   margin: 14px 0 0;
   border: 1px solid var(--rule);
   border-radius: 5px;
@@ -450,7 +456,7 @@
   min-width: 0;
   overflow: hidden;
 }
-.kotlin-wiki .codebox figcaption {
+.docs .codebox figcaption {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -461,7 +467,7 @@
   color: var(--muted);
   font-size: 11px;
 }
-.kotlin-wiki .codebox pre {
+.docs .codebox pre {
   padding: 14px 16px 16px;
   margin: 0;
   white-space: pre;
@@ -470,7 +476,7 @@
   line-height: 1.7;
   tab-size: 2;
 }
-.kotlin-wiki .copy {
+.docs .copy {
   background: none;
   border: 1px solid #51515f;
   border-radius: 4px;
@@ -480,61 +486,51 @@
   cursor: pointer;
   color: var(--soft);
 }
-.kotlin-wiki .codebox pre:focus-visible {
+.docs .codebox pre:focus-visible {
   outline-offset: -3px;
 }
-.kotlin-wiki .copy:hover {
+.docs .copy:hover {
   color: var(--heading);
   border-color: var(--accent);
 }
-.kotlin-wiki .task {
+.docs .task {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 24px 34px;
   padding: 25px 0;
   border-top: 1px solid var(--rule);
 }
-.kotlin-wiki .task:last-child {
+.docs .task:last-child {
   padding-bottom: 0;
 }
-.kotlin-wiki .task h3 {
+.docs .task h3 {
   margin-bottom: 9px;
 }
-.kotlin-wiki .task h4 {
+.docs .task h4 {
   margin-bottom: 6px;
   font-size: 12px;
 }
-.kotlin-wiki .task .codebox {
+.docs .task .codebox {
   margin: 0;
   align-self: start;
 }
-.kotlin-wiki .task-main p {
+.docs .task-main p {
   font-size: 13px;
 }
-.kotlin-wiki .wiring {
-  color: var(--muted);
-  border-left: 1px solid #655383;
-  padding-left: 11px;
-}
-.kotlin-wiki .wiring strong {
-  color: var(--soft);
-  font-weight: 700;
-}
-.kotlin-wiki details {
+.docs details {
   min-width: 0;
 }
-.kotlin-wiki summary {
+.docs summary {
   cursor: pointer;
   list-style: none;
 }
-.kotlin-wiki summary::-webkit-details-marker {
+.docs summary::-webkit-details-marker {
   display: none;
 }
-.kotlin-wiki .params {
+.docs .params {
   grid-column: 1/-1;
 }
-.kotlin-wiki .params summary,
-.kotlin-wiki .extras summary {
+.docs .params summary {
   color: var(--soft);
   font-size: 12px;
   display: flex;
@@ -543,25 +539,21 @@
   min-height: 35px;
   width: fit-content;
 }
-.kotlin-wiki .params summary::before,
-.kotlin-wiki .extras summary::before,
-.kotlin-wiki .group summary::before {
+.docs .params summary::before {
   content: '+';
   width: 17px;
   text-align: center;
   color: var(--accent);
   flex: none;
 }
-.kotlin-wiki .params[open] > summary::before,
-.kotlin-wiki .extras[open] > summary::before,
-.kotlin-wiki .group[open] > summary::before {
+.docs .params[open] > summary::before {
   content: '−';
 }
-.kotlin-wiki .api {
+.docs .api {
   margin: 6px 0 0;
   border-top: 1px solid var(--rule);
 }
-.kotlin-wiki .api > div {
+.docs .api > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 6px 18px;
@@ -569,154 +561,14 @@
   padding: 8px 0;
   font-size: 12px;
 }
-.kotlin-wiki .api dt {
+.docs .api dt {
   color: var(--soft);
 }
-.kotlin-wiki .api dd {
+.docs .api dd {
   margin: 0;
   color: var(--text);
 }
-.kotlin-wiki .config {
-  padding-top: 40px;
-  margin-top: 37px;
-  border-top: 1px solid var(--rule);
-}
-.kotlin-wiki .config .chapter-header {
-  margin-bottom: 18px;
-}
-.kotlin-wiki .config .eyebrow {
-  text-transform: none;
-  letter-spacing: 0.05em;
-}
-.kotlin-wiki .config .chapter-header h3 {
-  font: 490 clamp(2rem, 3.85vw, 3.45rem)/1.05 var(--display);
-  letter-spacing: -0.04em;
-  margin: 0 0 13px;
-}
-.kotlin-wiki .budget {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 19px;
-  border-block: 1px solid var(--rule);
-  margin: 16px 0 23px;
-  font-size: 12px;
-}
-.kotlin-wiki .budget > div {
-  padding: 12px 0;
-}
-.kotlin-wiki .budget > div + div {
-  border-left: 1px solid var(--rule);
-  padding-left: 18px;
-}
-.kotlin-wiki .budget dt {
-  color: var(--soft);
-  display: block;
-  font-size: 11px;
-  margin-bottom: 3px;
-}
-.kotlin-wiki .budget dd {
-  margin: 0;
-}
-.kotlin-wiki .budget span {
-  display: block;
-}
-.kotlin-wiki .groups {
-  border-top: 1px solid var(--rule);
-}
-.kotlin-wiki .group {
-  border-bottom: 1px solid var(--rule);
-}
-.kotlin-wiki .group summary {
-  display: grid;
-  grid-template-columns: 17px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 9px;
-  min-height: 47px;
-}
-.kotlin-wiki .group summary:hover,
-.kotlin-wiki .group[open] > summary {
-  background: var(--purple-panel);
-}
-.kotlin-wiki .group summary:focus-visible {
-  outline-offset: -3px;
-}
-.kotlin-wiki .group-title {
-  color: var(--heading);
-  font-size: 13px;
-  font-weight: 700;
-}
-.kotlin-wiki .group-preview {
-  color: var(--muted);
-  font-size: 11px;
-  text-align: right;
-}
-.kotlin-wiki .group-content {
-  padding: 12px 12px 15px;
-  background: var(--panel);
-}
-.kotlin-wiki .group-content > p {
-  font-size: 12px;
-  margin-bottom: 9px;
-}
-.kotlin-wiki .config-rows {
-  margin: 0;
-}
-.kotlin-wiki .property {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
-  gap: 8px 19px;
-  padding: 11px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 11.5px;
-}
-.kotlin-wiki .property dt {
-  color: var(--soft);
-}
-.kotlin-wiki .property dd {
-  margin: 0;
-}
-.kotlin-wiki .setting {
-  display: flex;
-  gap: 3px 11px;
-  flex-wrap: wrap;
-  align-items: baseline;
-  margin: 0 0 3px;
-}
-.kotlin-wiki .setting .env {
-  color: var(--muted);
-}
-.kotlin-wiki .setting .default {
-  color: var(--heading);
-  font-weight: 700;
-}
-.kotlin-wiki .extras {
-  margin-top: 10px;
-  border-top: 1px dashed #424552;
-  padding-top: 5px;
-}
-.kotlin-wiki .config .sub {
-  margin-top: 28px;
-}
-.kotlin-wiki .config-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 12px;
-  margin: 17px 0 0;
-}
-.kotlin-wiki .recipe {
-  padding-left: 22px;
-  margin: 0 0 12px;
-  font-size: 13px;
-}
-.kotlin-wiki .recipe li + li {
-  margin-top: 5px;
-}
-.kotlin-wiki .recipe li::marker {
-  color: var(--accent);
-}
-.kotlin-wiki .source-list {
+.docs .source-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
@@ -725,7 +577,7 @@
   gap: 10px 24px;
   font-size: 12px;
 }
-.kotlin-wiki .footer {
+.docs .footer {
   padding: 19px 0 30px;
   color: var(--muted);
   font-size: 11px;
@@ -733,61 +585,61 @@
   justify-content: space-between;
   gap: 15px;
 }
-.kotlin-wiki .ordinal {
+.docs .ordinal {
   color: var(--accent);
 }
-.kotlin-wiki .table-wrap {
+.docs .table-wrap {
   overflow-x: auto;
   margin-top: 14px;
 }
-.kotlin-wiki table {
+.docs table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12px;
 }
-.kotlin-wiki th,
-.kotlin-wiki td {
+.docs th,
+.docs td {
   padding: 9px 18px 9px 0;
   border-bottom: 1px solid var(--rule);
   text-align: left;
   vertical-align: top;
   font-weight: 400;
 }
-.kotlin-wiki thead th {
+.docs thead th {
   color: var(--muted);
   font-size: 11px;
 }
-.kotlin-wiki table code {
+.docs table code {
   color: var(--soft);
 }
-.kotlin-wiki table th code {
+.docs table th code {
   white-space: nowrap;
 }
-.kotlin-wiki .undo-figure {
+.docs .undo-figure {
   margin: 20px 0 0;
   padding: 14px 17px 18px;
   background: var(--panel);
   border: 1px solid var(--rule);
   border-radius: 7px;
 }
-.kotlin-wiki .undo-figure figcaption {
+.docs .undo-figure figcaption {
   color: var(--muted);
   font-size: 11px;
   margin-bottom: 14px;
 }
-.kotlin-wiki .undo-grid {
+.docs .undo-grid {
   display: grid;
   grid-template-columns: 104px repeat(3, minmax(0, 1fr));
   gap: 12px;
   align-items: stretch;
   font-size: 12px;
 }
-.kotlin-wiki .lane {
+.docs .lane {
   align-self: center;
   color: var(--muted);
   font-size: 11px;
 }
-.kotlin-wiki .node {
+.docs .node {
   --signal: var(--green);
   display: flex;
   flex-wrap: wrap;
@@ -798,46 +650,46 @@
   border: 1px solid var(--signal);
   border-radius: 4px;
 }
-.kotlin-wiki .node.fault {
+.docs .node.fault {
   --signal: var(--warn);
 }
-.kotlin-wiki .node.undo {
+.docs .node.undo {
   --signal: var(--accent);
   border-style: dashed;
 }
-.kotlin-wiki .node small {
+.docs .node small {
   color: var(--signal);
   font-size: 10px;
 }
 @media (max-width: 1120px) {
-  .kotlin-wiki .shell {
+  .docs .shell {
     grid-template-columns: 164px minmax(0, 1fr);
   }
-  .kotlin-wiki .hero {
+  .docs .hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
-  .kotlin-wiki .hero h1 {
+  .docs .hero h1 {
     font-size: clamp(3.2rem, 6.9vw, 5.9rem);
   }
 }
 @media (max-width: 880px) {
-  .kotlin-wiki .shell {
+  .docs .shell {
     display: block;
     max-width: 790px;
   }
-  .kotlin-wiki .rail {
+  .docs .rail {
     display: none;
   }
-  .kotlin-wiki .hero {
+  .docs .hero {
     padding-top: 50px;
   }
-  .kotlin-wiki .mobile-index {
+  .docs .mobile-index {
     display: block;
   }
-  .kotlin-wiki .bar-end {
+  .docs .bar-end {
     position: relative;
   }
-  .kotlin-wiki .mobile-index summary {
+  .docs .mobile-index summary {
     min-height: 44px;
     padding: 10px 4px;
     font-size: 12px;
@@ -845,7 +697,7 @@
     font-weight: 700;
     white-space: nowrap;
   }
-  .kotlin-wiki .mobile-index .toc {
+  .docs .mobile-index .toc {
     position: absolute;
     right: 0;
     top: 100%;
@@ -853,170 +705,136 @@
     overflow: auto;
     max-height: min(70vh, 520px);
     padding: 5px;
-    border: 1px solid #625481;
+    border: 1px solid var(--menu-rule);
     border-radius: 6px;
-    background: var(--purple-panel);
+    background: var(--tint);
   }
-  .kotlin-wiki .mobile-index[open] .toc a[aria-current='location'] {
-    background: #282039;
+  .docs .mobile-index[open] .toc a[aria-current='location'] {
+    background: var(--menu-current);
   }
-  .kotlin-wiki .mobile-index:not([open]) .toc {
+  .docs .mobile-index:not([open]) .toc {
     display: none;
   }
-  .kotlin-wiki .mobile-index .toc a {
+  .docs .mobile-index .toc a {
     margin-left: 0;
     min-height: 33px;
   }
 }
 @media (max-width: 580px) {
-  .kotlin-wiki body {
+  .docs body {
     font-size: 13px;
   }
-  .kotlin-wiki .shell,
-  .kotlin-wiki .bar {
+  .docs .shell,
+  .docs .bar {
     padding-inline: 18px;
   }
-  .kotlin-wiki .bar {
+  .docs .bar {
     min-height: 56px;
   }
-  .kotlin-wiki .bar-end {
+  .docs .bar-end {
     gap: 12px;
   }
-  .kotlin-wiki .bar-source,
-  .kotlin-wiki .crumb {
+  .docs .bar-source,
+  .docs .crumb {
     display: none;
   }
-  .kotlin-wiki .brand {
+  .docs .brand {
     font-size: 12px;
   }
-  .kotlin-wiki .mobile-index .toc {
+  .docs .mobile-index .toc {
     top: calc(100% + 5px);
     right: 0;
   }
-  .kotlin-wiki main [tabindex='-1'] {
+  .docs main [tabindex='-1'] {
     scroll-margin-block-start: 74px;
   }
-  .kotlin-wiki .hero {
+  .docs .hero {
     padding: 32px 0 27px;
     display: block;
   }
-  .kotlin-wiki .hero h1 {
+  .docs .hero h1 {
     font-size: clamp(2.55rem, 13.3vw, 4.42rem);
   }
-  .kotlin-wiki .hero .eyebrow {
+  .docs .hero .eyebrow {
     margin-bottom: 12px;
     font-size: 10px;
   }
-  .kotlin-wiki .hero-lede {
+  .docs .hero-lede {
     margin: 15px 0 20px;
   }
-  .kotlin-wiki .hero-meta {
+  .docs .hero-meta {
     margin: 14px 0 0;
   }
-  .kotlin-wiki .trace {
+  .docs .trace {
     margin-top: 20px;
   }
-  .kotlin-wiki .trace-body {
+  .docs .trace-body {
     padding-top: 8px;
     padding-bottom: 11px;
   }
-  .kotlin-wiki .trace-steps li {
+  .docs .trace-steps li {
     padding-block: 4px;
   }
-  .kotlin-wiki .trace-steps li:not(:last-child)::after {
+  .docs .trace-steps li:not(:last-child)::after {
     top: 17px;
   }
-  .kotlin-wiki .trace-end {
+  .docs .trace-end {
     margin-top: 6px;
     padding-top: 7px;
   }
-  .kotlin-wiki .chapter {
+  .docs .chapter {
     padding: 30px 0;
   }
-  .kotlin-wiki .chapter-header {
+  .docs .chapter-header {
     margin-bottom: 19px;
   }
-  .kotlin-wiki .chapter-header h2 + p {
+  .docs .chapter-header h2 + p {
     margin-top: 12px;
   }
-  .kotlin-wiki .req div {
+  .docs .req div {
     padding-block: 9px;
   }
-  .kotlin-wiki .req dd {
+  .docs .req dd {
     font-size: 11px;
   }
-  .kotlin-wiki .req dt {
+  .docs .req dt {
     font-size: 10px;
   }
-  .kotlin-wiki .task {
+  .docs .task {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding: 19px 0;
   }
-  .kotlin-wiki .task .params {
+  .docs .task .params {
     grid-column: auto;
   }
-  .kotlin-wiki .api > div {
+  .docs .api > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
-  .kotlin-wiki .undo-figure {
+  .docs .undo-figure {
     padding-inline: 11px;
   }
-  .kotlin-wiki .undo-grid {
+  .docs .undo-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px 6px;
     font-size: 10.5px;
   }
-  .kotlin-wiki .lane {
+  .docs .lane {
     grid-column: 1/-1;
   }
-  .kotlin-wiki .node {
+  .docs .node {
     padding: 7px;
   }
-  .kotlin-wiki .codebox pre {
+  .docs .codebox pre {
     padding-inline: 11px;
     font-size: 11.5px;
   }
-  .kotlin-wiki .config {
-    margin-top: 26px;
-    padding-top: 26px;
-  }
-  .kotlin-wiki .budget {
-    gap: 0 10px;
-    font-size: 11px;
-  }
-  .kotlin-wiki .budget dt {
-    font-size: 10px;
-  }
-  .kotlin-wiki .budget > div + div {
-    padding-left: 10px;
-  }
-  .kotlin-wiki .group summary {
-    grid-template-columns: 15px minmax(0, 1fr);
-    gap: 0 7px;
-    padding: 8px 5px;
-  }
-  .kotlin-wiki .group summary::before {
-    grid-row: 1/3;
-  }
-  .kotlin-wiki .group-title {
-    font-size: 12px;
-  }
-  .kotlin-wiki .group-preview {
-    grid-column: 2;
-    text-align: left;
-    font-size: 10.5px;
-  }
-  .kotlin-wiki .property {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kotlin-wiki *,
-  .kotlin-wiki *::before,
-  .kotlin-wiki *::after {
+  .docs *,
+  .docs *::before,
+  .docs *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;

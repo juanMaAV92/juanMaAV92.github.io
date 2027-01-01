@@ -1,3 +1,4 @@
+import type { DocsCopy, DocsFigure, DocsHero, DocsNav } from '../../components/library-docs/types';
 import type { ConfigGroups } from './config';
 
 export const taskIds = ['saga', 'parallel', 'retry', 'exception', 'validation', 'logger'] as const;
@@ -13,16 +14,8 @@ type Task = {
 
 export type KotlinUtilsDict = {
   meta: { title: string; description: string };
-  nav: { topSection: string; index: string; menu: string; skip: string; top: string; code: string };
-  hero: {
-    label: string;
-    lede: string;
-    start: string;
-    blueprint: string;
-    sagaLabel: string;
-    statuses: [completed: string, failed: string, compensated: string];
-    outcome: string;
-  };
+  nav: DocsNav;
+  hero: DocsHero;
   install: Chapter & {
     requirements: string;
     runtime: string;
@@ -34,7 +27,7 @@ export type KotlinUtilsDict = {
   concepts: Chapter & {
     intro: string;
     saga: { title: string; body: string[] };
-    figure: { caption: string; forward: string; back: string; failed: string; description: string };
+    figure: DocsFigure;
     step: { title: string; intro: string; terms: [term: string, definition: string][]; key: string };
     bus: { title: string; body: string; columns: [string, string, string]; rows: [string, string, string][] };
     outbox: { title: string; body: string[] };
@@ -98,5 +91,5 @@ export type KotlinUtilsDict = {
     recipe: string[];
   };
   versions: Chapter & { intro: string; changelog: string; releases: string; source: string };
-  copy: { label: string; copied: string; success: string; selected: string; useSystem: string };
+  copy: DocsCopy;
 };

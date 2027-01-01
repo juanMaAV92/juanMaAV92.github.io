@@ -1,0 +1,26 @@
+---
+import type { DocsFigure } from './types';
+
+interface Props {
+  figure: DocsFigure;
+}
+
+const { figure } = Astro.props;
+const forward = ['reserve_stock', 'charge_card', 'save_order'];
+const back = ['undo reserve_stock', 'undo charge_card'];
+---
+
+<figure class="undo-figure">
+  <figcaption>{figure.caption}</figcaption>
+  <p class="sr">{figure.description}</p>
+  <div class="undo-grid" aria-hidden="true">
+    <span class="lane">{figure.forward} →</span>
+    {forward.map((name, index) => (
+      <span class:list={['node', { fault: index === 2 }]}>
+        <code>{name}</code>{index === 2 && <small>{figure.failed}</small>}
+      </span>
+    ))}
+    <span class="lane">← {figure.back}</span>
+    {back.map((name) => <span class="node undo"><code>{name}</code></span>)}
+  </div>
+</figure>

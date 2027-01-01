@@ -1,12 +1,12 @@
 ---
 import { Code } from 'astro:components';
-import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
+import type { DocsCopy } from './types';
 
 interface Props {
   title: string;
   code: string;
-  lang?: 'kotlin' | 'yaml';
-  copy: KotlinUtilsDict['copy'];
+  lang?: 'kotlin' | 'yaml' | 'go' | 'bash';
+  copy: DocsCopy;
 }
 
 const { title, code, lang, copy } = Astro.props;

@@ -1,4 +1,5 @@
 ---
+import UndoFigure from '../library-docs/UndoFigure.astro';
 import type { KotlinUtilsDict } from '../../i18n/kotlin-utils/types';
 
 interface Props {
@@ -6,8 +7,6 @@ interface Props {
 }
 
 const { concepts: t } = Astro.props;
-const forward = ['reserve_stock', 'charge_card', 'save_order'];
-const back = ['undo reserve_stock', 'undo charge_card'];
 ---
 
 <section class="chapter" aria-labelledby="concepts">
@@ -20,20 +19,7 @@ const back = ['undo reserve_stock', 'undo charge_card'];
   <div class="sub">
     <h3 id="what-is-a-saga" tabindex="-1">{t.saga.title}</h3>
     {t.saga.body.map((paragraph) => <p set:html={paragraph} />)}
-    <figure class="undo-figure">
-      <figcaption>{t.figure.caption}</figcaption>
-      <p class="sr">{t.figure.description}</p>
-      <div class="undo-grid" aria-hidden="true">
-        <span class="lane">{t.figure.forward} →</span>
-        {forward.map((name, index) => (
-          <span class:list={['node', { fault: index === 2 }]}>
-            <code>{name}</code>{index === 2 && <small>{t.figure.failed}</small>}
-          </span>
-        ))}
-        <span class="lane">← {t.figure.back}</span>
-        {back.map((name) => <span class="node undo"><code>{name}</code></span>)}
-      </div>
-    </figure>
+    <UndoFigure figure={t.figure} />
   </div>
 
   <div class="sub">

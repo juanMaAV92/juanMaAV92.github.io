@@ -1,22 +1,17 @@
 ---
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/700.css';
-import '@fontsource-variable/fraunces';
-import '../../styles/interaction.css';
-import './wiki.css';
-import I18nHead from '../I18nHead.astro';
-import LangSwitch from '../LangSwitch.astro';
-import CodeSample from './CodeSample.astro';
+import DocsLayout from '../library-docs/DocsLayout.astro';
+import Hero from '../library-docs/Hero.astro';
+import CodeSample from '../library-docs/CodeSample.astro';
 import Configuration from './Configuration.astro';
 import RequestDiagram from './RequestDiagram.astro';
 import Concepts from './Concepts.astro';
 import BuildFlow from './BuildFlow.astro';
-import { localePath, localeUrl, type Lang } from '../../i18n/site';
+import type { Lang } from '../../i18n/site';
 import { kotlinUtilsDicts } from '../../i18n/kotlin-utils';
 import { flowIds, taskIds } from '../../i18n/kotlin-utils/types';
 import { installSnippet, snippets } from './snippets';
-import { DOCUMENTED_VERSION, getLatestVersion } from './latestRelease';
+import { getLatestVersion } from '../library-docs/latestRelease';
+import type { TocEntry } from '../library-docs/types';
 
 interface Props {
   lang: Lang;
@@ -24,27 +19,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = kotlinUtilsDicts[lang];
-const path = '/kotlin-utils';
-const home = localePath(lang, '/');
+const DOCUMENTED_VERSION = '0.3.1';
 const repo = 'https://github.com/juanMaAV92/kotlin-utils';
 const blueprint = 'https://github.com/juanMaAV92/kotlin-quarkus-blueprint';
-const version = await getLatestVersion();
+const version = await getLatestVersion('kotlin-utils', DOCUMENTED_VERSION);
 
-const softwareSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareSourceCode',
-  name: 'kotlin-utils',
-  description: t.meta.description,
-  inLanguage: lang,
-  url: localeUrl(lang, path),
-  codeRepository: repo,
-  programmingLanguage: 'Kotlin',
-  runtimePlatform: 'JVM 25',
-  author: { '@type': 'Person', name: 'Juan Manuel Armero Viveros', url: 'https://juanmaav92.github.io/' },
-  license: 'https://opensource.org/licenses/MIT',
-};
-
-const toc: { id: string; label: string; minor?: boolean }[] = [
+const toc: TocEntry[] = [
   { id: 'overview', label: t.nav.topSection },
   { id: 'install', label: t.install.title },
   { id: 'requirements', label: t.install.requirements, minor: true },
@@ -67,8 +47,6 @@ const toc: { id: string; label: string; minor?: boolean }[] = [
   { id: 'compatibility', label: t.compatibility.title },
   { id: 'versions', label: t.versions.title },
 ];
-const fragments = [...toc.map(({ id }) => id), 'context', 'migration'];
-const sagaSteps = ['reserve_stock', 'save_order', 'undo reserve_stock'];
 const sources = [
   [t.versions.changelog, `${repo}/blob/v${DOCUMENTED_VERSION}/CHANGELOG.md`],
   [t.versions.releases, `${repo}/releases`],
@@ -78,233 +56,112 @@ const sources = [
 ];
 ---
 
-<!doctype html>
-<html lang={lang} class="kotlin-wiki">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%96%AE%3C/text%3E%3C/svg%3E" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
-    <meta name="author" content="Juan Manuel Armero Viveros" />
-    <meta name="theme-color" content="#0d0f12" />
-    <I18nHead lang={lang} path={path} />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://juanmaav92.github.io/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t.meta.title} />
-    <meta name="twitter:description" content={t.meta.description} />
-    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
-  </head>
-  <body>
-    <a class="skip" href="#overview">{t.nav.skip}</a>
-    <header class="site-header">
-      <div class="bar">
-        <div>
-          <a class="brand" href={home}><span class="prompt" aria-hidden="true">~/</span>Juan Manuel Armero</a>
-          <span class="crumb">kotlin-utils</span>
-        </div>
-        <div class="bar-end">
-          <details class="mobile-index">
-            <summary>{t.nav.menu} <span aria-hidden="true">⌄</span></summary>
-            <nav class="toc" aria-label={t.nav.index}>
-              {toc.map(({ id, label, minor }) => <a class:list={{ minor }} href={`#${id}`}>{label}</a>)}
-            </nav>
-          </details>
-          <LangSwitch lang={lang} path={path} fragments={fragments} />
-          <a class="bar-source" href={repo}>{t.nav.code} <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
+<DocsLayout
+  lang={lang}
+  path="/kotlin-utils"
+  theme="kotlin"
+  name="kotlin-utils"
+  repo={repo}
+  language="Kotlin"
+  platform="JVM 25"
+  meta={t.meta}
+  nav={t.nav}
+  toc={toc}
+  extraFragments={['context', 'migration']}
+>
+  <Hero name="kotlin-utils" version={version} hero={t.hero} facts={['Java 25', 'Kotlin 2.4.10', 'MIT']} />
+
+  <section class="chapter" aria-labelledby="install">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.install.label}</p>
+      <h2 id="install" tabindex="-1">{t.install.title}</h2>
     </header>
-
-    <div class="shell">
-      <aside class="rail">
-        <p class="rail-label">{t.nav.index}</p>
-        <nav class="toc" aria-label={t.nav.index}>
-          {toc.map(({ id, label, minor }) => <a class:list={{ minor }} href={`#${id}`}>{label}</a>)}
-        </nav>
-      </aside>
-
-      <main aria-labelledby="overview">
-        <section class="hero" aria-labelledby="overview">
-          <div>
-            <p class="eyebrow">{t.hero.label} <span class="release">{version}</span></p>
-            <h1 id="overview" tabindex="-1">kotlin-utils</h1>
-            <p class="hero-lede">{t.hero.lede}</p>
-            <div class="actions">
-              <a class="primary" href="#install">{t.hero.start} <span aria-hidden="true">↓</span></a>
-              <a href="#blueprint">{t.hero.blueprint}</a>
-            </div>
-            <p class="hero-meta"><span>Java 25</span><span>Kotlin 2.4.10</span><span>MIT</span></p>
-          </div>
-          <figure class="trace">
-            <figcaption><code>place_order</code><span>{t.hero.sagaLabel}</span></figcaption>
-            <div class="trace-body">
-              <ol class="trace-steps">
-                {sagaSteps.map((step, index) => (
-                  <li class:list={{ fault: index === 1, undo: index === 2 }}>
-                    <code>{step}</code><span class="result">{t.hero.statuses[index]}</span>
-                  </li>
-                ))}
-              </ol>
-              <p class="trace-end">{t.hero.outcome}</p>
-            </div>
-          </figure>
-        </section>
-
-        <section class="chapter" aria-labelledby="install">
-          <header class="chapter-header">
-            <p class="eyebrow">{t.install.label}</p>
-            <h2 id="install" tabindex="-1">{t.install.title}</h2>
-          </header>
-          <div class="sub">
-            <h3 id="requirements" tabindex="-1">{t.install.requirements}</h3>
-            <dl class="req">
-              <div><dt>{t.install.runtime}</dt><dd>JDK 25 · JVM 25</dd></div>
-              <div><dt>{t.install.dependency}</dt><dd>GitHub Packages · Gradle</dd></div>
-            </dl>
-          </div>
-          <div class="sub">
-            <h3 id="installation" tabindex="-1">{t.install.setup}</h3>
-            <p set:html={t.install.credentials} />
-            <CodeSample title="build.gradle.kts" lang="kotlin" code={installSnippet(version)} copy={t.copy} />
-            <p class="note" set:html={t.install.logging} />
-          </div>
-        </section>
-
-        <Concepts concepts={t.concepts} />
-        <BuildFlow flow={t.flow} copy={t.copy} />
-
-        <section class="chapter" aria-labelledby="modules">
-          <header class="chapter-header">
-            <p class="eyebrow">{t.reference.label}</p>
-            <h2 id="modules" tabindex="-1">{t.reference.title}</h2>
-            <p set:html={t.reference.intro} />
-          </header>
-          {taskIds.map((id) => {
-            const task = t.reference.tasks[id];
-            return (
-              <article class="task" aria-labelledby={id}>
-                <div class="task-main">
-                  <h3 id={id} tabindex="-1">{task.title}</h3>
-                  <p set:html={task.intro} />
-                  {id === 'parallel' && <h4 id="context" tabindex="-1">{t.reference.context}</h4>}
-                  <p class="wiring"><strong>Blueprint.</strong> <Fragment set:html={task.integration} /></p>
-                </div>
-                <CodeSample title="Kotlin" lang="kotlin" code={snippets[id]} copy={t.copy} />
-                <details class="params">
-                  <summary>{t.reference.parameters}</summary>
-                  <dl class="api">
-                    {task.parameters.map(([signature, description]) => (
-                      <div><dt><code>{signature}</code></dt><dd set:html={description} /></div>
-                    ))}
-                  </dl>
-                </details>
-              </article>
-            );
-          })}
-        </section>
-
-        <section class="chapter" aria-labelledby="blueprint">
-          <header class="chapter-header">
-            <p class="eyebrow">{t.blueprint.label}</p>
-            <h2 id="blueprint" tabindex="-1">{t.blueprint.title}</h2>
-            <p>{t.blueprint.intro}</p>
-          </header>
-          <RequestDiagram diagram={t.diagram} />
-          <Configuration t={t} />
-        </section>
-
-        <section class="chapter" aria-labelledby="compatibility">
-          <header class="chapter-header">
-            <p class="eyebrow">{t.compatibility.label}</p>
-            <h2 id="compatibility" tabindex="-1">{t.compatibility.title}</h2>
-            <p set:html={t.compatibility.intro} />
-          </header>
-          <div class="sub">
-            <h3 id="migration" tabindex="-1">{t.compatibility.migrationTitle}</h3>
-            <p set:html={t.compatibility.migration} />
-            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="migration">
-              <table>
-                <thead><tr>{t.compatibility.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-                <tbody>
-                  {t.compatibility.rows.map(([before, now]) => <tr><td set:html={before} /><td set:html={now} /></tr>)}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section class="chapter" aria-labelledby="versions">
-          <header class="chapter-header">
-            <p class="eyebrow">{t.versions.label}</p>
-            <h2 id="versions" tabindex="-1">{t.versions.title}</h2>
-            <p set:html={t.versions.intro} />
-          </header>
-          <ul class="source-list">
-            {sources.map(([label, href]) => <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}
-          </ul>
-        </section>
-        <footer class="footer">
-          <span>Juan Manuel Armero · MIT</span>
-          <a href="#overview">{t.nav.top} <span aria-hidden="true">↑</span></a>
-        </footer>
-      </main>
+    <div class="sub">
+      <h3 id="requirements" tabindex="-1">{t.install.requirements}</h3>
+      <dl class="req">
+        <div><dt>{t.install.runtime}</dt><dd>JDK 25 · JVM 25</dd></div>
+        <div><dt>{t.install.dependency}</dt><dd>GitHub Packages · Gradle</dd></div>
+      </dl>
     </div>
-  </body>
-</html>
+    <div class="sub">
+      <h3 id="installation" tabindex="-1">{t.install.setup}</h3>
+      <p set:html={t.install.credentials} />
+      <CodeSample title="build.gradle.kts" lang="kotlin" code={installSnippet(version)} copy={t.copy} />
+      <p class="note" set:html={t.install.logging} />
+    </div>
+  </section>
 
-<script>
-  const mobileIndex = document.querySelector<HTMLDetailsElement>('.mobile-index')!;
-  const indexes = document.querySelectorAll<HTMLAnchorElement>('.toc a');
-  const tracked = [...document.querySelectorAll<HTMLAnchorElement>('.rail .toc a')]
-    .map((link) => document.getElementById(link.hash.slice(1))!);
+  <Concepts concepts={t.concepts} />
+  <BuildFlow flow={t.flow} copy={t.copy} />
 
-  mobileIndex.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && mobileIndex.open) {
-      mobileIndex.open = false;
-      mobileIndex.querySelector('summary')?.focus();
-    }
-  });
+  <section class="chapter" aria-labelledby="modules">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.reference.label}</p>
+      <h2 id="modules" tabindex="-1">{t.reference.title}</h2>
+      <p set:html={t.reference.intro} />
+    </header>
+    {taskIds.map((id) => {
+      const task = t.reference.tasks[id];
+      return (
+        <article class="task" aria-labelledby={id}>
+          <div class="task-main">
+            <h3 id={id} tabindex="-1">{task.title}</h3>
+            <p set:html={task.intro} />
+            {id === 'parallel' && <h4 id="context" tabindex="-1">{t.reference.context}</h4>}
+            <p class="wiring"><strong>Blueprint.</strong> <Fragment set:html={task.integration} /></p>
+          </div>
+          <CodeSample title="Kotlin" lang="kotlin" code={snippets[id]} copy={t.copy} />
+          <details class="params">
+            <summary>{t.reference.parameters}</summary>
+            <dl class="api">
+              {task.parameters.map(([signature, description]) => (
+                <div><dt><code>{signature}</code></dt><dd set:html={description} /></div>
+              ))}
+            </dl>
+          </details>
+        </article>
+      );
+    })}
+  </section>
 
-  mobileIndex.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    if (event.target.closest('a[href^="#"]')) mobileIndex.open = false;
-  });
+  <section class="chapter" aria-labelledby="blueprint">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.blueprint.label}</p>
+      <h2 id="blueprint" tabindex="-1">{t.blueprint.title}</h2>
+      <p>{t.blueprint.intro}</p>
+    </header>
+    <RequestDiagram diagram={t.diagram} />
+    <Configuration t={t} />
+  </section>
 
-  function setCurrent() {
-    const current = tracked.findLast((heading) => heading.getBoundingClientRect().top < 160) ?? tracked[0];
-    for (const link of indexes) {
-      if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
+  <section class="chapter" aria-labelledby="compatibility">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.compatibility.label}</p>
+      <h2 id="compatibility" tabindex="-1">{t.compatibility.title}</h2>
+      <p set:html={t.compatibility.intro} />
+    </header>
+    <div class="sub">
+      <h3 id="migration" tabindex="-1">{t.compatibility.migrationTitle}</h3>
+      <p set:html={t.compatibility.migration} />
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="migration">
+        <table>
+          <thead><tr>{t.compatibility.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+          <tbody>
+            {t.compatibility.rows.map(([before, now]) => <tr><td set:html={before} /><td set:html={now} /></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-  // The index can be taller than the screen: keep the current entry in view, without moving the page.
-  const rail = document.querySelector<HTMLElement>('.rail')!;
-  function revealCurrent() {
-    const link = rail.querySelector<HTMLElement>('[aria-current]');
-    if (!link) return;
-    const { top, bottom } = rail.getBoundingClientRect();
-    const box = link.getBoundingClientRect();
-    if (box.top < top) rail.scrollTop -= top - box.top + 40;
-    else if (box.bottom > bottom) rail.scrollTop += box.bottom - bottom + 40;
-  }
-
-  let pending = false;
-  function updateCurrent() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => {
-      setCurrent();
-      revealCurrent();
-      pending = false;
-    });
-  }
-
-  window.addEventListener('scroll', updateCurrent, { passive: true });
-  window.addEventListener('resize', updateCurrent);
-  updateCurrent();
-</script>
+  <section class="chapter" aria-labelledby="versions">
+    <header class="chapter-header">
+      <p class="eyebrow">{t.versions.label}</p>
+      <h2 id="versions" tabindex="-1">{t.versions.title}</h2>
+      <p set:html={t.versions.intro} />
+    </header>
+    <ul class="source-list">
+      {sources.map(([label, href]) => <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>)}
+    </ul>
+  </section>
+</DocsLayout>
