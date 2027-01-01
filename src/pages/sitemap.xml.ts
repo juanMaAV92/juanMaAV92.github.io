@@ -9,6 +9,7 @@ const PAGES: { path: string; priority: string }[] = [
   { path: '/cuentas-claras', priority: '0.8' },
   { path: '/mermaid-styler', priority: '0.7' },
   { path: '/pulso', priority: '0.6' },
+  { path: '/service-blueprints', priority: '0.6' },
   { path: '/go-utils', priority: '0.5' },
   { path: '/kotlin-utils', priority: '0.5' },
 ];

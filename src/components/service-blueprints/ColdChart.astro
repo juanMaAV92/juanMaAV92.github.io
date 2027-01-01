@@ -1,0 +1,39 @@
+---
+// p99 de cada segundo del primer minuto, en escala logarítmica.
+import { colors, names, services, type Service } from './format';
+interface Props {
+  title: string;
+  sub: string;
+  caption: string;
+  description: string;
+  second: string;
+  seconds: Record<Service, number[]>;
+  n: (value: number, digits?: number) => string;
+}
+const { title, sub, caption, description, second, seconds, n } = Astro.props;
+const x = (i: number) => 60 + (i / 60) * 850;
+const y = (v: number) => 216 - (Math.log10(Math.max(1, v)) / 4) * 196;
+const line = (values: number[]) => values.map((v, i) => `${i ? 'L' : 'M'}${x(i + 0.5).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+---
+<figure class="chart">
+  <h3>{title}</h3>
+  <p class="sub-title">{sub}</p>
+  <div class="chart-scroll" tabindex="0" role="region" aria-label={title}>
+    <svg viewBox="0 0 1000 250" role="img" aria-label={description}>
+      {[1, 10, 100, 1000, 10000].map((v) => (
+        <>
+          <path d={`M60 ${y(v)}H910`} stroke="#30333d" />
+          <text x="52" y={y(v) + 4} text-anchor="end">{n(v)}</text>
+        </>
+      ))}
+      {[0, 15, 30, 45, 60].map((s) => <text x={x(s)} y="240" text-anchor="middle">{s} {second}</text>)}
+      {services.map((s) => (
+        <path d={line(seconds[s])} fill="none" stroke={colors[s]} stroke-width="2" stroke-dasharray={s === 'kt' ? '9 4' : undefined} />
+      ))}
+      {services.map((s) => seconds[s].map((v, i) => (
+        <circle class="point" cx={x(i + 0.5)} cy={y(v)} r="7" fill="transparent"><title>{`${names[s]} · ${i + 1} ${second}: ${n(v)} ms`}</title></circle>
+      )))}
+    </svg>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

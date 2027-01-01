@@ -1,0 +1,51 @@
+---
+// Una medida según los usuarios, para los dos servicios. Se dibuja al construir: no necesita JavaScript.
+import { colors, names, services, type Service } from './format';
+interface Props {
+  title: string;
+  sub: string;
+  axis: string;
+  limit: { value: number; label: string };
+  top: number;
+  users: number[];
+  series: Record<Service, number[]>;
+  n: (value: number, digits?: number) => string;
+  digits?: number;
+}
+const { title, sub, axis, limit, top, users, series, n, digits = 0 } = Astro.props;
+const first = users[0];
+const last = users.at(-1)!;
+const x = (u: number) => 50 + ((u - first) / (last - first)) * 246;
+const y = (v: number) => 176 - (v / top) * 152;
+const line = (values: number[]) => values.map((v, i) => `${i ? 'L' : 'M'}${x(users[i]).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+const ticks = [0, top / 2, top];
+const labels = [first, users.reduce((a, b) => (Math.abs(b - (first + last) / 2) < Math.abs(a - (first + last) / 2) ? b : a)), last];
+---
+<figure class="chart">
+  <h3>{title}</h3>
+  <p class="sub-title">{sub}</p>
+  <svg viewBox="0 0 320 200" role="img" aria-label={`${title}. ${axis}`}>
+    {ticks.map((v) => (
+      <>
+        <path d={`M50 ${y(v)}H304`} stroke="#30333d" />
+        <text x="42" y={y(v) + 4} text-anchor="end">{n(v, v % 1 ? 1 : 0)}</text>
+      </>
+    ))}
+    <path d={`M50 ${y(limit.value)}H304`} stroke="#aeb2c3" stroke-width="1.5" stroke-dasharray="6 4" />
+    <text x="54" y={y(limit.value) - 6}>{limit.label}</text>
+    {labels.map((u) => <text x={x(u)} y="196" text-anchor="middle">{n(u)}</text>)}
+    {services.map((s) => (
+      <path d={line(series[s])} fill="none" stroke={colors[s]} stroke-width="2" stroke-dasharray={s === 'kt' ? '8 4' : undefined} />
+    ))}
+    {services.map((s) => series[s].map((v, i) => (
+      <g class="point">
+        <title>{`${names[s]} · ${n(users[i])}: ${n(v, digits)}`}</title>
+        <circle cx={x(users[i])} cy={y(v)} r="11" fill="transparent" />
+        {s === 'go'
+          ? <circle cx={x(users[i])} cy={y(v)} r="4" fill={colors.go} stroke="#15181e" stroke-width="1.5" />
+          : <path d={`M${x(users[i])} ${y(v) - 5}l5 5l-5 5l-5-5z`} fill={colors.kt} stroke="#15181e" stroke-width="1.5" />}
+      </g>
+    )))}
+  </svg>
+  <figcaption>{axis}</figcaption>
+</figure>

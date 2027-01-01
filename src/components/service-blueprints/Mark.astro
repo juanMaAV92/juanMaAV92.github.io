@@ -1,0 +1,11 @@
+---
+import { colors, type Service } from './format';
+interface Props { service: Service }
+const { service } = Astro.props;
+---
+<svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+  {service === 'go' ? <circle cx="6" cy="6" r="5" fill={colors.go} /> : <path d="M6 0L12 6L6 12L0 6z" fill={colors.kt} />}
+</svg>
+<style>
+  .mark { margin-right: 8px; vertical-align: -1px; flex: none; }
+</style>

@@ -1,0 +1,1137 @@
+{
+ "runs": 5,
+ "idle": {
+  "ready": {
+   "go": {
+    "mid": 0.135,
+    "min": 0.119,
+    "max": 0.155
+   },
+   "kt": {
+    "mid": 5.77,
+    "min": 5.496,
+    "max": 6.001
+   }
+  },
+  "mem": {
+   "go": {
+    "mid": 5.9,
+    "min": 5.8,
+    "max": 6.0
+   },
+   "kt": {
+    "mid": 160.7,
+    "min": 158.3,
+    "max": 162.6
+   }
+  }
+ },
+ "cold": {
+  "p99": {
+   "go": {
+    "mid": 0.7923,
+    "min": 0.7446,
+    "max": 0.8127
+   },
+   "kt": {
+    "mid": 1492.5426,
+    "min": 1154.9969,
+    "max": 1707.3126
+   }
+  },
+  "seconds": {
+   "go": [
+    30.0,
+    21.0,
+    2.1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "kt": [
+    2772.1,
+    1831.1,
+    1237.1,
+    779.0,
+    130,
+    5.0,
+    4.0,
+    7,
+    19.0,
+    7.0,
+    22.0,
+    18.0,
+    3,
+    20.0,
+    23.0,
+    2.0,
+    27.0,
+    19.0,
+    24.0,
+    11.0,
+    7.0,
+    9.0,
+    3.0,
+    2,
+    20.0,
+    2.0,
+    9.0,
+    10.0,
+    10,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2.0,
+    2,
+    2.0,
+    2,
+    2,
+    2,
+    2,
+    6.0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1.0,
+    2,
+    1,
+    2,
+    1.0,
+    2.0,
+    2,
+    2
+   ]
+  }
+ },
+ "supported": {
+  "go": {
+   "mid": 7000,
+   "min": 7000,
+   "max": 7000
+  },
+  "kt": {
+   "mid": 6000,
+   "min": 4500,
+   "max": 6500
+  }
+ },
+ "steps": {
+  "go": [
+   {
+    "users": 1000,
+    "served": 1000.067,
+    "p99": 1,
+    "cpu": 0.239,
+    "mem": 23.8
+   },
+   {
+    "users": 2000,
+    "served": 2000.133,
+    "p99": 1,
+    "cpu": 0.445,
+    "mem": 27.7
+   },
+   {
+    "users": 3000,
+    "served": 3000.133,
+    "p99": 2,
+    "cpu": 0.631,
+    "mem": 28.1
+   },
+   {
+    "users": 4000,
+    "served": 4000.2,
+    "p99": 5,
+    "cpu": 0.779,
+    "mem": 28.3
+   },
+   {
+    "users": 4500,
+    "served": 4500.2,
+    "p99": 8,
+    "cpu": 0.837,
+    "mem": 28.2
+   },
+   {
+    "users": 5000,
+    "served": 4997.4,
+    "p99": 14,
+    "cpu": 0.861,
+    "mem": 29.1
+   },
+   {
+    "users": 5500,
+    "served": 5500.267,
+    "p99": 18,
+    "cpu": 0.925,
+    "mem": 29.6
+   },
+   {
+    "users": 6000,
+    "served": 6000.267,
+    "p99": 23,
+    "cpu": 0.949,
+    "mem": 29.9
+   },
+   {
+    "users": 6500,
+    "served": 6485.667,
+    "p99": 29,
+    "cpu": 0.988,
+    "mem": 30.0
+   },
+   {
+    "users": 7000,
+    "served": 6970.4,
+    "p99": 36,
+    "cpu": 0.997,
+    "mem": 31.2
+   },
+   {
+    "users": 7500,
+    "served": 7362.267,
+    "p99": 51,
+    "cpu": 0.991,
+    "mem": 36.3
+   },
+   {
+    "users": 8000,
+    "served": 7329.733,
+    "p99": 162,
+    "cpu": 0.978,
+    "mem": 67.8
+   }
+  ],
+  "kt": [
+   {
+    "users": 1000,
+    "served": 1000.133,
+    "p99": 2,
+    "cpu": 0.314,
+    "mem": 257.0
+   },
+   {
+    "users": 2000,
+    "served": 2000.2,
+    "p99": 2,
+    "cpu": 0.589,
+    "mem": 258.3
+   },
+   {
+    "users": 3000,
+    "served": 3000.133,
+    "p99": 2,
+    "cpu": 0.834,
+    "mem": 258.4
+   },
+   {
+    "users": 4000,
+    "served": 4000.2,
+    "p99": 8,
+    "cpu": 0.986,
+    "mem": 260.4
+   },
+   {
+    "users": 4500,
+    "served": 4500.333,
+    "p99": 14,
+    "cpu": 0.993,
+    "mem": 260.5
+   },
+   {
+    "users": 5000,
+    "served": 4969.133,
+    "p99": 35,
+    "cpu": 0.994,
+    "mem": 261.5
+   },
+   {
+    "users": 5500,
+    "served": 5500.467,
+    "p99": 30,
+    "cpu": 0.994,
+    "mem": 262.6
+   },
+   {
+    "users": 6000,
+    "served": 5994.8,
+    "p99": 34,
+    "cpu": 0.995,
+    "mem": 265.0
+   },
+   {
+    "users": 6500,
+    "served": 6431.867,
+    "p99": 48,
+    "cpu": 0.995,
+    "mem": 275.9
+   },
+   {
+    "users": 7000,
+    "served": 6024.067,
+    "p99": 436,
+    "cpu": 0.995,
+    "mem": 677.7
+   },
+   {
+    "users": 7500,
+    "served": 7018.533,
+    "p99": 194,
+    "cpu": 0.994,
+    "mem": 681.1
+   },
+   {
+    "users": 8000,
+    "served": 6731.667,
+    "p99": 445,
+    "cpu": 0.985,
+    "mem": 684.8
+   }
+  ]
+ },
+ "scenarios": {
+  "capacity": {
+   "go": {
+    "rps": {
+     "mid": 8034.1667,
+     "min": 7954.8667,
+     "max": 8138.8833
+    },
+    "p50": {
+     "mid": 18.5791,
+     "min": 18.3796,
+     "max": 18.8415
+    },
+    "p95": {
+     "mid": 53.6448,
+     "min": 53.4779,
+     "max": 53.6838
+    },
+    "p99": {
+     "mid": 59.3481,
+     "min": 58.5761,
+     "max": 59.8618
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.995,
+     "min": 0.995,
+     "max": 0.996
+    },
+    "mem": {
+     "mid": 32.4,
+     "min": 32.2,
+     "max": 32.9
+    },
+    "db": {
+     "mid": 0.556,
+     "min": 0.549,
+     "max": 0.562
+    },
+    "cpuPerReq": {
+     "mid": 123.9705,
+     "min": 122.2526,
+     "max": 125.0807
+    }
+   },
+   "kt": {
+    "rps": {
+     "mid": 7094.6083,
+     "min": 6865.775,
+     "max": 7206.7
+    },
+    "p50": {
+     "mid": 21.6506,
+     "min": 17.4401,
+     "max": 23.5536
+    },
+    "p95": {
+     "mid": 59.5551,
+     "min": 57.7498,
+     "max": 68.0045
+    },
+    "p99": {
+     "mid": 84.5803,
+     "min": 76.0072,
+     "max": 209.9892
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.999,
+     "min": 0.998,
+     "max": 0.999
+    },
+    "mem": {
+     "mid": 665.2,
+     "min": 658.5,
+     "max": 683.4
+    },
+    "db": {
+     "mid": 0.841,
+     "min": 0.808,
+     "max": 0.857
+    },
+    "cpuPerReq": {
+     "mid": 140.8112,
+     "min": 138.621,
+     "max": 145.5043
+    }
+   }
+  },
+  "read": {
+   "go": {
+    "rps": {
+     "mid": 3000.0083,
+     "min": 3000.0083,
+     "max": 3000.0083
+    },
+    "p50": {
+     "mid": 0.4901,
+     "min": 0.4861,
+     "max": 0.4933
+    },
+    "p95": {
+     "mid": 0.6759,
+     "min": 0.6668,
+     "max": 0.6961
+    },
+    "p99": {
+     "mid": 1.2762,
+     "min": 1.2306,
+     "max": 1.341
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.635,
+     "min": 0.626,
+     "max": 0.636
+    },
+    "mem": {
+     "mid": 33.5,
+     "min": 33.1,
+     "max": 33.7
+    },
+    "db": {
+     "mid": 0.094,
+     "min": 0.094,
+     "max": 0.097
+    },
+    "cpuPerReq": {
+     "mid": 211.6661,
+     "min": 208.6661,
+     "max": 211.9994
+    }
+   },
+   "kt": {
+    "rps": {
+     "mid": 2998.9417,
+     "min": 2998.1333,
+     "max": 2999.8833
+    },
+    "p50": {
+     "mid": 0.748,
+     "min": 0.7285,
+     "max": 0.7542
+    },
+    "p95": {
+     "mid": 1.1177,
+     "min": 1.1023,
+     "max": 1.2294
+    },
+    "p99": {
+     "mid": 9.1278,
+     "min": 6.6602,
+     "max": 40.1361
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unsent": {
+     "mid": 128,
+     "min": 13,
+     "max": 225
+    },
+    "cpu": {
+     "mid": 0.786,
+     "min": 0.772,
+     "max": 0.804
+    },
+    "mem": {
+     "mid": 252.6,
+     "min": 240.7,
+     "max": 258.5
+    },
+    "db": {
+     "mid": 0.21,
+     "min": 0.208,
+     "max": 0.22
+    },
+    "cpuPerReq": {
+     "mid": 262.0102,
+     "min": 257.3784,
+     "max": 268.1102
+    }
+   }
+  },
+  "write": {
+   "go": {
+    "rps": {
+     "mid": 1100.0083,
+     "min": 1100.0083,
+     "max": 1100.0083
+    },
+    "p50": {
+     "mid": 2.9247,
+     "min": 2.9221,
+     "max": 2.9306
+    },
+    "p95": {
+     "mid": 3.7263,
+     "min": 3.6752,
+     "max": 3.7662
+    },
+    "p99": {
+     "mid": 5.758,
+     "min": 5.3806,
+     "max": 10.8951
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.753,
+     "min": 0.741,
+     "max": 0.758
+    },
+    "mem": {
+     "mid": 32.2,
+     "min": 32.0,
+     "max": 32.6
+    },
+    "db": {
+     "mid": 0.884,
+     "min": 0.877,
+     "max": 0.89
+    },
+    "cpuPerReq": {
+     "mid": 684.5403,
+     "min": 673.6313,
+     "max": 689.0857
+    },
+    "pending": {
+     "mid": 423846,
+     "min": 423803,
+     "max": 424492
+    }
+   },
+   "kt": {
+    "rps": {
+     "mid": 1100.0083,
+     "min": 1100.0083,
+     "max": 1100.0167
+    },
+    "p50": {
+     "mid": 3.9548,
+     "min": 3.817,
+     "max": 3.9639
+    },
+    "p95": {
+     "mid": 18.8406,
+     "min": 15.6838,
+     "max": 19.3589
+    },
+    "p99": {
+     "mid": 40.4235,
+     "min": 33.4502,
+     "max": 50.1227
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.996,
+     "min": 0.995,
+     "max": 0.996
+    },
+    "mem": {
+     "mid": 308.8,
+     "min": 306.1,
+     "max": 324.4
+    },
+    "db": {
+     "mid": 0.792,
+     "min": 0.789,
+     "max": 0.82
+    },
+    "cpuPerReq": {
+     "mid": 905.4477,
+     "min": 904.5317,
+     "max": 905.4477
+    },
+    "pending": {
+     "mid": 418887,
+     "min": 415446,
+     "max": 419305
+    }
+   }
+  },
+  "slow": {
+   "go": {
+    "rps": {
+     "mid": 396.7417,
+     "min": 396.675,
+     "max": 396.9167
+    },
+    "p50": {
+     "mid": 2035.7496,
+     "min": 2035.3844,
+     "max": 2037.006
+    },
+    "p95": {
+     "mid": 2049.3956,
+     "min": 2049.1402,
+     "max": 2049.8335
+    },
+    "p99": {
+     "mid": 2050.4289,
+     "min": 2050.3216,
+     "max": 2050.4834
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.3388,
+     "min": 0.3385,
+     "max": 0.3389
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.114,
+     "min": 0.114,
+     "max": 0.118
+    },
+    "mem": {
+     "mid": 158.6,
+     "min": 158.6,
+     "max": 159.3
+    },
+    "db": {
+     "mid": 0.03,
+     "min": 0.029,
+     "max": 0.033
+    },
+    "cpuPerReq": {
+     "mid": 287.3889,
+     "min": 287.3406,
+     "max": 297.3541
+    }
+   },
+   "kt": {
+    "rps": {
+     "mid": 393.8917,
+     "min": 393.8167,
+     "max": 394
+    },
+    "p50": {
+     "mid": 2038.7818,
+     "min": 2037.2946,
+     "max": 2040.9467
+    },
+    "p95": {
+     "mid": 2050.1286,
+     "min": 2049.6871,
+     "max": 2050.2704
+    },
+    "p99": {
+     "mid": 2050.9239,
+     "min": 2050.8738,
+     "max": 2051.0598
+    },
+    "errors": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "busy": {
+     "mid": 0.3435,
+     "min": 0.3433,
+     "max": 0.3436
+    },
+    "unsent": {
+     "mid": 0,
+     "min": 0,
+     "max": 0
+    },
+    "cpu": {
+     "mid": 0.204,
+     "min": 0.202,
+     "max": 0.206
+    },
+    "mem": {
+     "mid": 677.7,
+     "min": 674.6,
+     "max": 679.9
+    },
+    "db": {
+     "mid": 0.036,
+     "min": 0.034,
+     "max": 0.037
+    },
+    "cpuPerReq": {
+     "mid": 518.0075,
+     "min": 512.8314,
+     "max": 522.8979
+    }
+   }
+  }
+ },
+ "peak": {
+  "go": {
+   "ok": {
+    "mid": 8448.0,
+    "min": 8396.0,
+    "max": 8464.0
+   },
+   "busy": {
+    "mid": 72.32,
+    "min": 72.29,
+    "max": 72.49
+   },
+   "p99": {
+    "mid": 2106.0,
+    "min": 2092.0,
+    "max": 2130.0
+   },
+   "busyP99": {
+    "mid": 2322.0,
+    "min": 2286.0,
+    "max": 2326.0
+   },
+   "lateErrors": {
+    "mid": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "unanswered": {
+    "mid": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "http500": {
+    "mid": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  },
+  "kt": {
+   "ok": {
+    "mid": 7020.0,
+    "min": 6888.0,
+    "max": 7103.0
+   },
+   "busy": {
+    "mid": 75.16,
+    "min": 74.24,
+    "max": 75.55
+   },
+   "p99": {
+    "mid": 2632.0,
+    "min": 2578.0,
+    "max": 3319.0
+   },
+   "busyP99": {
+    "mid": 3157.0,
+    "min": 3028.0,
+    "max": 3381.0
+   },
+   "lateErrors": {
+    "mid": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "unanswered": {
+    "mid": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "http500": {
+    "mid": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  }
+ },
+ "pairs": {
+  "ready": {
+   "ratio": 42.741,
+   "differs": true
+  },
+  "idle_mem": {
+   "ratio": 27.237,
+   "differs": true
+  },
+  "cold_p99": {
+   "ratio": 1883.884,
+   "differs": true
+  },
+  "supported": {
+   "ratio": 0.857,
+   "differs": true
+  },
+  "capacity_rps": {
+   "ratio": 0.883,
+   "differs": true
+  },
+  "capacity_p50": {
+   "ratio": 1.165,
+   "differs": false
+  },
+  "capacity_p95": {
+   "ratio": 1.11,
+   "differs": true
+  },
+  "capacity_p99": {
+   "ratio": 1.425,
+   "differs": true
+  },
+  "capacity_errors": {
+   "ratio": null,
+   "differs": false
+  },
+  "capacity_busy": {
+   "ratio": null,
+   "differs": false
+  },
+  "capacity_unsent": {
+   "ratio": null,
+   "differs": false
+  },
+  "capacity_cpu": {
+   "ratio": 1.004,
+   "differs": false
+  },
+  "capacity_mem": {
+   "ratio": 20.531,
+   "differs": true
+  },
+  "capacity_db": {
+   "ratio": 1.513,
+   "differs": true
+  },
+  "capacity_cpuPerReq": {
+   "ratio": 1.136,
+   "differs": true
+  },
+  "read_rps": {
+   "ratio": 1.0,
+   "differs": false
+  },
+  "read_p50": {
+   "ratio": 1.526,
+   "differs": true
+  },
+  "read_p95": {
+   "ratio": 1.654,
+   "differs": true
+  },
+  "read_p99": {
+   "ratio": 7.152,
+   "differs": true
+  },
+  "read_errors": {
+   "ratio": null,
+   "differs": false
+  },
+  "read_busy": {
+   "ratio": null,
+   "differs": false
+  },
+  "read_unsent": {
+   "ratio": null,
+   "differs": false
+  },
+  "read_cpu": {
+   "ratio": 1.238,
+   "differs": true
+  },
+  "read_mem": {
+   "ratio": 7.54,
+   "differs": true
+  },
+  "read_db": {
+   "ratio": 2.234,
+   "differs": true
+  },
+  "read_cpuPerReq": {
+   "ratio": 1.238,
+   "differs": true
+  },
+  "write_rps": {
+   "ratio": 1.0,
+   "differs": false
+  },
+  "write_p50": {
+   "ratio": 1.352,
+   "differs": true
+  },
+  "write_p95": {
+   "ratio": 5.056,
+   "differs": true
+  },
+  "write_p99": {
+   "ratio": 7.02,
+   "differs": true
+  },
+  "write_errors": {
+   "ratio": null,
+   "differs": false
+  },
+  "write_busy": {
+   "ratio": null,
+   "differs": false
+  },
+  "write_unsent": {
+   "ratio": null,
+   "differs": false
+  },
+  "write_cpu": {
+   "ratio": 1.323,
+   "differs": true
+  },
+  "write_mem": {
+   "ratio": 9.59,
+   "differs": true
+  },
+  "write_db": {
+   "ratio": 0.896,
+   "differs": true
+  },
+  "write_cpuPerReq": {
+   "ratio": 1.323,
+   "differs": true
+  },
+  "write_pending": {
+   "ratio": 0.988,
+   "differs": false
+  },
+  "slow_rps": {
+   "ratio": 0.993,
+   "differs": false
+  },
+  "slow_p50": {
+   "ratio": 1.001,
+   "differs": false
+  },
+  "slow_p95": {
+   "ratio": 1.0,
+   "differs": false
+  },
+  "slow_p99": {
+   "ratio": 1.0,
+   "differs": false
+  },
+  "slow_errors": {
+   "ratio": null,
+   "differs": false
+  },
+  "slow_busy": {
+   "ratio": 1.014,
+   "differs": false
+  },
+  "slow_unsent": {
+   "ratio": null,
+   "differs": false
+  },
+  "slow_cpu": {
+   "ratio": 1.789,
+   "differs": true
+  },
+  "slow_mem": {
+   "ratio": 4.273,
+   "differs": true
+  },
+  "slow_db": {
+   "ratio": 1.2,
+   "differs": true
+  },
+  "slow_cpuPerReq": {
+   "ratio": 1.802,
+   "differs": true
+  },
+  "peak_ok": {
+   "ratio": 0.831,
+   "differs": true
+  },
+  "peak_busy": {
+   "ratio": 1.039,
+   "differs": false
+  },
+  "peak_p99": {
+   "ratio": 1.25,
+   "differs": true
+  },
+  "peak_busyP99": {
+   "ratio": 1.36,
+   "differs": true
+  },
+  "peak_lateErrors": {
+   "ratio": null,
+   "differs": false
+  },
+  "peak_unanswered": {
+   "ratio": null,
+   "differs": false
+  },
+  "peak_http500": {
+   "ratio": null,
+   "differs": false
+  }
+ },
+ "hosts": {
+  "k6": 1.467,
+  "db": 0.89
+ }
+}

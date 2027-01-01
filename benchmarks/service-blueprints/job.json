@@ -1,0 +1,1 @@
+{"name":"final","reps":5,"tests":["idle","cold","users","capacity","read","write","slow","peak"],"rates":{"cold":200,"read":3000,"write":1100,"slow":600},"steps":[1000,2000,3000,4000,4500,5000,5500,6000,6500,7000,7500,8000],"warm":120,"measure":120,"shutdown":true}
